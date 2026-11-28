@@ -46,6 +46,7 @@ STUDIO_CHAIN = ("highpass=f=75:poles=2,"
 THEME = getattr(edl, "THEME", "clean")      # "clean" (Prelude look) or "paper" (collage look)
 NO_ZOOM = getattr(edl, "NO_ZOOM", False)   # source has burned-in graphics: never crop/zoom
 LAYOUT = getattr(edl, "LAYOUT", None)       # dict(kind="inset", box=(x,y,w,h) in 1080x1920, border=16): video as a photo on paper
+PAUSE_MIN = getattr(edl, "PAUSE_MIN", 0.28)   # internal pauses at least this long become jump cuts
 AUDIO_SRC = getattr(edl, "AUDIO", None)    # optional cleaner audio file with identical timing     # dict(file=..., start=sec, lufs=-27, duck_db=6)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -128,7 +129,7 @@ for si, seg in enumerate(SEGMENTS):
         pieces, cur = [], a0
         for (r0, r1), (n0, n1) in zip(runs, runs[1:]):
             gap0, gap1 = r1 / 100, n0 / 100
-            if gap1 - gap0 >= 0.28 and gap0 + 0.07 - cur >= 0.35 and a1 - (gap1 - 0.07) >= 0.35:
+            if gap1 - gap0 >= PAUSE_MIN and gap0 + 0.07 - cur >= 0.35 and a1 - (gap1 - 0.07) >= 0.35:
                 pieces.append((cur, gap0 + 0.07)); cur = gap1 - 0.07
         pieces.append((cur, a1))
     for k, (p0, p1) in enumerate(pieces):
