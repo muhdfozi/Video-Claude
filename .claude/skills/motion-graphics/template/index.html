@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Motion composition</title>
+<!-- Fonts: any Google Font works. Keep a local fallback in every stack. -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@500;700;800;900&family=JetBrains+Mono:wght@500&display=block" rel="stylesheet">
+<style>
+  /* ── Brand tokens: change these first ─────────────────────────── */
+  :root {
+    --bg: #0d0c0b;          /* background */
+    --bg-2: #1b1714;        /* gradient partner for the background */
+    --fg: #f6f1ea;          /* main text */
+    --muted: #a39b91;       /* secondary text */
+    --accent: #ff6a3d;      /* brand colour: highlights, logo, glow */
+    --accent-ink: #160b06;  /* text that sits on top of --accent */
+    --display: "Inter Tight", "Inter", "Helvetica Neue", Arial, sans-serif;
+    --mono: "JetBrains Mono", "DejaVu Sans Mono", monospace;
+  }
+
+  /* The viewport is exactly the video frame, so vw/vh/vmin are frame units. */
+  html, body { margin: 0; width: 100vw; height: 100vh; overflow: hidden; background: var(--bg); }
+  #stage {
+    position: relative; width: 100vw; height: 100vh; overflow: hidden;
+    background: radial-gradient(120% 80% at 50% 38%, var(--bg-2) 0%, var(--bg) 62%);
+    color: var(--fg); font-family: var(--display);
+    -webkit-font-smoothing: antialiased; text-rendering: geometricPrecision;
+  }
+  #fx { position: absolute; inset: 0; width: 100%; height: 100%; }
+  .glow {
+    position: absolute; left: 50%; top: 36%; width: 120vmin; height: 120vmin;
+    translate: -50% -50%; border-radius: 50%;
+    /* A soft gradient instead of filter: blur(), which is very slow to render at 4K. */
+    background: radial-gradient(circle, color-mix(in srgb, var(--accent) 50%, transparent) 0%,
+      color-mix(in srgb, var(--accent) 18%, transparent) 30%, transparent 66%);
+    opacity: 0;
+  }
+  .layer { position: absolute; inset: 0; display: grid; place-items: center; }
+
+  /* Scene 1: logo mark. Replace .mark with <img class="logo" src="assets/logo.svg"> when there is a logo. */
+  .mark {
+    width: 30vmin; height: 30vmin; border-radius: 8vmin; background: var(--accent);
+    display: grid; place-items: center; color: var(--accent-ink);
+    font-weight: 900; font-size: 13vmin; letter-spacing: -0.06em;
+    box-shadow: 0 3vmin 10vmin color-mix(in srgb, var(--accent) 45%, transparent);
+  }
+  .logo { width: 36vmin; height: auto; }
+  .ring {
+    position: absolute; width: 30vmin; height: 30vmin; border-radius: 8vmin;
+    border: 0.5vmin solid var(--accent); opacity: 0;
+  }
+  .brand-wrap { display: grid; place-items: center; position: relative; }
+
+  /* Scene 2–3: headline + subline */
+  .copy { position: absolute; left: 8vw; right: 8vw; top: 44%; display: grid; gap: 4vmin; }
+  .headline {
+    margin: 0; font-weight: 800; font-size: 15vmin; line-height: 0.95; letter-spacing: -0.045em;
+  }
+  .sub { margin: 0; font-weight: 500; font-size: 5.4vmin; line-height: 1.25; color: var(--muted); max-width: 24ch; }
+  .w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: 0.08em; margin-bottom: -0.08em; }
+  .wi { display: inline-block; will-change: transform; }
+  .hl { position: relative; display: inline-block; color: var(--fg); padding: 0 0.18em; margin: 0 -0.06em; }
+  .hl-bg { position: absolute; inset: 0.06em 0 0.02em; background: var(--accent); border-radius: 0.18em; transform-origin: left center; transform: scaleX(0); }
+  .hl-tx { position: relative; }
+  .tag { font-family: var(--mono); font-size: 2.6vmin; letter-spacing: 0.18em; text-transform: uppercase; color: var(--accent); }
+
+  /* Scene 4: outro */
+  .outro { display: grid; justify-items: center; gap: 3vmin; text-align: center; }
+  .cta { font-weight: 800; font-size: 9vmin; letter-spacing: -0.035em; margin: 0; }
+  .handle {
+    font-family: var(--mono); font-size: 3.6vmin; color: var(--accent-ink); background: var(--accent);
+    padding: 1.2vmin 3vmin; border-radius: 99vmin;
+  }
+
+  /* Safe-zone guide: open the page with ?guides to see where platform UI covers the frame. */
+  .guides { position: absolute; inset: 0; pointer-events: none; display: none; }
+  .guides.on { display: block; }
+  .guides i { position: absolute; background: rgba(255, 0, 80, 0.22); }
+</style>
+</head>
+<body>
+<div id="stage">
+  <canvas id="fx"></canvas>
+  <div class="glow" id="glow"></div>
+
+  <!-- SCENE 1: logo reveal -->
+  <div class="layer" id="s1">
+    <div class="brand-wrap" id="brand">
+      <div class="ring" id="ring"></div>
+      <div class="mark" id="mark">YB</div>
+    </div>
+  </div>
+
+  <!-- SCENE 2–3: headline, subline, highlighted keyword -->
+  <div class="copy" id="copy">
+    <div class="tag" id="tag">01 — Your Brand</div>
+    <h1 class="headline split" id="headline">Make it move.</h1>
+    <p class="sub" id="sub">Motion graphics from a <span class="hl" id="hl"><span class="hl-bg"></span><span class="hl-tx">single prompt</span></span></p>
+  </div>
+
+  <!-- SCENE 4: outro / call to action -->
+  <div class="layer" id="s4">
+    <div class="outro" id="outro">
+      <p class="cta split" id="cta">Follow for more</p>
+      <div class="handle" id="handle">@yourbrand</div>
+    </div>
+  </div>
+
+  <div class="guides" id="guides"><i id="g-top"></i><i id="g-bottom"></i><i id="g-right"></i></div>
+</div>
+
+<script src="gsap.min.js"></script>
+<script>
+/* ── Frame settings (filled in by new.mjs) ─────────────────────────── */
+const W = __WIDTH__, H = __HEIGHT__, FPS = __FPS__;
+
+/* ── Helpers ───────────────────────────────────────────────────────── */
+// Seeded random: same numbers on every render. Never use Math.random().
+function rng(seed) { return () => { seed |= 0; seed = (seed + 0x6D2B79F5) | 0; let t = Math.imul(seed ^ (seed >>> 15), 1 | seed); t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t; return ((t ^ (t >>> 14)) >>> 0) / 4294967296; }; }
+// Wrap each word in a mask so it can slide up into view.
+function splitWords(el) {
+  const words = el.textContent.trim().split(/\s+/);
+  el.innerHTML = words.map((w) => `<span class="w"><span class="wi">${w}</span></span>`).join(' ');
+  return el.querySelectorAll('.wi');
+}
+const $ = (s) => document.querySelector(s);
+const clamp01 = (x) => Math.max(0, Math.min(1, x));
+const cssVar = (name) => getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+
+/* ── Canvas layer: drifting particles, a pure function of time ─────── */
+const fx = $('#fx'), ctx = fx.getContext('2d');
+const dpr = window.devicePixelRatio || 1;
+fx.width = Math.round(W * dpr); fx.height = Math.round(H * dpr);
+ctx.scale(dpr, dpr);
+const rand = rng(7);
+const dots = Array.from({ length: 70 }, () => ({ x: rand() * W, y: rand() * H, r: 1 + rand() * 3.2, v: 18 + rand() * 46, p: rand() * Math.PI * 2, a: 0.15 + rand() * 0.5 }));
+const accent = cssVar('--accent');
+function drawFx(t) {
+  ctx.clearRect(0, 0, W, H);
+  const fadeIn = clamp01(t / 0.8), fadeOut = 1 - clamp01((t - (duration - 0.6)) / 0.6);
+  ctx.fillStyle = accent;
+  for (const d of dots) {
+    const y = ((d.y - d.v * t) % H + H) % H;
+    const x = d.x + Math.sin(d.p + t * 0.7) * 14;
+    ctx.globalAlpha = d.a * fadeIn * fadeOut;
+    ctx.beginPath(); ctx.arc(x, y, d.r, 0, Math.PI * 2); ctx.fill();
+  }
+  ctx.globalAlpha = 1;
+}
+
+/* ── Timeline: one paused master timeline, positioned in seconds ──── */
+// Each block below matches one storyboard row. Keep the comments in sync with the storyboard.
+const headWords = splitWords($('#headline'));
+const ctaWords = splitWords($('#cta'));
+gsap.set([headWords, ctaWords], { yPercent: 110 });
+gsap.set(['#tag', '#sub', '#handle'], { autoAlpha: 0, y: 30 });
+gsap.set('#mark', { scale: 0.4, rotate: -14, autoAlpha: 0 });
+gsap.set('#s4', { autoAlpha: 0 });
+
+const tl = gsap.timeline({ paused: true, defaults: { ease: 'power3.out' } });
+
+// SCENE 1 (0.0–1.8s): glow blooms, logo pops in, ring pulses outward
+tl.to('#glow', { opacity: 0.55, duration: 1.4, ease: 'sine.out' }, 0)
+  .to('#mark', { scale: 1, rotate: 0, autoAlpha: 1, duration: 0.9, ease: 'back.out(1.7)' }, 0.2)
+  .fromTo('#ring', { scale: 1, opacity: 0.9 }, { scale: 2.1, opacity: 0, duration: 1.1, ease: 'expo.out' }, 0.55);
+
+// SCENE 2 (1.6–3.2s): logo lifts away, headline words rise in
+tl.to('#brand', { y: -0.2 * H, scale: 0.55, duration: 0.9, ease: 'power4.inOut' }, 1.6)
+  .to('#glow', { top: '24%', duration: 1.2, ease: 'power3.inOut' }, 1.6)
+  .to('#tag', { autoAlpha: 1, y: 0, duration: 0.6 }, 2.0)
+  .to(headWords, { yPercent: 0, duration: 0.8, stagger: 0.09, ease: 'power4.out' }, 2.1);
+
+// SCENE 3 (3.0–5.4s): subline fades up, highlight wipes behind the keyword
+tl.to('#sub', { autoAlpha: 1, y: 0, duration: 0.7 }, 3.0)
+  .to('#hl .hl-bg', { scaleX: 1, duration: 0.6, ease: 'power3.inOut' }, 3.6)
+  .to('#hl', { color: cssVar('--accent-ink'), duration: 0.2 }, 3.85);
+
+// SCENE 4 (5.4–7.6s): content exits upward, outro + handle land, short hold
+tl.to(['#brand', '#copy'], { y: '-=120', autoAlpha: 0, filter: 'blur(12px)', duration: 0.6, ease: 'power2.in', stagger: 0.05 }, 5.4)
+  .set('#s4', { autoAlpha: 1 }, 5.9)
+  .to(ctaWords, { yPercent: 0, duration: 0.7, stagger: 0.08, ease: 'power4.out' }, 5.9)
+  .to('#handle', { autoAlpha: 1, y: 0, duration: 0.6, ease: 'back.out(2)' }, 6.3)
+  .to({}, { duration: 0.8 }); // hold the last frame so it can be read
+
+const duration = tl.duration();
+
+/* ── Render contract: the renderer only talks to window.MG ─────────── */
+window.MG = {
+  width: W, height: H, fps: FPS, duration,
+  seek(t) { tl.seek(t, false); drawFx(t); },
+  ready: Promise.all([
+    document.fonts.ready,
+    ...[...document.images].map((img) => img.decode().catch(() => {})),
+  ]),
+};
+
+/* ── Safe-zone guide (?guides) — approximate TikTok/Reels UI areas for 9:16 ── */
+if (location.search.includes('guides')) {
+  const g = $('#guides'); g.classList.add('on');
+  Object.assign($('#g-top').style, { left: 0, right: 0, top: 0, height: `${(140 / 1920) * 100}%` });
+  Object.assign($('#g-bottom').style, { left: 0, right: 0, bottom: 0, height: `${(440 / 1920) * 100}%` });
+  Object.assign($('#g-right').style, { right: 0, top: 0, bottom: 0, width: `${(150 / 1080) * 100}%` });
+}
+
+/* ── Live preview when opened in a normal browser (not while rendering) ── */
+if (!navigator.webdriver) {
+  window.MG.ready.then(() => {
+    const t0 = performance.now();
+    requestAnimationFrame(function loop(now) { window.MG.seek(((now - t0) / 1000) % duration); requestAnimationFrame(loop); });
+  });
+} else {
+  window.MG.seek(0);
+}
+</script>
+</body>
+</html>
