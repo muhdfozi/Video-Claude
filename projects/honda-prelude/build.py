@@ -819,6 +819,7 @@ if TIKTOK:
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT_STAGE, *common, "-pass", "1", "-passlogfile", plog, "-an", "-f", "mp4", "/dev/null"], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT_STAGE, *common, "-pass", "2", "-passlogfile", plog,
                     "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", args.out], check=True)
-    os.remove(OUT_STAGE)
+    if not os.environ.get("KEEP_MASTER"):
+        os.remove(OUT_STAGE)                   # KEEP_MASTER=1 keeps the CRF-12 master for re-encodes
     print(f"\nTikTok export: H.264 {vk} kbps, {FPS} fps, -14 LUFS")
 print("\ndone", args.out, f"{TOTAL:.2f}s")
