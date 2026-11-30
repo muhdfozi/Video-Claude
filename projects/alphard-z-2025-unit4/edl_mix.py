@@ -5,6 +5,8 @@ Presenter (face, his own voice): hook, unit, question, salary answer, "serba len
 lagi", warranty promo, CTA. Voiceover (studio, b-roll/cards only, so no out-of-sync lips): the maths and the main
 feature list (Modelista, pilot seat, leather, JBL, 360 camera, HUD, Teammate, parking assist, dash cam bonus).
 Talk takes already reviewed in v2 of B: on-the-road and salary use the second takes; the second HUD is dropped.
+Window ends must sit INSIDE kept speech here: source order != output order at the VO -> presenter
+switches, so an end that falls in a trimmed gap would snap to a much later piece.
 Exact totals (user rule): OTR RM303,740; full loan 9 yrs, no DP, 2.3% on 296,000 -> RM3,308.07/month; x3 = RM9,924.
 """
 R = "/home/user/drive_dl/p5/Raw Video/"
@@ -118,7 +120,7 @@ SHOWROOM = dict(
                     dict(kind="counter", at=V(49.08), to=3308, y=1330, fs=160, lab="Bulanan",
                          sub="(296,000 + 61,272) ÷ 108 bulan"),
                     dict(kind="chip", at=V(51.14), text="INTEREST 2.30%", y=1560, solid=True)]),
-        dict(win=(V(53.64), V(59.68)), kicker="Rule paling simple", heading="BULANAN *× 3*", head_fs=120, ghost="RULE",
+        dict(win=(V(53.64), V(59.20)), kicker="Rule paling simple", heading="BULANAN *× 3*", head_fs=120, ghost="RULE",
              items=[dict(kind="text", at=V(53.64), text="RM3,308 × 3", y=760, fs=120, bold=True, accent=True),
                     dict(kind="chip", at=V(56.12), text="MAKS 1/3 DARIPADA GAJI", y=1000, solid=True)]),
         dict(win=(67.00, 72.40), kicker="Jawapan", heading="GAJI LAYAK", head_fs=120, ghost="GAJI",
@@ -158,7 +160,7 @@ SHOWROOM = dict(
         dict(at=V(80.80), until=V(83.20), kicker="Tambahan lagi", big="HEAD-UP *DISPLAY*", fs=120),
         dict(at=V(83.32), until=V(84.48), kicker="Toyota", big="*TEAMMATE*"),
         dict(at=V(84.50), until=V(85.62), kicker="Bantuan", big="PARKING *ASSIST*", fs=120),
-        dict(at=V(86.14), until=V(94.88), kicker="Bonus owner Jepun", big="DASH *CAM*", keep=True),
+        dict(at=V(86.14), until=V(94.20), kicker="Bonus owner Jepun", big="DASH *CAM*", keep=True),
         # presenter: extra features, promo, CTA
         dict(at=79.30, until=80.73, kicker="Datang dengan", big="*SIDE* STEP"),
         dict(at=85.60, until=87.23, kicker="Cermin", big="DIGITAL *INNER MIRROR*", fs=100),
