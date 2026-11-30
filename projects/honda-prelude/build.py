@@ -714,6 +714,7 @@ if getattr(edl, "BEHIND", None):
         if os.path.exists(key):
             m = cv2.imread(key, 0)
         else:
+            print(f"\nmask: computing {os.path.basename(key)} (not cached)", flush=True)
             if "s" not in _rb:
                 from rembg import new_session, remove
                 _rb["s"] = new_session(getattr(edl, "MASK_MODEL", "birefnet-general-lite")); _rb["remove"] = remove
