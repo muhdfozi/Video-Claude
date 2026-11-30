@@ -3,6 +3,8 @@ Audio = the presenter's own sound from IMG_2262 (108.5 s, under a flyover) -> De
 chain. Presenter shots are IMG_2262 itself (same clock as the audio), punched in on him (zoom 1.6-1.7 around
 x 0.33, y 0.60: he stands at x 0.21-0.40 in front of the car); b-roll cutaways keep his voice underneath.
 Feature-list timings come from the audio energy (Whisper ran ~0.4 s late there).
+v2 (user review): retakes inside the talk removed (on-the-road 32.8 and salary 63.2 -> second takes),
+the second HUD mention ("head-up display", 84.2) dropped, repeated b-roll replaced (b33, b38).
 Exact totals (user rule): OTR 296,000 + 4,100 + 840 + 2,800 = RM303,740 (presenter "303,000");
 full loan 9 yrs, no DP, 2.3% on 296,000: (296,000 + 61,272) / 108 = RM3,308.07 (presenter "3,300 lebih");
 x3 = RM9,924 (presenter gives no figure). Mileage: presenter "6,000 lebih", meter 6,984.
@@ -45,20 +47,20 @@ SEGMENTS = [
     seg("hookB", 3.20, 4.95, "b33", 0.0, K(0.0, 1.08, CC, 1.14, 1.8), "'tahun 2025' — front 3/4, title settles and exits."),
     # unit
     talk("grade", 4.95, 7.22, "'Unit ni datang dengan grade 5A dan'."),
-    seg("mile1", 7.22, 8.26, "b38", 0.3, K(0.3, 1.04, CC, 1.10, 1.1), "'mileage original' (front wheel/door)."),
+    seg("mile1", 7.22, 8.26, "b35", 0.3, K(0.3, 1.04, CC, 1.10, 1.1), "'mileage original' (wheel; b38 is kept for blind spot)."),
     seg("mile2", 8.26, 10.10, "b44", 0.6, K(0.6, 1.06, CC, 1.12, 1.9), "'6,000 lebih sahaja' over the meter (6,984 km)."),
     talk("soalan", 10.90, 13.70, "Question: gaji berapa layak?", 1.7, 1.8),
     talk("jom", 14.10, 16.10, "Jom kita buat kira-kira."),
     # maths
     seg("harga", 16.60, 21.80, CARD, 0.0, K(0.0), "Card: body price RM296,000."),
     talk("kos", 22.00, 32.50, "Ledger box under the presenter.", 1.6, 1.75),
-    seg("otr", 33.00, 43.80, CARD, 0.0, K(0.0), "Card: OTR RM303,740."),
+    seg("otr", 35.30, 43.00, CARD, 0.0, K(0.0), "Card: OTR RM303,740 (second take; the cut-off first take at 32.8 is dropped)."),
     seg("loan", 44.90, 54.10, CARD, 0.0, K(0.0), "Card: full loan 9 yrs, 2.3% -> RM3,308."),
     talk("rule", 56.40, 63.45, "Rule: x3, max 1/3 of salary.", 1.65, 1.8),
-    seg("gaji", 63.60, 72.40, CARD, 0.0, K(0.0), "Card: salary RM9,924."),
+    seg("gaji", 67.00, 72.40, CARD, 0.0, K(0.0), "Card: salary RM9,924 (second take; the cut-off first take at 63.2 is dropped)."),
     # features
     talk("serba", 73.00, 74.50, "'Unit ni datang dengan serba lengkap'."),
-    seg("modelista", 74.50, 76.10, "b33", 0.4, K(0.4, 1.06, CC, 1.12, 1.6), "Body kit Modelista (front 3/4)."),
+    seg("modelista", 74.50, 76.10, "b36", 0.2, K(0.2, 1.06, CC, 1.12, 1.6), "Body kit Modelista (rear 3/4; b33 is the hook shot)."),
     seg("depan", 76.10, 77.00, "b34", 1.1, K(1.1, 1.08), "Modelista front."),
     seg("tepi", 77.00, 77.70, "b35", 2.5, K(2.5, 1.06), "Modelista side."),
     seg("belakang", 77.70, 79.20, "b37", 0.2, K(0.2, 1.06, CC, 1.12, 1.5), "Modelista rear."),
@@ -66,7 +68,6 @@ SEGMENTS = [
     seg("hud", 80.80, 81.85, "b43", 0.0, K(0.0, 1.04, CC, 1.10, 1.1), "HUD."),
     seg("teammate", 81.90, 83.00, "b42", 0.0, K(0.0, 1.04, CC, 1.10, 1.1), "Toyota Teammate (cabin)."),
     seg("parking", 83.00, 84.15, "b45", 1.8, K(1.8, 1.06, CC, 1.12, 1.2), "Parking assist (screen)."),
-    seg("hud2", 84.20, 85.50, "b43", 1.3, K(1.3, 1.06, CC, 1.12, 1.3), "Head-up display."),
     seg("mirror", 85.60, 87.25, "b47", 0.3, K(0.3, 1.06, CC, 1.14, 1.7), "Digital inner mirror."),
     seg("blindspot", 87.30, 88.80, "b38", 1.0, K(1.0, 1.06, (0.55, 0.4), 1.12, 1.5), "Blind spot monitoring (door/mirror)."),
     seg("sunroof", 88.85, 90.15, "b54", 0.5, K(0.5, 1.04, (0.5, 0.35), 1.10, 1.3), "Sunroof."),
@@ -93,10 +94,10 @@ SHOWROOM = dict(
              photo=FRONT, box=(90, 470, 900, 620),
              items=[dict(kind="counter", at=19.60, to=296000, y=1330, fs=170, lab="Harga jual")],
              footer="Toyota Alphard Z 2025 · grade 5A · 6,984 km · Modelista"),
-        dict(win=(33.00, 43.80), kicker="Kos on the road", heading="JUMLAH", head_fs=130, ghost="TOTAL",
-             items=[dict(kind="tiles", y=520, tiles=[(33.10, "Harga body", "296,000"), (33.30, "Insurans", "4,100"),
-                                                     (33.50, "Road tax", "840"), (33.70, "Processing", "2,800")]),
-                    dict(kind="counter", at=35.50, to=303740, y=1200, fs=180, lab="On the road",
+        dict(win=(35.30, 43.00), kicker="Kos on the road", heading="JUMLAH", head_fs=130, ghost="TOTAL",
+             items=[dict(kind="tiles", y=520, tiles=[(35.40, "Harga body", "296,000"), (35.60, "Insurans", "4,100"),
+                                                     (35.80, "Road tax", "840"), (36.00, "Processing", "2,800")]),
+                    dict(kind="counter", at=40.20, to=303740, y=1200, fs=180, lab="On the road",
                          sub="296,000 + 4,100 + 840 + 2,800")]),
         dict(win=(44.90, 54.10), kicker="Full loan · tanpa DP", heading="KIRA LOAN", head_fs=120, ghost="LOAN",
              items=[dict(kind="ring", at=45.72, n=9, y=760, unit="TAHUN"),
@@ -104,11 +105,11 @@ SHOWROOM = dict(
                     dict(kind="counter", at=49.94, to=3308, y=1330, fs=160, lab="Bulanan",
                          sub="(296,000 + 61,272) ÷ 108 bulan"),
                     dict(kind="chip", at=52.54, text="INTEREST 2.30%", y=1560, solid=True)]),
-        dict(win=(63.60, 72.40), kicker="Jawapan", heading="GAJI LAYAK", head_fs=120, ghost="GAJI",
-             items=[dict(kind="fraction", at=63.62, frac=1 / 3, text="1/3", unit="ANSURAN", y=720),
-                    dict(kind="counter", at=64.12, to=9924, y=1170, fs=190, lab="Gaji sebulan",
+        dict(win=(67.00, 72.40), kicker="Jawapan", heading="GAJI LAYAK", head_fs=120, ghost="GAJI",
+             items=[dict(kind="fraction", at=67.05, frac=1 / 3, text="1/3", unit="ANSURAN", y=720),
+                    dict(kind="counter", at=67.96, to=9924, y=1170, fs=190, lab="Gaji sebulan",
                          sub="RM3,308.07 × 3 = RM9,924"),
-                    dict(kind="chip", at=69.40, text="KORANG LAYAK? KOMEN ↓", y=1440, solid=True)]),
+                    dict(kind="chip", at=70.20, text="KORANG LAYAK? KOMEN ↓", y=1440, solid=True)]),
         dict(win=(96.40, 104.15), kicker="Promosi year end sale", heading="WARRANTY *8 TAHUN*", head_fs=110, ghost="BONUS",
              photo=SEATS, box=(90, 440, 900, 520),
              items=[dict(kind="checklist", y=1020, x=150,
@@ -140,7 +141,6 @@ SHOWROOM = dict(
         dict(at=80.80, until=81.83, kicker="Paparan", big="*HUD*", fs=150),
         dict(at=81.90, until=82.98, kicker="Toyota", big="*TEAMMATE*"),
         dict(at=83.00, until=84.13, kicker="Bantuan", big="PARKING *ASSIST*", fs=120),
-        dict(at=84.20, until=85.48, kicker="Paparan", big="HEAD-UP *DISPLAY*", fs=120),
         dict(at=85.60, until=87.23, kicker="Cermin", big="DIGITAL *INNER MIRROR*", fs=100),
         dict(at=87.30, until=88.78, kicker="Keselamatan", big="BLIND SPOT *MONITOR*", fs=110),
         dict(at=88.85, until=90.13, kicker="Bumbung", big="*SUNROOF*"),
