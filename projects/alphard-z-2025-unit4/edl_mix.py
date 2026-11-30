@@ -62,7 +62,7 @@ SEGMENTS = [
     # ---- voiceover: the maths
     vo("harga", 17.28, 21.88, CARD, 0.0, K(0.0), "VO card: body price RM296,000."),
     vo("kos", 22.66, 32.98, "t62", 10.0, K(10.0, 2.4, GRILLE, 2.55, 10.0), "VO ledger over the grille crop."),
-    vo("otr", 33.52, 42.62, CARD, 0.0, K(0.0), "VO card: OTR RM303,740."),
+    vo("otr", 37.90, 42.40, CARD, 0.0, K(0.0), "VO card: OTR RM303,740 (second take; 'tiga ratus... tiga ratus' stumble at 33.0 dropped)."),
     vo("loan", 44.56, 53.64, CARD, 0.0, K(0.0), "VO card: full loan 9 yrs, 2.3% -> RM3,308."),
     vo("rule", 53.64, 59.68, CARD, 0.0, K(0.0), "VO card: x3, max 1/3 of salary."),
     # ---- presenter: the answer
@@ -109,10 +109,10 @@ SHOWROOM = dict(
              photo=FRONT, box=(90, 470, 900, 620),
              items=[dict(kind="counter", at=V(19.56), to=296000, y=1330, fs=170, lab="Harga jual")],
              footer="Toyota Alphard Z 2025 · grade 5A · 6,984 km · Modelista"),
-        dict(win=(V(33.52), V(42.62)), kicker="Kos on the road", heading="JUMLAH", head_fs=130, ghost="TOTAL",
-             items=[dict(kind="tiles", y=520, tiles=[(V(33.56), "Harga body", "296,000"), (V(33.76), "Insurans", "4,100"),
-                                                     (V(33.96), "Road tax", "840"), (V(34.16), "Processing", "2,800")]),
-                    dict(kind="counter", at=V(35.48), to=303740, y=1200, fs=180, lab="On the road",
+        dict(win=(V(37.90), V(42.20)), kicker="Kos on the road", heading="JUMLAH", head_fs=130, ghost="TOTAL",
+             items=[dict(kind="tiles", y=520, tiles=[(V(38.00), "Harga body", "296,000"), (V(38.20), "Insurans", "4,100"),
+                                                     (V(38.40), "Road tax", "840"), (V(38.60), "Processing", "2,800")]),
+                    dict(kind="counter", at=V(39.52), to=303740, y=1200, fs=180, lab="On the road",
                          sub="296,000 + 4,100 + 840 + 2,800")]),
         dict(win=(V(44.56), V(53.64)), kicker="Full loan · tanpa DP", heading="KIRA LOAN", head_fs=120, ghost="LOAN",
              items=[dict(kind="ring", at=V(45.30), n=9, y=760, unit="TAHUN"),
