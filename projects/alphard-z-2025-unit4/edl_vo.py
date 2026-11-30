@@ -69,9 +69,8 @@ SEGMENTS = [
     seg("hud", 80.80, 83.22, "b43", 0.0, K(0.0, 1.04, CC, 1.10, 2.4), "Head-up display."),
     seg("teammate", 83.32, 84.50, "b42", 0.0, K(0.0, 1.04, CC, 1.10, 1.2), "Toyota Teammate (cabin)."),
     seg("parking", 84.50, 85.64, "b45", 2.0, K(2.0, 1.06, CC, 1.12, 1.2), "Parking assist (screen)."),
-    seg("owner", 86.14, 89.00, "b47", 0.0, K(0.0, 1.04, CC, 1.10, 2.4), "'Tambahan lagi, owner dari' (inner mirror)."),
-    seg("japan", 90.80, 92.60, "t62", 60.0, K(60.0, 2.4, GRILLE, 2.5, 1.8), "'Japan bagi sekali' (grille)."),
-    seg("dashcam", 92.60, 94.90, "b48", 0.0, K(0.0, 1.04, CC, 1.12, 2.3), "'dengan dash cam'."),
+    seg("owner", 90.95, 92.90, "t62", 40.0, K(40.0, 2.4, GRILLE, 2.5, 2.0), "Second take: 'Tambahan lagi, owner daripada Jepang' (grille)."),
+    seg("dashcam", 92.90, 94.70, "b48", 0.3, K(0.3, 1.04, CC, 1.12, 1.8), "'bagi sekali dengan dash cam' (first take at 85.9 dropped)."),
     # warranty promo (second take)
     seg("warranty", 100.36, 112.88, CARD, 0.0, K(0.0), "Card: 8-year warranty, unlimited claim/mileage, open workshop."),
     # CTA
@@ -141,7 +140,7 @@ SHOWROOM = dict(
         dict(at=80.80, until=83.20, kicker="Tambahan lagi", big="HEAD-UP *DISPLAY*", fs=120),
         dict(at=83.32, until=84.48, kicker="Toyota", big="*TEAMMATE*"),
         dict(at=84.50, until=85.62, kicker="Bantuan", big="PARKING *ASSIST*", fs=120),
-        dict(at=86.14, until=94.88, kicker="Bonus owner Jepun", big="DASH *CAM*", keep=True),
+        dict(at=90.95, until=94.40, kicker="Bonus owner Jepun", big="DASH *CAM*", keep=True),
         # CTA
         dict(at=113.10, until=114.74, kicker="Toyota Alphard Z 2025", big="BERMINAT?",
              chips=[(113.54, "TEKAN LINK", True)], thump=True),

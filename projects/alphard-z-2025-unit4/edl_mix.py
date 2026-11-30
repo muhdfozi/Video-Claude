@@ -80,9 +80,8 @@ SEGMENTS = [
     vo("hud", 80.80, 83.22, "b43", 0.0, K(0.0, 1.04, CC, 1.10, 2.4), "Head-up display."),
     vo("teammate", 83.32, 84.50, "b42", 0.0, K(0.0, 1.04, CC, 1.10, 1.2), "Toyota Teammate (cabin)."),
     vo("parking", 84.50, 85.64, "b45", 2.0, K(2.0, 1.06, CC, 1.12, 1.2), "Parking assist (screen)."),
-    vo("owner", 86.14, 89.00, "t62", 40.0, K(40.0, 3.2, LAMP, 3.3, 2.9), "'Tambahan lagi, owner dari' (headlight close-up)."),
-    vo("japan", 90.80, 92.60, "t62", 42.8, K(42.8, 3.3, LAMP, 3.4, 1.8), "'Japan bagi sekali' (headlight, continues)."),
-    vo("dashcam", 92.60, 94.90, "b48", 0.0, K(0.0, 1.04, CC, 1.12, 2.3), "'dengan dash cam'."),
+    vo("owner", 90.95, 92.90, "t62", 40.0, K(40.0, 3.2, LAMP, 3.3, 2.0), "Second take: 'Tambahan lagi, owner daripada Jepang' (headlight close-up)."),
+    vo("dashcam", 92.90, 94.70, "b48", 0.3, K(0.3, 1.04, CC, 1.12, 1.8), "'bagi sekali dengan dash cam' (first take at 85.9 dropped)."),
     # ---- presenter: extra features not in the voiceover, then promo + CTA
     seg("sidestep", 79.30, 80.75, "b39", 0.3, K(0.3, 1.04, CC, 1.10, 1.5), "Presenter: 'Datang dengan sidestep'."),
     seg("mirror", 85.60, 87.25, "b47", 0.3, K(0.3, 1.06, CC, 1.14, 1.7), "Digital inner mirror."),
@@ -160,7 +159,7 @@ SHOWROOM = dict(
         dict(at=V(80.80), until=V(83.20), kicker="Tambahan lagi", big="HEAD-UP *DISPLAY*", fs=120),
         dict(at=V(83.32), until=V(84.48), kicker="Toyota", big="*TEAMMATE*"),
         dict(at=V(84.50), until=V(85.62), kicker="Bantuan", big="PARKING *ASSIST*", fs=120),
-        dict(at=V(86.14), until=V(94.20), kicker="Bonus owner Jepun", big="DASH *CAM*", keep=True),
+        dict(at=V(90.95), until=V(94.40), kicker="Bonus owner Jepun", big="DASH *CAM*", keep=True),
         # presenter: extra features, promo, CTA
         dict(at=79.30, until=80.73, kicker="Datang dengan", big="*SIDE* STEP"),
         dict(at=85.60, until=87.23, kicker="Cermin", big="DIGITAL *INNER MIRROR*", fs=100),
