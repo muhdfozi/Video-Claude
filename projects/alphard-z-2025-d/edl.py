@@ -25,7 +25,7 @@ RENTAK = dict(bpm="auto")
 GAP_MIN, GAP_PAD = 0.20, 0.05
 GRAPHICS, KEYPOINTS = [], []
 
-WIDE, MID = (0.38, 0.58), (0.34, 0.53)          # presenter framings (source-normalised zoom centres)
+WIDE, MID = (0.38, 0.58), (0.30, 0.58)          # presenter framings (source-normalised zoom centres)
 def K(v, s=1.06, c=(0.5, 0.5), s2=None, d=4.0):
     return [(v, s, *c)] + ([(v + d, s2, *c)] if s2 else [])
 def P(id, a0, a1, keys, why):                    # presenter (IMG_2262, video = audio time)
@@ -36,18 +36,18 @@ def B(id, a0, a1, src, v, why, s=1.04, s2=1.12):  # B-roll
 SEGMENTS = [
     # hook
     B("hookA", 10.84, 11.96, "b33", 0.1, "'Berapakah gaji yang layak' over the front 3/4 (title behind the car)."),
-    P("hookB", 11.96, 13.42, K(11.96, 1.35, MID, 1.42, 1.5), "'untuk memiliki Alphard Z ni?' (kinetic words behind him)."),
+    P("hookB", 11.96, 13.42, K(11.96, 1.70, MID, 1.78, 1.5), "'untuk memiliki Alphard Z ni?' (kinetic words behind him)."),
     # car
     P("intro", 0.00, 4.14, K(0.0, 1.15, WIDE, 1.22, 4.1), "Unit Toyota Alphard Z fully loaded 2025 (+ floor text)."),
     P("grade", 4.14, 9.78, K(4.14, 1.22, WIDE, 1.30, 5.6), "Grade 5A, mileage 6,000+ km."),
     # maths
-    P("jom", 13.66, 15.28, K(13.66, 1.35, MID, 1.42, 1.6), "Jom kira-kira."),
-    P("harga", 16.12, 21.54, K(16.12, 1.35, MID), "Body price (card)."),
-    P("kos", 21.54, 32.04, K(21.54, 1.30, MID, 1.38, 10.5), "Insurance, road tax 2.5, processing fee (ledger box)."),
-    P("total", 37.40, 42.70, K(37.40, 1.35, MID), "Last take of 'Total up semua on the road menjadi...' (card)."),
-    P("loan", 44.84, 53.70, K(44.84, 1.35, MID), "9-year full loan, no DP, ~RM3,300, 2.3% (card)."),
-    P("rule", 56.16, 63.18, K(56.16, 1.35, MID, 1.45, 7.0), "Rules paling simple (kinetic words)."),
-    P("answer", 67.20, 71.60, K(67.20, 1.35, MID), "Second take: '... inilah gaji yang selayaknya ...' (card)."),
+    P("jom", 13.66, 15.28, K(13.66, 1.70, MID, 1.78, 1.6), "Jom kira-kira."),
+    P("harga", 16.12, 21.54, K(16.12, 1.70, MID), "Body price (card)."),
+    P("kos", 21.54, 32.04, K(21.54, 1.45, MID, 1.55, 10.5), "Insurance, road tax 2.5, processing fee (ledger box)."),
+    P("total", 37.40, 42.70, K(37.40, 1.70, MID), "Last take of 'Total up semua on the road menjadi...' (card)."),
+    P("loan", 44.84, 53.70, K(44.84, 1.70, MID), "9-year full loan, no DP, ~RM3,300, 2.3% (card)."),
+    P("rule", 56.16, 63.18, K(56.16, 1.70, MID, 1.80, 7.0), "Rules paling simple (kinetic words)."),
+    P("answer", 67.20, 71.60, K(67.20, 1.70, MID), "Second take: '... inilah gaji yang selayaknya ...' (card)."),
     # features: fast B-roll with zoom-blur cuts
     B("f_unit", 72.54, 74.70, "b34", 0.1, "Serba lengkap."),
     B("f_kit", 74.72, 76.12, "b37", 0.1, "Body kit Modelista."),
@@ -65,9 +65,9 @@ SEGMENTS = [
     B("f_roofmon", 89.78, 91.00, "b55", 0.3, "Roof monitor."),
     B("f_lagi", 91.00, 92.68, "b48", 0.2, "Dan macam-macam lagi."),
     # promo + CTA
-    P("berminat", 92.68, 95.32, K(92.68, 1.35, MID, 1.42, 2.6), "Kalau korang berminat (kinetic)."),
-    P("promo", 95.32, 103.94, K(95.32, 1.35, MID), "8-year warranty, unlimited mileage/claim, open workshop, year-end sale (card)."),
-    P("cta", 103.92, 106.74, K(103.92, 1.35, MID, 1.45, 2.8), "Tekan link di bio (kinetic)."),
+    P("berminat", 92.68, 95.32, K(92.68, 1.70, MID, 1.78, 2.6), "Kalau korang berminat (kinetic)."),
+    P("promo", 95.32, 103.94, K(95.32, 1.70, MID), "8-year warranty, unlimited mileage/claim, open workshop, year-end sale (card)."),
+    P("cta", 103.92, 106.74, K(103.92, 1.70, MID, 1.80, 2.8), "Tekan link di bio (kinetic)."),
 ]
 ZOOMBLUR = ["f_kit", "f_depan", "f_tepi", "f_belakang", "f_step", "f_hud", "f_team", "f_park", "f_hud2", "f_mirror",
             "f_blind", "f_sun", "f_roofmon", "f_lagi", "berminat", "hookB"]
@@ -79,8 +79,8 @@ BEHIND = [dict(win=(10.84, 11.96), font=F1, top="TOYOTA", main="ALPHARD *Z*", bo
                dim=0.40, enter="slam", exit=True)]
 FLOOR = [dict(win=(0.98, 9.78), text="ALPHARD Z", quad=[(0.12, 0.858), (0.62, 0.858), (0.70, 0.955), (0.02, 0.955)], alpha=0.80)]
 
-XW, YW = 470, 690          # kinetic block centre on WIDE framing (above his head)
-XM, YM = 490, 760          # on MID framing
+XW, YW = 400, 800          # kinetic block centre on WIDE framing (above his head)
+XM, YM = 460, 560          # on MID framing
 KINETIC = [
     dict(until=0.98, x=XW, y=YW, words=[(0.00, "hari ni", "s"), (0.30, "kita ada", "s"), "/", (0.58, "SEBUAH UNIT", "m")]),
     dict(until=4.14, x=XW, y=YW, words=[(0.98, "TOYOTA", "m"), "/", (1.22, "ALPHARD", "B"), (2.00, "Z", "A"), "/",

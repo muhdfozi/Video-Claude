@@ -14,7 +14,7 @@ import numpy as np
 import cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter
 
-STYLE = {"s": (56, "w", 0.92), "m": (96, "w", 1.0), "B": (170, "w", 1.0), "A": (170, "a", 1.0), "X": (230, "a", 1.0)}
+STYLE = {"s": (66, "w", 0.95), "m": (112, "w", 1.0), "B": (196, "w", 1.0), "A": (196, "a", 1.0), "X": (250, "a", 1.0)}
 
 
 def _ease(x):
@@ -103,7 +103,8 @@ class KFX:
         total = sum(c for _, _, c in rows) + lead * sum(c for _, _, c in rows[1:]) * 0.5
         y = cy - total / 2
         for l, width, capm in rows:
-            x = cx - width / 2
+            lcx = min(max(cx, width / 2 + 30 * self.k), 1050 * self.k - width / 2)      # keep the line on screen
+            x = lcx - width / 2
             for w in l:
                 s = w["spr"]
                 w["x"] = x - s["pad"]; w["y"] = y + capm - s["cap"] - s["pad"]          # bottom-aligned on the baseline
