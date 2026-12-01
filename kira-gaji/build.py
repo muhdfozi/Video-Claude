@@ -38,7 +38,7 @@ doc = f"""<!doctype html>
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#0A1A33">
+<meta name="theme-color" content="#F3F1EC">
 <meta name="description" content="Masukkan gaji bersih, terus nampak kereta recond yang anda layak berserta anggaran bulanan. Prof Poji, your professional recond advisor.">
 <meta property="og:title" content="Gaji anda layak kereta apa? | Prof Poji">
 <meta property="og:description" content="Kalkulator gaji layak kereta recond. Anggaran bulanan terus.">
