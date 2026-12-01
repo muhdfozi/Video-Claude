@@ -381,6 +381,10 @@ if THEME == "glass":
 for _bh in getattr(edl, "BEHIND", None) or []:          # title-behind-subject slam: sound (video is done later)
     if _bh.get("enter", "slam") == "slam" and src2out(_bh["win"][0]) is not None:
         sfx_events += [(src2out(_bh["win"][0]), "thump"), (src2out(_bh["win"][0]), "whoosh")]
+KFX = None
+if getattr(edl, "KINETIC", None) or getattr(edl, "FLOOR", None) or getattr(edl, "ZOOMBLUR", None):
+    import kinetic_fx                                     # reference-inspired: kinetic words behind subject, floor text, zoom blur
+    KFX = kinetic_fx.KFX(edl, src2out, subs, OW, OH, FPS, sfx_events)
 CARDS, SCRIMS = [], []
 if THEME == "showroom":
     import showroom_gfx
@@ -668,7 +672,7 @@ if CARDS or SCRIMS:
                 lv = max(lv, max(0.0, min(up, dn)))
         return lv
 BEHIND_OUT = []
-if getattr(edl, "BEHIND", None):
+if getattr(edl, "BEHIND", None) or KFX is not None:
     # Big title placed BEHIND the subject (presenter / car): the title is composited over the footage and the
     # subject is pasted back on top using a per-frame segmentation mask (BiRefNet via rembg, cached per source frame).
     from PIL import Image, ImageDraw, ImageFilter, ImageFont as _IF
@@ -706,14 +710,19 @@ if getattr(edl, "BEHIND", None):
         a = cv2.resize(a, (OW, OH), interpolation=cv2.INTER_AREA); sh = cv2.resize(sh, (OW, OH), interpolation=cv2.INTER_AREA)
         return dict(rgb=a[..., [2, 1, 0]] * 255.0, A=a[..., 3], S=sh,
                     cy=(top_bottom - cap_t + bottom) / 2 * OH / 1920, bottom=bottom * OH / 1920)
-    for bh in edl.BEHIND:
+    for bh in getattr(edl, "BEHIND", None) or []:
         a = src2out(bh["win"][0]); b = src2out(bh["win"][1] - 0.04)
         if a is None or b is None: continue
         it = dict(bh, a=a, b=b + 0.04); it.update(_title_layer(bh)); BEHIND_OUT.append(it)
     _mask_dir = os.path.join(args.work, "_masks"); os.makedirs(_mask_dir, exist_ok=True)
     _rb = {}
     def subject_mask(src, tv, frame):
-        key = os.path.join(_mask_dir, f"{os.path.basename(src)}_{int(round(tv * 60)):06d}.png")
+        n = int(round(tv * 60))
+        key = os.path.join(_mask_dir, f"{os.path.basename(src)}_{n:06d}.png")
+        for dn in (1, -1, 2, -2, 3, -3):                  # masks may be precomputed at a lower frame rate
+            if os.path.exists(key): break
+            k2 = os.path.join(_mask_dir, f"{os.path.basename(src)}_{n + dn:06d}.png")
+            if os.path.exists(k2): key = k2
         if os.path.exists(key):
             m = cv2.imread(key, 0)
         else:
@@ -769,6 +778,8 @@ for s in subs:
         if TIKTOK and len(b) == fsz:                      # light unsharp on footage only (graphics stay crisp)
             frame = cv2.addWeighted(frame, 1.30, cv2.GaussianBlur(frame, (0, 0), 1.4), -0.30, 0)
         tv = s["v0"] + off + j / FPS
+        if KFX is not None and frame is not None and KFX.floor_at(fi / FPS) is not None:
+            frame = KFX.apply_floor(frame, fi / FPS, lambda: subject_mask(_src, tv, frame))
         z, cx, cy = zoom_at(s["seg"], tv, s["punch"])
         if PANEL:
             bx, by, bw, bh = PANEL
@@ -796,6 +807,13 @@ for s in subs:
                     _m = subject_mask(_src, tv, frame)
                     _m = cv2.resize(_m, (rw, rh), interpolation=cv2.INTER_LINEAR)[y0:y0 + OH, x0:x0 + OW]
                     out = behind_title(np.ascontiguousarray(out), _m, _bh, _T)
+            if KFX is not None:
+                _T = fi / FPS
+                if KFX.phrase_at(_T) is not None:
+                    _mk = None
+                    if KFX.needs_mask(_T) and frame is not None:
+                        _mk = cv2.resize(subject_mask(_src, tv, frame), (rw, rh), interpolation=cv2.INTER_LINEAR)[y0:y0 + OH, x0:x0 + OW]
+                    out = KFX.apply_kinetic(np.ascontiguousarray(out), _T, _mk)
             if CARDS or SCRIMS:
                 _T = fi / FPS
                 _cd = next((c for c in CARDS if c["a"] <= _T < c["b"]), None)
@@ -804,6 +822,8 @@ for s in subs:
                 else:
                     _lv = win_level(SCRIMS, _T)
                     if _lv > 0.001: out = (out.astype(np.float32) * (1 - _lv * SCRIM)).astype(np.uint8)
+            if KFX is not None and KFX.cuts:
+                out = KFX.apply_zoomblur(np.ascontiguousarray(out), fi / FPS)
             writer.stdin.write(np.ascontiguousarray(out).tobytes())
         fi += 1
     rd.stdout.close(); rd.kill(); rd.wait()
