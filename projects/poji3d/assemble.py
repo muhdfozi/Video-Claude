@@ -89,13 +89,15 @@ for i in range(4):                                   # otr blocks landing
     sfx("thump", S["otr"] + (4 + i * 11 + 9) / FPS, 0.34)
 for f in [101 + 3 * i for i in range(6)]:
     sfx("click", S["otr"] + f / FPS, 0.20)
-sfx("riser", S["loan"] + 30 / FPS, 0.18)
+sfx("riser", S["loan"] + 10 / FPS, 0.18)
 for i in range(9):                                   # loan ring segments
-    sfx("pop", S["loan"] + (30 + i * 7 + 4) / FPS, 0.16)
-for f in [198 + 3 * i for i in range(4)]:
+    sfx("pop", S["loan"] + (10 + i * 7 + 4) / FPS, 0.16)
+sfx("whoosh", S["loan"] + 141 / FPS - 0.12, 0.16)          # cut to the drums
+for f in [201 + 3 * i for i in range(4)]:
     sfx("click", S["loan"] + f / FPS, 0.22)
-sfx("whoosh", S["gaji"] + 26 / FPS, 0.16)             # slice lifts
-for f in [99 + 3 * i for i in range(4)]:
+sfx("whoosh", S["gaji"] + 12 / FPS, 0.16)             # slice lifts
+sfx("whoosh", S["gaji"] + 70 / FPS - 0.12, 0.14)      # cut to the drums
+for f in [122 + 3 * i for i in range(4)]:
     sfx("click", S["gaji"] + f / FPS, 0.22)
 wr(W3 + "/reel/mix.wav", mix, ch=2)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", W3 + "/reel/mix.wav", "-af", "alimiter=limit=0.89:level=false,loudnorm=I=-14:TP=-1:LRA=11",
@@ -130,7 +132,7 @@ sub(a + 1.8, b, "296,000 + 4,100 + 840 + 2,800 = RM303,740")
 a, b = T["loan"]; kicker(a + 0.1, b, "Full loan · tanpa DP · 2.3%"); heading(a + 0.15, b, "KIRA LOAN")
 sub(a + 6.6, b, "(296,000 + 61,272) ÷ 108 bulan = RM3,308")
 a, b = T["gaji"]; kicker(a + 0.1, b, "Jawapan"); heading(a + 0.15, b, "GAJI LAYAK")
-sub(a + 2.5, b, "RM3,308.07 × 3 = RM9,924"); chip(a + 3.6, b, "KORANG LAYAK? KOMEN ↓")
+sub(a + 3.0, b, "RM3,308.07 × 3 = RM9,924"); chip(a + 4.2, b, "KORANG LAYAK? KOMEN ↓")
 open(W3 + "/reel/type.ass", "w").write("""[Script Info]
 ScriptType: v4.00+
 PlayResX: 1080

@@ -5,10 +5,10 @@ real reflections, softbox strips that the metal reflects, area-light shadows, de
 plus mechanical props (odometer drums that really roll, blocks that drop and settle, a 9-segment loan ring,
 a salary disc whose 1/3 slice lifts out).
 """
-import math
+import math, os
 import bpy
 
-MONT = "/home/user/Video-Claude/projects/honda-prelude/fonts/Montserrat-900.ttf"
+MONT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "Montserrat-900-flat.ttf")  # overlaps removed: clean bevel fill
 MONO = "/usr/share/fonts/truetype/jetbrains-mono/JetBrainsMono-ExtraBold.ttf"
 CHAMPAGNE = (0.90, 0.70, 0.40, 1)
 
@@ -92,7 +92,23 @@ def studio(key=500, rim=250, front=True):
     area((-3.5, 3, 2.0), (math.radians(70), 0, math.radians(-130)), energy=rim * 0.7, size=1.5, color=(1, 0.85, 0.6))
     softbox((0, 2.5, 3.2), (math.radians(60), 0, 0), size=(9, 0.25), strength=8)
     # champagne horizon glow line far back (poji padu signature)
-    softbox((0, 14, 0.02), (0, 0, 0), size=(30, 0.06), strength=40, color=(1, 0.72, 0.38)).visible_camera = True
+    hz = softbox((0, 14, 0.02), (0, 0, 0), size=(30, 0.06), strength=40, color=(1, 0.72, 0.38))
+    hz.visible_camera = True
+    studio.horizon = hz
+
+
+def cut_to(cam_b, frame, cam_a=None):
+    """Hard cut: scene camera switches to cam_b at `frame` (timeline markers, works in animation renders)."""
+    sc = bpy.context.scene
+    if cam_a is not None:
+        sc.timeline_markers.new("A", frame=1).camera = cam_a
+    sc.timeline_markers.new("B", frame=frame).camera = cam_b
+
+
+def show_from(obj, frame):
+    """Hidden in render before `frame`, visible from it on."""
+    obj.hide_render = True; obj.keyframe_insert("hide_render", frame=frame - 1)
+    obj.hide_render = False; obj.keyframe_insert("hide_render", frame=frame)
 
 
 def camera(loc, look_at=(0, 0, 0.6), lens=50, fstop=2.8, focus=None):
