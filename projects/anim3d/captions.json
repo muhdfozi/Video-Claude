@@ -1,0 +1,402 @@
+[
+ {
+  "line": 1,
+  "start": 0.0,
+  "end": 1.39,
+  "hidden": true,
+  "segs": [
+   {
+    "t": "Apa jadi kalau ",
+    "hl": false
+   },
+   {
+    "t": "Pikachu",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "line": 1,
+  "start": 1.39,
+  "end": 2.455,
+  "hidden": true,
+  "segs": [
+   {
+    "t": "ada di ",
+    "hl": false
+   },
+   {
+    "t": "Malaysia?",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "line": 2,
+  "start": 2.455,
+  "end": 4.375,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "Pertama sekali, Raysha akan ",
+    "hl": false
+   },
+   {
+    "t": "tidur",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "line": 2,
+  "start": 4.375,
+  "end": 6.0,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "sekali dengan Pikachu.",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "line": 3,
+  "start": 6.0,
+  "end": 7.74,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "Waktu malam, dia akan ",
+    "hl": false
+   },
+   {
+    "t": "main",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "line": 3,
+  "start": 7.74,
+  "end": 9.818,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "dan ",
+    "hl": false
+   },
+   {
+    "t": "tidur",
+    "hl": true
+   },
+   {
+    "t": " dengan Pikachu.",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "line": 4,
+  "start": 9.818,
+  "end": 12.478,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "Kemudian esoknya, Raysha akan pergi ",
+    "hl": false
+   },
+   {
+    "t": "sekolah",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "line": 4,
+  "start": 12.478,
+  "end": 14.182,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "dengan Pikachu, naik ",
+    "hl": false
+   },
+   {
+    "t": "basikal.",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "line": 5,
+  "start": 14.182,
+  "end": 15.822,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "Sampai dekat sekolah,",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "line": 5,
+  "start": 15.822,
+  "end": 20.182,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "dia akan ",
+    "hl": false
+   },
+   {
+    "t": "main",
+    "hl": true
+   },
+   {
+    "t": " dan ",
+    "hl": false
+   },
+   {
+    "t": "belajar",
+    "hl": true
+   },
+   {
+    "t": " dengan Pikachu.",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "line": 6,
+  "start": 20.182,
+  "end": 22.364,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "Pikachu adalah ",
+    "hl": false
+   },
+   {
+    "t": "kawan baik",
+    "hl": true
+   },
+   {
+    "t": " dia.",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "line": 7,
+  "start": 22.364,
+  "end": 26.064,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "Kemudian Raysha akan ",
+    "hl": false
+   },
+   {
+    "t": "makan",
+    "hl": true
+   },
+   {
+    "t": " dengan Pikachu.",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "line": 7,
+  "start": 26.064,
+  "end": 27.818,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "Makan ",
+    "hl": false
+   },
+   {
+    "t": "banyak-banyak",
+    "hl": true
+   },
+   {
+    "t": " dengan Pikachu.",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "line": 8,
+  "start": 27.818,
+  "end": 31.638,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "Makan ",
+    "hl": false
+   },
+   {
+    "t": "chicken",
+    "hl": true
+   },
+   {
+    "t": ". Makan ",
+    "hl": false
+   },
+   {
+    "t": "vegetable",
+    "hl": true
+   },
+   {
+    "t": ".",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "line": 8,
+  "start": 31.638,
+  "end": 35.318,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "Makan ",
+    "hl": false
+   },
+   {
+    "t": "nasi",
+    "hl": true
+   },
+   {
+    "t": ". Makan ",
+    "hl": false
+   },
+   {
+    "t": "noodle",
+    "hl": true
+   },
+   {
+    "t": ".",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "line": 8,
+  "start": 35.318,
+  "end": 37.909,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "Makan ",
+    "hl": false
+   },
+   {
+    "t": "egg",
+    "hl": true
+   },
+   {
+    "t": ". Makan ",
+    "hl": false
+   },
+   {
+    "t": "ice cream!",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "line": 9,
+  "start": 37.909,
+  "end": 40.364,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "Lepas tu dia ",
+    "hl": false
+   },
+   {
+    "t": "balik",
+    "hl": true
+   },
+   {
+    "t": " dengan Pikachu.",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "line": 10,
+  "start": 40.364,
+  "end": 44.384,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "Lepas tu dia main lagi dengan Pikachu",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "line": 10,
+  "start": 44.384,
+  "end": 45.818,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "dekat ",
+    "hl": false
+   },
+   {
+    "t": "playground.",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "line": 11,
+  "start": 45.818,
+  "end": 48.273,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "Lepas tu dia ",
+    "hl": false
+   },
+   {
+    "t": "happy!",
+    "hl": true
+   }
+  ]
+ },
+ {
+  "line": 12,
+  "start": 48.273,
+  "end": 52.453,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "Lepas tu dia main dengan Pikachu tu",
+    "hl": false
+   }
+  ]
+ },
+ {
+  "line": 12,
+  "start": 52.453,
+  "end": 54.551,
+  "hidden": false,
+  "segs": [
+   {
+    "t": "sampai ",
+    "hl": false
+   },
+   {
+    "t": "tidur.",
+    "hl": true
+   }
+  ]
+ }
+]

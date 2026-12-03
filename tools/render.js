@@ -28,11 +28,11 @@ function serve() {
 (async () => {
   const srv = await serve();
   const port = srv.address().port;
-  const browser = await chromium.launch();
+  const browser = await chromium.launch({ args: ['--use-gl=angle', '--use-angle=swiftshader', '--enable-unsafe-swiftshader', '--ignore-gpu-blocklist'] });
   const page = await browser.newPage({ viewport: { width: 1080, height: 1920 } });
   page.on('console', m => { if (m.type() === 'error') console.error('[page]', m.text()); });
   page.on('pageerror', e => console.error('[pageerror]', e.message));
-  await page.goto(`http://127.0.0.1:${port}/${proj}/scene.html`);
+  await page.goto(`http://127.0.0.1:${port}/${proj}/scene.html${mode === 'preview' ? '?preview=1' : ''}`);
   await page.evaluate(() => window.ready);
   const tl = JSON.parse(fs.readFileSync(path.join(ROOT, proj, 'timeline.json')));
   const beat = 60 / tl.bpm, fps = tl.fps;

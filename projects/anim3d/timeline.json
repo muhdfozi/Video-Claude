@@ -1,0 +1,210 @@
+{
+  "title": "Pikachu di Malaysia (3D)",
+  "bpm": 110,
+  "beatsPerBar": 4,
+  "totalBeats": 105.0,
+  "tailSeconds": 1.5,
+  "fps": 30,
+  "width": 1080,
+  "height": 1920,
+  "lines": [
+    {
+      "text": "Apa jadi kalau *Pikachu* | ada di *Malaysia?*",
+      "captionHidden": true
+    },
+    {
+      "text": "Pertama sekali, Raysha akan *tidur* | sekali dengan Pikachu."
+    },
+    {
+      "text": "Waktu malam, dia akan *main* | dan *tidur* dengan Pikachu."
+    },
+    {
+      "text": "Kemudian esoknya, Raysha akan pergi *sekolah* | dengan Pikachu, naik *basikal.*"
+    },
+    {
+      "text": "Sampai dekat sekolah, | dia akan *main* dan *belajar* dengan Pikachu."
+    },
+    {
+      "text": "Pikachu adalah *kawan baik* dia."
+    },
+    {
+      "text": "Kemudian Raysha akan *makan* dengan Pikachu. | Makan *banyak-banyak* dengan Pikachu."
+    },
+    {
+      "text": "Makan *chicken*. Makan *vegetable*. | Makan *nasi*. Makan *noodle*. | Makan *egg*. Makan *ice cream!*"
+    },
+    {
+      "text": "Lepas tu dia *balik* dengan Pikachu."
+    },
+    {
+      "text": "Lepas tu dia main lagi dengan Pikachu | dekat *playground.*"
+    },
+    {
+      "text": "Lepas tu dia *happy!*"
+    },
+    {
+      "text": "Lepas tu dia main dengan Pikachu tu | sampai *tidur.*"
+    }
+  ],
+  "sfx": [
+    [
+      0,
+      "pop"
+    ],
+    [
+      1.53,
+      "zip"
+    ],
+    [
+      1.83,
+      "hit"
+    ],
+    [
+      3.52,
+      "sparkle"
+    ],
+    [
+      4.0,
+      "whoosh"
+    ],
+    [
+      7.01,
+      "pop"
+    ],
+    [
+      13.62,
+      "boing"
+    ],
+    [
+      15.2,
+      "pop"
+    ],
+    [
+      17.5,
+      "whoosh"
+    ],
+    [
+      21.98,
+      "ding"
+    ],
+    [
+      24.51,
+      "zip"
+    ],
+    [
+      25.5,
+      "whoosh"
+    ],
+    [
+      31.41,
+      "boing"
+    ],
+    [
+      33.21,
+      "ding"
+    ],
+    [
+      36.5,
+      "whoosh"
+    ],
+    [
+      38.34,
+      "sparkle"
+    ],
+    [
+      40.5,
+      "whoosh"
+    ],
+    [
+      44.36,
+      "munch"
+    ],
+    [
+      47.88,
+      "pop"
+    ],
+    [
+      52.15,
+      "pop"
+    ],
+    [
+      55.27,
+      "pop"
+    ],
+    [
+      59.3,
+      "pop"
+    ],
+    [
+      62.49,
+      "pop"
+    ],
+    [
+      65.79,
+      "pop"
+    ],
+    [
+      68.1,
+      "sparkle"
+    ],
+    [
+      69.0,
+      "whoosh"
+    ],
+    [
+      71.42,
+      "zip"
+    ],
+    [
+      73.5,
+      "whoosh"
+    ],
+    [
+      78.57,
+      "boing"
+    ],
+    [
+      82.38,
+      "pop"
+    ],
+    [
+      83.5,
+      "whoosh"
+    ],
+    [
+      86.36,
+      "hit"
+    ],
+    [
+      86.46,
+      "sparkle"
+    ],
+    [
+      88.0,
+      "whoosh"
+    ],
+    [
+      97.5,
+      "pop"
+    ],
+    [
+      100.0,
+      "hit"
+    ],
+    [
+      100.1,
+      "sparkle"
+    ]
+  ],
+  "music": {
+    "breakBeat": 92.501,
+    "returnBeat": 99.99,
+    "endBeat": 100.0,
+    "introBeats": 6,
+    "crashBeats": [
+      18.0,
+      41.001,
+      86.36
+    ]
+  }
+}
