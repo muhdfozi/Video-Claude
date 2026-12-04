@@ -16,6 +16,7 @@ SOURCES = {f"b{n % 100:02d}": R + f"IMG_{n}.MOV" for n in
            [2475, 2476, 2477, 2478, 2479, 2480, 2481, 2482, 2483, 2484, 2485, 2486, 2487, 2488, 2489, 2490, 2491, 2493,
             2494, 2495, 2496, 2497, 2498, 2499, 2500, 2501, 2502, 2503, 2504, 2505, 2509, 2511, 2512, 2514, 2515, 2516,
             2520, 2521, 2522, 2523, 2524, 2525, 2526]}
+SOURCES.update({f"b{n % 100:02d}": "/home/user/drive_dl/rs6/up/" + f"IMG_{n}.MOV" for n in [2477, 2478, 2479]})   # 1080p clips upscaled to the 4K grid
 SOURCES.update({"p07": R + "IMG_2507.MOV", "p10": R + "IMG_2510.MOV", "p18": R + "IMG_2518.MOV", "p19": R + "IMG_2519.MOV"})
 THEME = "showroom"
 ACCENT = "E6C07B"
@@ -45,7 +46,7 @@ CARD = "p07"     # footage under full-screen cards is never seen
 SEGMENTS = [
     # hook
     seg("hookA", 1.82, 3.38, "b20", 0.0, K(0.0, 1.08, CC, 1.14, 1.6), "'Audi RS6 Avant' — low front, RS6 title behind the car."),
-    seg("hookB", 3.38, 5.10, "b21", 0.5, K(0.5, 1.06, CC, 1.12, 1.8), "'tahun 2021' — front, matrix lights on, title exits."),
+    seg("hookB", 3.38, 5.10, "b80", 0.5, K(0.5, 1.06, CC, 1.12, 1.8), "'tahun 2021' — front 3/4 under the canopy, title exits."),
     # unit
     seg("uk", 5.26, 9.36, "p07", 0.5, K(0.5, 1.05, CC, 1.12, 4.1), "UK spec, not registered (POV front)."),
     seg("mile1", 9.76, 10.78, "b98", 0.0, K(0.0, 1.04, CC, 1.10, 1.0), "'Mileage baru' (rear wheel)."),
@@ -72,7 +73,7 @@ SEGMENTS = [
     dict(id="engine", a=(INS, INS + ENG), vsrc="b75", v=3.30, keys=K(3.30, 1.06, CC, 1.14, 3.3), cut_pauses=False,
          why="Engine start-up, its own sound (rear exhaust)."),
     # exterior
-    seg("luar1", 167.48, 169.74, "b80", 0.0, K(0.0, 1.04, CC, 1.10, 2.3), "'Untuk bahagian luaran, Audi RS6 ni' (front)."),
+    seg("luar1", 167.48, 169.74, "b21", 0.5, K(0.5, 1.04, CC, 1.10, 2.3), "'Untuk bahagian luaran, Audi RS6 ni' (front, matrix lights on)."),
     seg("luar2", 169.74, 172.92, "p19", 3.0, K(3.0, 1.04, CC, 1.10, 3.2), "Wider than A6 (POV side)."),
     seg("fender", 173.68, 174.98, "b83", 0.0, K(0.0, 1.04, CC, 1.10, 1.3), "Flared fenders (wheel arch)."),
     seg("bumper", 174.98, 177.04, "b12", 0.0, K(0.0, 1.04, CC, 1.10, 2.1), "RS bumper (grille)."),
@@ -102,7 +103,7 @@ F1 = "/home/user/fonts_dl/f1/Formula1-Bold.ttf"
 MASK_MODEL = "birefnet-general-lite"
 BEHIND = [
     dict(win=(1.82, 3.38), font=F1, top="AUDI SPORT", main="RS *6*", bottom=700, width=820, top_scale=0.24, dim=0.42, enter="slam", exit=False),
-    dict(win=(3.38, 5.10), font=F1, top="AUDI SPORT", main="RS *6*", bottom=760, width=820, top_scale=0.24, dim=0.42, enter="settle", exit=True),
+    dict(win=(3.38, 5.10), font=F1, top="AUDI SPORT", main="RS *6*", bottom=640, width=820, top_scale=0.24, dim=0.42, enter="settle", exit=True),
 ]
 
 SHOWROOM = dict(
