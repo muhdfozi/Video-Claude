@@ -49,18 +49,20 @@ SEGMENTS = [
     seg("hookB", 3.38, 5.10, "b80", 0.5, K(0.5, 1.06, CC, 1.12, 1.8), "'tahun 2021' — front 3/4 under the canopy, title exits."),
     # unit
     seg("uk", 5.26, 9.36, "p07", 0.5, K(0.5, 1.05, CC, 1.12, 4.1), "UK spec, not registered (POV front)."),
-    seg("mile1", 9.76, 10.78, "b98", 0.0, K(0.0, 1.04, CC, 1.10, 1.0), "'Mileage baru' (rear wheel)."),
+    seg("mile1", 9.66, 10.78, "b98", 0.0, K(0.0, 1.04, CC, 1.10, 1.0), "'Mileage baru' (rear wheel)."),
     seg("mile2", 10.78, 13.12, "b24", 0.0, K(0.0, 1.04, CC, 1.10, 2.3), "'17 ribu lebih km' (rear walk-around)."),
     seg("rasmi", 13.36, 17.40, "b77", 0.0, K(0.0, 1.04, CC, 1.10, 4.0), "Official price > RM1 million (front -> rear)."),
     seg("soalan", 18.20, 24.48, "p18", 2.0, K(2.0, 1.05, CC, 1.12, 6.3), "Question: gaji berapa layak? Jom kira."),
     # maths
     seg("harga", 25.62, 30.84, CARD, 0.0, K(0.0), "Card: body price RM588,000."),
-    seg("kos", 31.14, 41.78, "p07", 6.0, K(6.0, 1.05, CC, 1.12, 10.0), "Ledger box: insurance, road tax, fee."),
+    seg("kos", 30.96, 41.78, "p18", 13.0, K(13.0, 1.05, CC, 1.12, 10.0), "Ledger box: insurance, road tax, fee (POV rear -> side)."),
     seg("otr", 42.00, 45.40, CARD, 0.0, K(0.0), "Card: OTR RM605,012."),
     seg("fullloan", 46.64, 48.68, "p19", 1.0, K(1.0, 1.05, CC, 1.12, 2.0), "No full loan."),
     seg("loan", 48.82, 60.06, CARD, 0.0, K(0.0), "Card: DP 20% RM117,600, charges in loan, loan RM487,412."),
     seg("bulanan", 61.74, 68.68, CARD, 0.0, K(0.0), "Card: 2.3%, 9 years -> RM5,447.28 (+ 7 / 5 years)."),
-    seg("rule", 70.10, 74.52, "p18", 10.0, K(10.0, 1.04, CC, 1.12, 4.4), "1/3 rule (POV rear)."),
+    seg("rule1", 70.10, 71.40, "b81", 0.0, K(0.0, 1.04, CC, 1.10, 1.3), "'Dan rules paling simple' (front)."),
+    seg("rule2", 71.40, 72.58, "b78", 0.0, K(0.0, 1.04, CC, 1.10, 1.2), "'bulanan tak lebih' (rear orbit)."),
+    seg("rule3", 72.58, 74.52, "b16", 0.0, K(0.0, 1.04, CC, 1.10, 1.9), "'1 per 3 daripada gaji korang' (rear low)."),
     seg("kali", 74.62, 76.20, "b23", 0.0, K(0.0, 1.04, CC, 1.10, 1.6), "'kalikan sahaja dengan 3' (rear, lights)."),
     seg("gaji", 76.44, 81.98, CARD, 0.0, K(0.0), "Card: salary RM16,342 (9 years)."),
     # engine / performance
@@ -74,7 +76,7 @@ SEGMENTS = [
          why="Engine start-up, its own sound (rear exhaust)."),
     # exterior
     seg("luar1", 167.48, 169.74, "b21", 0.5, K(0.5, 1.04, CC, 1.10, 2.3), "'Untuk bahagian luaran, Audi RS6 ni' (front, matrix lights on)."),
-    seg("luar2", 169.74, 172.92, "p19", 3.0, K(3.0, 1.04, CC, 1.10, 3.2), "Wider than A6 (POV side)."),
+    seg("luar2", 169.74, 173.60, "p19", 3.0, K(3.0, 1.04, CC, 1.10, 3.2), "Wider than A6 (POV side)."),
     seg("fender", 173.68, 174.98, "b83", 0.0, K(0.0, 1.04, CC, 1.10, 1.3), "Flared fenders (wheel arch)."),
     seg("bumper", 174.98, 177.04, "b12", 0.0, K(0.0, 1.04, CC, 1.10, 2.1), "RS bumper (grille)."),
     seg("lampu", 177.04, 178.58, "b82", 0.0, K(0.0, 1.04, CC, 1.10, 1.5), "Matrix LED (headlight)."),
@@ -93,7 +95,7 @@ SEGMENTS = [
     seg("wireless", 364.16, 365.30, "b88", 0.0, K(0.0, 1.04, CC, 1.10, 1.2), "Wireless charger."),
     seg("sunroof", 365.30, 366.42, "b87", 0.0, K(0.0, 1.04, CC, 1.10, 1.2), "Panoramic sunroof."),
     seg("but", 366.42, 369.22, "b99", 0.0, K(0.0, 1.04, CC, 1.10, 2.8), "Big boot."),
-    seg("harian", 369.22, 372.44, "p18", 14.0, K(14.0, 1.04, CC, 1.12, 3.2), "Supercar fast, daily usable (POV)."),
+    seg("harian", 369.22, 372.44, "b96", 0.0, K(0.0, 1.04, CC, 1.10, 3.2), "Supercar fast, daily usable (rear seats)."),
     # CTA
     seg("cta", 404.28, 409.92, "b25", 0.0, K(0.0, 1.04, CC, 1.12, 5.6), "CTA, front with lights (loops to the hook)."),
 ]
@@ -144,7 +146,7 @@ SHOWROOM = dict(
              chips=[(15.78, "UNIT NI RM588K", True)]),
         dict(at=18.20, until=24.46, kicker="Soalan hari ni", big="GAJI BERAPA *LAYAK?*", fs=120, thump=True),
         # maths
-        dict(at=31.14, until=41.76, box="Kos on the road", box_h=460, y=1300,
+        dict(at=31.00, until=41.76, box="Kos on the road", box_h=460, y=1300,
              rows=[(31.14, "Insurans", "RM7,600"), (35.82, "Road tax · 4.0L", "RM6,612"),
                    (38.68, "Processing fee", "RM2,800")]),
         dict(at=46.64, until=48.66, kicker="Kereta performance", big="TAK BOLEH *FULL LOAN*", fs=110, thump=True),
@@ -158,7 +160,7 @@ SHOWROOM = dict(
         dict(at=INS + 0.05, until=INS + ENG - 0.02, kicker="Kuatkan volume", big="BUNYI *ENJIN*", fs=130,
              chips=[(INS + 0.2, "VOLUME ↑", True)], thump=True),
         # exterior
-        dict(at=A(169.74), until=A(172.90), kicker="Berbanding A6 biasa", big="BODY *LEBIH LEBAR*", fs=110),
+        dict(at=A(169.74), until=A(173.58), kicker="Berbanding A6 biasa", big="BODY *LEBIH LEBAR*", fs=110),
         dict(at=A(173.68), until=A(174.96), kicker="Luaran · 01", big="FENDER *KEMBANG*", fs=120),
         dict(at=A(174.98), until=A(177.02), kicker="02", big="BUMPER *KHAS RS*", fs=120),
         dict(at=A(177.04), until=A(178.56), kicker="03 · Lampu", big="MATRIX *LED*", fs=130),
