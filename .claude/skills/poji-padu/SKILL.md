@@ -44,6 +44,12 @@ regangkan muzik ke 110 BPM (`atempo`), dan `showroom_gfx` snap setiap lower-thir
 (toleransi 0.22 s). Jika dua lower jatuh pada beat yang sama, jarakkan masa `at` (contoh: projects/alphard-z-2025-c).
 Contoh: `projects/alphard-z-2025-c/edl.py`.
 
+## Keputusan user: kekal Poji Padu asal
+Percubaan teknik dari 3 reference TikTok (real-estate): kinetic words di belakang presenter, tulisan atas jalan,
+zoom-blur transition (`kinetic_fx.py`, EDL `projects/alphard-z-2025-d/edl.py`). User: "macam tak jadi, kekalkan saja
+dengan cara editing Poji Padu". JANGAN guna KINETIC / FLOOR / ZOOMBLUR dalam Poji Padu melainkan user minta semula.
+(Kod kekal dalam repo untuk rujukan sahaja.)
+
 ## Pengajaran
 - Hujung segmen mesti tunggu perkataan habis (semak RMS): "RM840" pernah terpotong jadi "804" bila segmen tamat 0.6 s awal.
 - Voiceover dengan take berulang: guna take lengkap TERAKHIR; sahkan dengan transcribe semula `voice_proc.wav`
