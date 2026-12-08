@@ -52,7 +52,7 @@ def V(id, a0, a1, src, v, why, s=1.04, s2=1.10):
 CARD = "p23"     # footage under full-screen cards is never seen
 SEGMENTS = [
     # hook + unit (presenter audio)
-    seg("hookA", 1.80, 3.58, "b10", 0.0, K(0.0, 1.08, CC, 1.14, 1.8), "'Lexus RX350' — front, lights on, title behind the car."),
+    seg("hookA", 1.80, 3.58, "b09", 0.0, K(0.0, 1.04, CC, 1.12, 1.8), "'Lexus RX350' — front 3/4 (user pick IMG_2709), title behind the car."),
     talk("hookB", 3.58, 5.66, "'F Sport tahun 2023' — presenter, title behind him and the car, exits."),
     talk("unit", 5.92, 11.14, "Grade 5A, mileage 16,000+ (odometer lower)."),
     talk("soalan", 11.78, 17.10, "Question: gaji berapa layak? Jom kira.", zoom=1.08),
@@ -74,7 +74,7 @@ SEGMENTS = [
     V("gear", 103.22, 104.56, "b99", 0.0, "8-speed gearbox (console)."),
     V("awd", 104.56, 106.54, "p24", 20.0, "All-wheel drive (POV rear)."),
     # exterior
-    V("luar", 123.58, 124.56, "b09", 1.8, "'Untuk bahagian luaran' (front 3/4)."),
+    V("luar", 123.58, 124.56, "b10", 1.0, "'Untuk bahagian luaran' (straight front, lights on)."),
     V("grille", 124.56, 127.06, "b08", 0.0, "Spindle grille F Sport (front)."),
     V("lampu", 127.18, 128.76, "b21", 0.5, "LED 3 biji mata (headlight animation)."),
     V("belakang", 128.76, 131.32, "b07", 0.0, "Full-width rear light bar."),
@@ -103,7 +103,7 @@ FRONT, CABIN = W + "still_front.png", W + "still_cabin.png"
 F1 = "/home/user/fonts_dl/f1/Formula1-Bold.ttf"
 MASK_MODEL = "birefnet-general-lite"
 BEHIND = [
-    dict(win=(1.80, 3.58), font=F1, top="LEXUS", main="RX*350*", bottom=590, width=860, top_scale=0.26, dim=0.42, enter="slam", exit=False),
+    dict(win=(1.80, 3.58), font=F1, top="LEXUS", main="RX*350*", bottom=740, width=860, top_scale=0.26, dim=0.42, enter="slam", exit=False),
     dict(win=(3.58, 5.66), font=F1, top="LEXUS · F SPORT", main="RX*350*", bottom=930, width=860, top_scale=0.22, dim=0.42, enter="settle", exit=True),
 ]
 
