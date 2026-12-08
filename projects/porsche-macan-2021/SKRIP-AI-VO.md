@@ -11,7 +11,7 @@ Anggaran panjang: ~75 s. Susunan poji padu: hook → unit → soalan → kira-ki
 | # | Bahagian | Ayat | Shot / kad |
 |---|---|---|---|
 | 1 | HOOK | Porsche Macan facelift, tahun 2021. | 2732 belakang, LED penuh · tajuk PORSCHE / MACAN di belakang kereta |
-| 2 | UNIT | Warna kelabu, grade **[___]**, mileage original lapan belas ribu kilometer sahaja. | 2739 depan 3/4 → 2745 odometer 18,084 km |
+| 2 | UNIT | Warna kelabu, grade 4.5, mileage original lapan belas ribu kilometer sahaja. | 2739 depan 3/4 → 2745 odometer 18,084 km |
 | 3 | HARGA | Yang ini kita nak jual pada harga RM240,000, belum lagi on the road. | 2754 POV depan · lower-third harga |
 | 4 | SOALAN | Jadi, gaji berapakah yang layak untuk memiliki unit yang ada dekat depan mata korang sekarang ini? Jom kita buat kira-kira. | 2751 belakang |
 | 5 | KIRA | Untuk harga bodi dia adalah RM240,000. | Kad: HARGA BODY (counter) |
@@ -40,7 +40,7 @@ Model suara baca perkataan lebih tepat daripada angka. Ini yang dihantar ke TTS,
 
 ```
 01 Porsche Macan facelift, tahun dua ribu dua puluh satu.
-02 Warna kelabu, grade [___], mileage original lapan belas ribu kilometer sahaja.
+02 Warna kelabu, grade four point five, mileage original lapan belas ribu kilometer sahaja.
 03 Yang ini kita nak jual pada harga dua ratus empat puluh ribu ringgit, belum lagi on the road.
 04 Jadi, gaji berapakah yang layak untuk memiliki unit yang ada dekat depan mata korang sekarang ini? Jom kita buat kira-kira.
 05 Untuk harga bodi dia adalah dua ratus empat puluh ribu ringgit.
