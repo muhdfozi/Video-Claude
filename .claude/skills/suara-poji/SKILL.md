@@ -87,7 +87,16 @@ Contoh: "Model CLE 53 AMG ni sexy betul lah ❤️‍🔥" · "Korang rasa lawa 
 **Audio video siap:** suara bawah muzik latar berterusan (trough ~−39 dB). Untuk ambil suara user daripada video
 TikTok (contoh rujukan klon suara), asingkan dulu dengan Demucs `htdemucs --two-stems vocals`.
 
-## 2b. Klon suara AI (percubaan tanpa rakam VO)
+## 2b. Klon suara AI (percubaan tanpa rakam VO) — DIHENTIKAN oleh user (Dis 2026)
+
+**Keputusan user:** percubaan klon suara dihentikan. Hasil F5-TTS "macam bukan aku": terlalu laju, tiada naik turun
+nada (rujukan diambil dari video TikTok yang dah dijump-cut + dimampatkan, jadi model tiru rentak rata itu).
+User tak teruskan dengan ElevenLabs. **Jangan cadang klon suara lagi melainkan user minta.** Video seterusnya
+guna suara sebenar user (cakap depan kamera atau VO yang dia rakam sendiri).
+Kalau user minta semula: guna rakaman MENTAH (ada jeda semula jadi, tiada muzik), bukan video siap; untuk
+intonasi naik turun, ElevenLabs Professional Voice Clone (plan Creator, web) paling sesuai.
+
+Nota teknikal percubaan (rujukan sahaja):
 
 - Model: `mesolitica/Malaysian-F5-TTS-v3` (`checkpoints/model_220000.pt`, ambil `ema_model_state_dict` sahaja),
   vocab F5-TTS asal (2546). Lesen **CC-BY-NC-4.0 (bukan komersial)** — beritahu user sebelum guna untuk video jualan.
