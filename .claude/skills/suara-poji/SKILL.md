@@ -9,6 +9,11 @@ Dikaji daripada suara asal user (transcript Whisper): `projects/alphard-z`, `gr8
 `honda-prelude`, `mercedes-cla`, `mercedes-cla-v2`, `vellfire-z/voiceover_words.json`, dan VO Audi RS6
 (`projects/audi-rs6-avant/edl.py`). Fail-fail ini ada dalam branch `claude/exciting-curie-9vksnq`.
 
+**Sumber terbaru (Dis 2026), 5 video TikTok user yang dah upload** (gaya poji padu, paling tepat untuk video baru):
+Porsche 911 992 FL 2025 (vt.tiktok.com/ZSsoFxd9o), Alphard Z (ZSsoFKWrB), Mercedes-AMG CLE 53 (ZSsoFQDBB),
+Alphard Z JBL fully loaded (ZSsoFKEfG), Audi RS6 Avant (ZSsoFTmTB). Lihat §2a untuk frasa terkini.
+Bila ada percanggahan dengan transcript lama, **ikut §2a**.
+
 Skill ini tentang **apa yang dicakap dan bagaimana**. Gaya visual/editing ikut skill preset
 (`poji-padu`, `poji-hebat`, `style-kira-detail`, `tiktok-edit-style`).
 
@@ -47,6 +52,51 @@ Skill ini tentang **apa yang dicakap dan bagaimana**. Gaya visual/editing ikut s
 | CTA | "Jadi andai kata korang berminat, boleh saja tekan link yang ada. Assalamualaikum." · "So yang mana berminat, boleh saja tekan link yang ada." · "tekan link di bio" |
 
 **Partikel & tabiat:** "sahaja" selepas nombor bagus ("6,000 km sahaja", "RM250,000 sahaja") · "lah", "kan", "je", "pun", "dah", "tu" · "of course", "basically", "which is", "and then", "so", "guys", "everything" · ulang untuk tekanan ("sangat-sangat").
+
+## 2a. Gaya terkini (dari 5 video TikTok poji padu) — UTAMAKAN ini
+
+Skrip "gaji layak" versi terbaru, ayat demi ayat (contoh CLE 53 / Audi RS6 / Alphard Z):
+
+| Bahagian | Cara dia sebut sekarang |
+|---|---|
+| Hook | Terus nama penuh + tahun, tiada salam: "Mercedes AMG CLE 53 4Matic Plus tahun 2024." · "Porsche 911 facelift yang baru tahun 2025." · "Audi RS6 Avant tahun 2021." · kadang "Hari ni kita ada sebuah unit Toyota Alphard Z fully loaded tahun 2025." |
+| Daya tarik harga | "Harga dia hampir RM120,000 lebih murah berbanding dengan harga rasmi Mercedes Malaysia." · "Kalau dulu beli baru, harga rasmi Audi Malaysia lebih RM1,000,000." |
+| Asal unit | "Unit ni adalah Japan spec / UK spec." · "unit recon imported daripada Jepun, belum lagi diregisterkan di Malaysia." |
+| Grade / mileage | "(Unit ni) datang dengan grade 5A dan mileage original hanya [X] km sahaja." |
+| Soalan | "Jadi, berapakah gaji yang layak untuk pakai/memiliki [model] ni?" |
+| Masuk kira | "Jom kita buat kira-kira." / "Jom, kita kira." |
+| Harga bodi | "**Pertama sekali**, untuk harga bodi(nya) yang kita nak jual adalah RM[X]." |
+| Kos | Ringkas, tanpa "untuk … pula": "Insurans NCD 55% (anggaran / sekitar) RM[X]." · "Road tax 2.5 adalah RM840." · "Road tax 3 liter adalah RM2,130." · "Processing fee (company) RM2,800." |
+| Jumlah | "**Total up semua, on the road menjadi** RM[X] lebih sahaja." |
+| Full loan | "Kalau korang buat loan 9 tahun tanpa letak down payment, full loan, korang akan dapat bulanan sekitar RM[X] lebih (sahaja) dengan interest rate 2.3%." |
+| Kereta performance | "So kereta performance macam ni tak boleh buat full loan. Down payment haruslah 20%, iaitu RM[X] lebih sahaja. Insurans, road tax dan (juga) fee masuk dalam loan. Jadi jumlah loan hanya RM[X] lebih." · "Dengan interest rate 2.3%, buat loan 9 tahun, bulanan korang (dalam) RM[X] lebih sahaja." |
+| Rule | "Dan rules paling simple, bulanan tak (boleh) lebih 1 per 3 daripada gaji korang." |
+| Jawapan | "(Jadi) kalikan / darab sahaja dengan 3. Untuk loan 9 tahun, gaji yang diperlukan adalah RM[X] lebih sahaja." · "Dan inilah gaji yang selayaknya untuk (korang) masuk loan [model] ni." |
+| Enjin | "Untuk engine 4 liter V8 twin turbo dengan mild hybrid, 600 PS dan 800 Nm torque, quattro all-wheel drive, 0 ke 100 mengambil masa 3.6 saat sahaja." (senarai padat, angka + unit Inggeris: PS, Nm torque) |
+| Feature | "Unit ni datang dengan serba lengkap." · "Dah siap package dengan…" · "Tambahan lagi, datang dengan…" · "…dan macam-macam lagi." · senarai satu-satu tanpa kata sambung (seat, meter full digital, 360 camera, aircon 4-zone, wireless charger, panoramic sunroof) |
+| Penutup feature | Satu ayat padu: "Laju macam supercar, tapi boleh guna hari-hari beli barang." |
+| Tawaran | "Kita bagi waranti 8 tahun, unlimited mileage dan unlimited claim." (bila ada promo) |
+| CTA | "Jadi andai kata korang berminat dengan unit [model] ni, (macam biasa) boleh saja tekan link yang ada di bio (saya)." |
+
+**Caption TikTok (teks post):** satu ayat pendek gaya perbualan + ❤️‍🔥 + 4–5 hashtag.
+Contoh: "Model CLE 53 AMG ni sexy betul lah ❤️‍🔥" · "Korang rasa lawa tak 911 facelift ni?" ·
+"Audi RS6 ni dah mampu milik sangat dah" · "Toyota Alphard Fully Loaded JBL susah nak dapat kan? ❤️‍🔥" ·
+"Toyota Alphard Z siap semuanya ❤️‍🔥". Hashtag: model (#alphardz #cle53 #audirs6), jenama, + umum
+(#recondcarkl #keretarecondkl #recondcarnearme #tiktokmalaysia #fypmalaysia).
+
+**Audio video siap:** suara bawah muzik latar berterusan (trough ~−39 dB). Untuk ambil suara user daripada video
+TikTok (contoh rujukan klon suara), asingkan dulu dengan Demucs `htdemucs --two-stems vocals`.
+
+## 2b. Klon suara AI (percubaan tanpa rakam VO)
+
+- Model: `mesolitica/Malaysian-F5-TTS-v3` (`checkpoints/model_220000.pt`, ambil `ema_model_state_dict` sahaja),
+  vocab F5-TTS asal (2546). Lesen **CC-BY-NC-4.0 (bukan komersial)** — beritahu user sebelum guna untuk video jualan.
+- Rujukan: klip suara user ≤ 11 s, potong pada sempadan perkataan (Whisper word timestamps), + 0.4 s senyap,
+  teks rujukan TEPAT dengan nombor ditulis ikut sebutan. Rujukan > 12 s dipotong F5 → sisa perkataan rujukan
+  bocor ke awal klip ("…sahaja").
+- Teks jana: nombor dalam perkataan ("dua ratus empat puluh ribu", "grade four point five", "two point oh turbo").
+- CPU sahaja: ~5 min untuk satu klip 10–15 s (nfe 32). Jangan jalankan proses berat lain serentak.
+- torchaudio baru perlukan torchcodec yang rosak di sini: tampal `torchaudio.load` dengan `soundfile`.
 
 ## 3. Susunan video (format yang dia ulang)
 
