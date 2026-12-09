@@ -66,8 +66,8 @@ def ease_out(x):
     return 1 - (1 - max(0.0, min(1.0, x))) ** 3
 
 
-def money(v, prefix="RM"):
-    return prefix + f"{v:,.0f}"
+def money(v, prefix="RM", dec=0):
+    return prefix + f"{v:,.{dec}f}"
 
 
 def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=None):
@@ -128,7 +128,7 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=N
     def flash(t0):
         add(t0, t0 + 0.2, "{" + A7 + rf"\p1\bord0\shad0\c{C('FFF3DC')}&\1a&H60&\t(0,180,\1a&HFF&)" + "}" + rect(0, 0, 1080, 1920), 9)
 
-    def counter(t0, t1, to, y, fs=190, dur=1.2, prefix="RM", col=None, x=540, an=5, glow=True, sfx="cash", pre=""):
+    def counter(t0, t1, to, y, fs=190, dur=1.2, prefix="RM", col=None, x=540, an=5, glow=True, sfx="cash", pre="", dec=0):
         col = col or ACC
         n = max(1, int(dur * FPS))
         for i in range(n):
@@ -136,12 +136,12 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=N
             if a >= t1: break
             v = to * ease_out((i + 1) / n)
             add(a, min(b, t1), "{" + rf"\an{an}\pos({x:.0f},{y:.0f})" + (r"\fad(120,0)" if i == 0 else "") + MONT
-                + rf"\fs{fs}\bord0\shad0\c{col}&" + "}" + pre + money(v, prefix), 8)
+                + rf"\fs{fs}\bord0\shad0\c{col}&" + "}" + pre + money(v, prefix, dec), 8)
         if t0 + dur < t1:
             if glow:
                 add(t0 + dur, t1, "{" + rf"\an{an}\pos({x:.0f},{y:.0f})\fad(0,180)" + MONT
-                    + rf"\fs{fs}\bord8\blur20\shad0\c{col}&\3c{col}&\alpha&HB4&\t(0,250,\alpha&HD8&)" + "}" + pre + money(to, prefix), 7)
-            add(t0 + dur, t1, "{" + rf"\an{an}\pos({x:.0f},{y:.0f})\fad(0,180)" + MONT + rf"\fs{fs}\bord0\shad0\c{col}&" + "}" + pre + money(to, prefix), 8)
+                    + rf"\fs{fs}\bord8\blur20\shad0\c{col}&\3c{col}&\alpha&HB4&\t(0,250,\alpha&HD8&)" + "}" + pre + money(to, prefix, dec), 7)
+            add(t0 + dur, t1, "{" + rf"\an{an}\pos({x:.0f},{y:.0f})\fad(0,180)" + MONT + rf"\fs{fs}\bord0\shad0\c{col}&" + "}" + pre + money(to, prefix, dec), 8)
         if sfx: sfx_events.append((t0, sfx))
 
     def ticks(t0, t1, x, y, w, h, L=44, th=5, layer=8):
@@ -264,7 +264,7 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=N
             if st >= b: continue
             if k == "counter":
                 if it.get("lab"): typewriter(st - 0.15 if st - 0.15 > a else st, b, it["lab"].upper(), 540, it["y"] - it.get("fs", 190) * 0.62 - 30, fs=30, col=GREY)
-                counter(st, b, it["to"], it["y"], it.get("fs", 190), it.get("dur", 1.2), pre=it.get("pre", ""))
+                counter(st, b, it["to"], it["y"], it.get("fs", 190), it.get("dur", 1.2), prefix=it.get("prefix", "RM"), pre=it.get("pre", ""), dec=it.get("dec", 0))
                 if it.get("sub"):
                     add(st + 0.35, b, "{" + rf"\an5\move(540,{it['y'] + it.get('fs', 190)*0.62 + 30:.0f},540,{it['y'] + it.get('fs', 190)*0.62 + 14:.0f},0,220)\fad(150,180)" + MONO
                         + rf"\fs34\fsp3\bord0\shad0\c{GREY}&" + "}" + it["sub"], 8)
