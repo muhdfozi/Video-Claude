@@ -34,8 +34,8 @@ SEGMENTS = [
     S("hookA", 13.44, 15.00, "b32", 0.1, "'Gaji berapakah yang layak untuk' over the rear 3/4 (full LED bar)."),
     S("hookB", 15.00, 16.62, "b39", 0.2, "'memiliki Porsche Macan ni?' over the front 3/4."),
     # car
-    S("intro", 0.00, 4.44, "m54", 0.5, "Porsche Macan facelift 2021 (POV)."),
-    S("grade", 5.20, 10.10, "m54", 5.0, "Grade 4.5, mileage original hanya..."),
+    S("intro", 0.00, 4.88, "m54", 0.5, "Porsche Macan facelift 2021 (POV)."),
+    S("grade", 4.88, 10.10, "m54", 5.0, "Grade 4.5, mileage original hanya..."),
     S("mile", 10.10, 12.74, "b45", 0.0, "'18,000 lebih kilometer' over the meter (odometer 18,084 km).", 1.03, 1.10),
     # maths
     S("jom", 16.64, 18.32, "m54", 10.2, "Jom kira."),
