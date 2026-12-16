@@ -292,6 +292,32 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=N
         if cd.get("footer"):
             add(a + 0.3, b, "{" + rf"\an5\pos(540,1790)\fad(150,180)" + MONO + rf"\fs22\fsp5\bord0\shad0\c{DIM}&" + "}" + cd["footer"].upper(), 8)
 
+    # ------------------------------------------------------------ HUD counter ring on footage (e.g. counting speakers)
+    for hd in SR.get("huds", []):
+        a = T(hd["win"][0]); b = T_end(hd["win"][1])
+        if a is None or b is None or b <= a: continue
+        n = hd["n"]; cx, cy = hd.get("x", 868), hd.get("y", 330); r0, r1 = hd.get("r0", 74), hd.get("r1", 96)
+        times = [T(t) for t in hd["times"]]
+        gap = 5
+        add(a, b, "{" + rf"\an5\pos({cx},{cy})\fad(200,200)\p1\bord0\shad0\c{BLACK}&\1a&H58&" + "}" + rrect(2 * r1 + 40, 2 * r1 + 40, r1 + 20), 5)
+        if hd.get("label"):
+            add(a, b, "{" + rf"\an5\pos({cx},{cy - r1 - 46})\fad(200,200)" + MONO + rf"\fs26\fsp6\bord2\3c{BLACK}&\3a&H60&\shad0\c{ACC}&" + "}" + hd["label"].upper(), 8)
+        for i in range(n):
+            a0, a1 = i * 360 / n + gap / 2, (i + 1) * 360 / n - gap / 2
+            add(a, b, "{" + A7 + rf"\fad(200,200)\p1\bord0\shad0\c{DIM}&" + "}" + arc(cx, cy, r0, r1, a0, a1), 6)
+            if i < len(times) and times[i] is not None and times[i] < b:
+                add(times[i], b, "{" + A7 + rf"\fad(60,200)\p1\bord0\shad0\c{ACC}&" + "}" + arc(cx, cy, r0, r1, a0, a1), 7)
+                add(times[i], b, "{" + A7 + rf"\fad(60,200)\p1\bord6\blur10\3c{ACC}&\c{ACC}&\alpha&HD0&\shad0" + "}" + arc(cx, cy, r0, r1, a0, a1), 6)
+                sfx_events.append((times[i], "ding"))
+        # centre number: 0 until the first count, then each count pops in
+        edges = [a] + [t for t in times if t is not None and a <= t < b] + [b]
+        for k in range(len(edges) - 1):
+            t0, t1 = edges[k], edges[k + 1]
+            if t1 <= t0: continue
+            pop = r"\fscx70\fscy70\t(0,120,\fscx112\fscy112)\t(120,200,\fscx100\fscy100)" if k else r"\fad(200,0)"
+            add(t0, t1, "{" + rf"\an5\pos({cx},{cy - 8})" + pop + MONT + rf"\fs84\bord0\shad0\c{WHITE}&" + "}" + str(k), 8)
+        add(a, b, "{" + rf"\an5\pos({cx},{cy + 44})\fad(200,200)" + MONO + rf"\fs24\fsp4\bord0\shad0\c{GREY}&" + "}" + f"/ {n}", 8)
+
     # ------------------------------------------------------------ lower-thirds on footage
     LO = sorted(SR.get("lowers", []), key=lambda o: TS(o["at"]) or 0)
     for i, lo in enumerate(LO):
