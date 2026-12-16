@@ -456,7 +456,8 @@ def write_wav(p, x):
 vraw = os.path.join(args.work, "voice_raw.wav"); vproc = os.path.join(args.work, "voice_proc.wav")
 write_wav(vraw, voice)
 subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vraw, "-af",
-                (STUDIO_CHAIN if VOICE == "studio" else LOCATION_CHAIN if VOICE == "location" else
+                ("anull" if VOICE == "raw" else                # finished soundtrack (e.g. music-only video): no voice processing
+                 STUDIO_CHAIN if VOICE == "studio" else LOCATION_CHAIN if VOICE == "location" else
                 "highpass=f=90,afftdn=nr=8:nf=-38,equalizer=f=250:t=q:w=1.2:g=-2.5,equalizer=f=3500:t=q:w=1.5:g=2,"
                 "acompressor=threshold=0.08:ratio=3:attack=5:release=120:makeup=1.6,"
                 "loudnorm=I=-15:TP=-2:LRA=9"), "-ar", str(SR), vproc], check=True)
