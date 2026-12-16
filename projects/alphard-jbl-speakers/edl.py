@@ -30,13 +30,13 @@ def K(a0, a1, s=1.08, s2=1.16, c=(0.5, 0.45)):
 SEGMENTS = [
     seg("intro", 0.00, 18.50, "c32", O32, [(0.0, 1.05, 0.5, 0.45), (18.5, 1.18, 0.5, 0.45)], "Hook + AH30 17 vs AGH40 15 speakers, 'jom ikut saya'."),
     seg("b1", A34(0.00), A34(18.82), "c34", O34, [(0.0, 1.05, 0.5, 0.5), (18.82, 1.14, 0.5, 0.5)], "Bahagian 1: dashboard 1-5, driver door 6, passenger door 7."),
-    seg("b2", A41(0.00), A41(13.30), "c41", O41, [(0.0, 1.05, 0.5, 0.5), (13.3, 1.14, 0.5, 0.5)], "Bahagian 2: rear doors 8-12."),
+    seg("b2", A41(0.00), A41(13.86), "c41", O41, [(0.0, 1.05, 0.5, 0.5), (13.86, 1.14, 0.5, 0.5)], "Bahagian 2: rear doors 8-12."),
     seg("b3", A39(0.00), A39(18.62), "c39", O39, [(0.0, 1.05, 0.5, 0.5), (18.62, 1.14, 0.5, 0.5)], "Bahagian 3: tailgate 13-15 + CTA."),
 ]
 
 F1 = "/home/user/fonts_dl/f1/Formula1-Bold.ttf"
 MASK_MODEL = "birefnet-general-lite"
-BEHIND = [dict(win=(0.00, 4.06), font=F1, top="TOYOTA ALPHARD", main="*JBL*", bottom=720, width=900, top_scale=0.22,
+BEHIND = [dict(win=(0.00, 4.06), font=F1, top="TOYOTA ALPHARD", main="*JBL*", bottom=790, width=880, top_scale=0.115,
                dim=0.40, enter="slam", exit=True)]
 
 SPEAKERS = [A34(5.88), A34(6.76), A34(7.88), A34(9.02), A34(10.42), A34(13.20), A34(16.38),
