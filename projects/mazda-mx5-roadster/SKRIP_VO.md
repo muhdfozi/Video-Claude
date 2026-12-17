@@ -1,20 +1,22 @@
-# Mazda MX-5 Roadster S Special 2023: skrip voiceover (poji padu)
+# Mazda MX-5 Roadster S Special 2023: skrip voiceover (poji padu) v2
 
-Anggaran panjang VO: 85–95 saat. Baca santai. Rekod setiap baris sebagai satu take, dan berhenti sekejap antara baris.
+Anggaran panjang VO: 90–100 saat. Baca santai. Rekod setiap baris sebagai satu take, dan berhenti sekejap antara baris.
 
-## 1. HOOK (0–7 s)
-> "Berat cuma satu tan, manual 6 speed, bumbung boleh buka.
+## 1. HOOK (0–6 s)
+> "Roadster manual, dah siap dengan BRIDE, TE37, dan TEIN.
 > Ini Mazda MX-5 Roadster S Special, tahun 2023."
 
 *Footage: IMG_3003 (3/4 depan, tajuk MX-5 di belakang kereta), kemudian IMG_2984 (sisi penuh).*
 
-**Hook ganti (pilih satu):**
-> "Kalau korang nak kereta yang buat korang senyum setiap kali drive, ini jawapannya. Mazda MX-5 Roadster tahun 2023."
+**Hook ganti:**
+> "Kalau korang nak kereta yang buat korang senyum setiap kali drive, ini jawapannya. Mazda MX-5 Roadster, tahun 2023."
 
-## 2. VALUE (7–13 s)
-> "Warna Zircon Sand. Unit ni dah siap dengan BRIDE bucket seat, rim sport, dan bodykit. Tinggal masuk, terus drive."
+## 2. VALUE (6–13 s)
+> "Mileage baru 37,920 km, grade 4.5, dan dah lulus pemeriksaan 120 poin SCRUT.
+> Warna Zircon Sand, memang jarang jumpa."
 
-*Footage: IMG_2985, IMG_2990 (BRIDE), IMG_2989 (rim).*
+*Lower: GRADE 4.5, odometer 37,920 KM, SCRUT 120-POINT.*
+*Footage: IMG_2985 (3/4 depan), IMG_2987 (depan).*
 
 ## 3. SOALAN (13–17 s)
 > "Jadi, berapa gaji yang layak untuk pakai MX-5 ni? Jom kita kira-kira."
@@ -38,7 +40,7 @@ Anggaran panjang VO: 85–95 saat. Baca santai. Rekod setiap baris sebagai satu 
 *Footage antara kad: IMG_3006, IMG_3007 (POV pusing kereta), IMG_2998 (belakang).*
 
 ## 5. ENJIN & PEMANDUAN (52–66 s)
-> "Untuk enjin, Skyactiv-G 1.5 liter, 132 PS, 152 Nm, dan rev sampai 7,500 rpm.
+> "Untuk enjin, Skyactiv-G 1.5 liter naturally aspirated, 132 PS, 152 Nm, dan rev sampai 7,500 rpm.
 > Gearbox manual 6 speed, pacu roda belakang.
 > Berat dia cuma 1,010 kg, dengan agihan berat 50:50 depan belakang.
 > Ditambah dengan Kinematic Posture Control, jadi masuk selekoh lagi stabil.
@@ -46,24 +48,25 @@ Anggaran panjang VO: 85–95 saat. Baca santai. Rekod setiap baris sebagai satu 
 
 *Footage: IMG_2992 (gear knob manual), IMG_3001/3002 (belakang rendah), IMG_2982/2983 (jauh), IMG_3004.*
 
-## 6. LUARAN (66–76 s)
-> "Untuk bahagian luaran, lampu LED depan, front lip, side skirt, dan rear diffuser.
-> Rim sport 6 spoke, stance rendah, dan double exhaust tip di belakang.
+## 6. LUARAN & UPGRADE (66–78 s)
+> "Untuk bahagian luaran, rim RAYS TE37 warna gunmetal,
+> suspension TEIN, jadi stance dia rendah dan kemas.
+> Lampu LED depan, dengan bodykit front lip dan side skirt.
 > Bumbung soft top boleh buka tutup dengan sebelah tangan je."
 
-*Footage: IMG_2987 (depan), IMG_2995/2996 (rim dan rear fender), IMG_3002 (exhaust), IMG_3008 (bumbung).*
+*Lower: RAYS TE37 GUNMETAL (IMG_2989 / IMG_2995), TEIN SUSPENSION (IMG_3002, rendah dari belakang), LED + BODYKIT (IMG_3004), SOFT TOP (IMG_3008).*
 
-## 7. DALAMAN (76–86 s)
-> "Untuk dalaman pula, BRIDE bucket seat, steering dan gear knob balut kulit.
-> Skrin Mazda Connect, aircond auto, dan keyless push start.
+## 7. DALAMAN (78–90 s)
+> "Untuk dalaman pula, dua-dua seat dah tukar BRIDE Classic full bucket.
+> Steering multifunction, skrin Mazda Connect dengan Bluetooth, aircond auto, dan keyless push start.
 > Boot belakang pun muat untuk beg weekend."
 
-*Footage: IMG_3009 (POV seat), IMG_2990, IMG_2991 (kabin), IMG_2993, IMG_2997 (boot), IMG_3010.*
+*Lower: BRIDE CLASSIC ×2 (IMG_2990, IMG_3009), MAZDA CONNECT (IMG_2991), BOOT (IMG_2997).*
 
-## 8. CTA (86–92 s)
-> "Kalau korang berminat dengan unit Mazda MX-5 ni, boleh terus tekan link di bio."
+## 8. CTA (90–96 s)
+> "Kalau korang berminat dengan unit Mazda MX-5 ni, boleh terus tekan link di bio. Boleh juga book test drive."
 
-*Footage: IMG_2988 (3/4 atas), kad BERMINAT? + TEKAN LINK DI BIO.*
+*Footage: IMG_2988 (3/4 atas), IMG_3010, kad BERMINAT? + TEKAN LINK DI BIO.*
 
 ---
 
@@ -85,18 +88,16 @@ Anggaran panjang VO: 85–95 saat. Baca santai. Rekod setiap baris sebagai satu 
 
 Formula: bulanan = loan × (1 + 2.3% × tahun) ÷ (12 × tahun).
 
-## Spec rujukan (JDM Roadster S Special Package, ND5RC, 6MT)
-- Enjin P5-VP[RS] Skyactiv-G 1.5, 1,496 cc, 132 PS @ 7,000 rpm, 152 Nm @ 4,500 rpm, redline 7,500 rpm
-- 6MT, RWD, berat 1,010 kg, agihan 50:50, WLTC 16.8 km/L
-- 3,915 × 1,735 × 1,235 mm, wheelbase 2,310 mm
-- Kinematic Posture Control (standard sejak update Dis 2021)
-- Stock: LED headlamp, 16" alloy (195/50R16), auto aircon, smart key, Mazda Connect
-- 0–100 km/j sekitar 8.3 s (angka Mazda Eropah untuk 1.5 132 PS)
+## Detail unit (dari user)
+- Mileage 37,920 km, grade 4.5, SCRUT Certified 120-Point Inspection
+- RAYS TE37 gunmetal grey, BRIDE Classic full bucket ×2, TEIN suspension
 
-## Perlu confirm sebelum rekod
-1. **Road tax:** S Special Package Jepun ialah 1.5 L (1,496 cc). Kadar Semenanjung untuk 1,401–1,600 cc ialah **RM90**, bukan RM380. RM380 ialah kadar untuk 2.0 L. Skrip di atas guna RM90.
-2. **Modifikasi:** dalam footage nampak BRIDE bucket seat, rim 6-spoke gunmetal, front lip/side skirt/diffuser, kereta rendah, dan exhaust tip berkembar. Confirm:
-   - Dua-dua seat BRIDE, atau seat penumpang sahaja?
-   - Jenama rim (kalau nak sebut)?
-   - Ada suspension/coilover dan exhaust aftermarket (kalau nak sebut)?
-3. **Shot yang tiada (pilihan):** ruang enjin, meter/odometer (mileage), dan bumbung tengah dibuka. Kalau ada, video akan lebih padat.
+## Spec rujukan (JDM Roadster S Special Package, ND5RC, 6MT)
+- Enjin P5-VP[RS] Skyactiv-G 1.5 NA, 1,496 cc, 132 PS @ 7,000 rpm, 152 Nm @ 4,500 rpm, redline 7,500 rpm
+- 6MT, RWD, berat 1,010 kg, agihan 50:50, WLTC 16.8 km/L
+- Double wishbone depan, multi-link belakang
+- Kinematic Posture Control (standard sejak update Dis 2021)
+
+## Nota
+- **Soft top:** iklan tulis "Electrically Operated Soft-Top Roof", tapi soft top MX-5 ND dibuka secara **manual** (yang elektrik ialah versi RF, bumbung keras). Skrip guna "buka tutup dengan sebelah tangan".
+- **Exhaust:** tak disebut dalam detail, jadi tak dimasukkan dalam skrip.
