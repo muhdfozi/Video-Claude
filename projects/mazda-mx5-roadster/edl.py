@@ -2,7 +2,7 @@
 — POJI PADU (showroom theme), voiceover only.
 Audio = vo_df.wav (Drive "Voiceover/Jalan 1-48G 45.m4a", 815.5 s with many retakes, DeepFilterNet3).
 Takes used: intro 2.14-22.10 (drops "Guys, hari ni kita ada sebuah unit"), question 23.34-29.08,
-maths take 1 30.74-51.38, DP take 2 142.18-149.68, loan take 1 66.66-71.78 ("137,000 lebih"),
+maths take 1 30.74-51.38, DP take 2 142.18-149.68, loan take 2 149.68-155.50,
 monthly + rule + salary take 2 156.70-180.18, engine 191.82-225.24, exterior 430.44-460.46,
 interior + boot + CTA 789.52-813.30 (drops "yang saya mention sebelum ini").
 Numbers (road tax for 1,496 cc = RM90): OTR 165,000 + 2,500 + 90 + 2,800 = RM170,390; DP 20% RM33,000;
@@ -51,7 +51,7 @@ SEGMENTS = [
     V("kos3", 44.46, 46.94, "c83", 0.3, "Ledger: processing fee (rear)."),
     V("otr", 46.94, 51.38, CARD, 0.0, "Card: OTR RM170,390."),
     V("dp", 142.18, 149.68, CARD, 0.0, "Card: DP 20% RM33,000 (take 2)."),
-    V("loan", 66.66, 71.78, CARD, 0.0, "Card: loan RM137,390 (take 1, '137,000 lebih')."),
+    V("loan", 149.68, 155.50, CARD, 0.0, "Card: loan RM137,390 (take 2, keeps audio monotonic)."),
     V("bulanan", 156.70, 165.64, CARD, 0.0, "Card: 2.3%, 9 yrs RM1,535.46 (+ 7/5 yr chips)."),
     V("rule1", 165.64, 168.14, "c82", 0.5, "'Rules paling simple' (rear, far)."),
     V("rule2", 168.14, 171.66, "p05", 7.0, "'1/3 daripada gaji korang' (POV)."),
@@ -113,9 +113,9 @@ SHOWROOM = dict(
         dict(win=(142.18, 149.68), kicker="Downpayment · 20% harga body", heading="DP *20%*", head_fs=130, ghost="DEPOSIT",
              items=[dict(kind="chip", at=145.30, text="20% × RM165,000", y=700, fs=34, solid=True),
                     dict(kind="counter", at=148.28, to=33000, y=1100, fs=180, lab="Downpayment", sub="Booking termasuk dalam DP")]),
-        dict(win=(66.66, 71.78), kicker="On the road − downpayment", heading="JUMLAH *LOAN*", head_fs=120, ghost="LOAN",
-             items=[dict(kind="chip", at=66.70, text="INSURANS + ROAD TAX + FEE MASUK LOAN", y=700, fs=30),
-                    dict(kind="counter", at=69.28, to=137390, y=1100, fs=170, lab="Jumlah loan",
+        dict(win=(149.68, 155.50), kicker="On the road − downpayment", heading="JUMLAH *LOAN*", head_fs=120, ghost="LOAN",
+             items=[dict(kind="chip", at=149.72, text="INSURANS + ROAD TAX + FEE MASUK LOAN", y=700, fs=30),
+                    dict(kind="counter", at=152.36, to=137390, y=1100, fs=170, lab="Jumlah loan",
                          sub="RM170,390 − RM33,000")]),
         dict(win=(156.70, 165.64), kicker="Loan RM137,390", heading="ANSURAN", head_fs=130, ghost="BULAN",
              items=[dict(kind="chip", at=157.26, text="INTEREST 2.30%", y=520, solid=True),
