@@ -107,6 +107,49 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B"):
             add(t0, t1, "{" + rf"\an{an}{mv}\fad(120,180)" + MONT + rf"\fs{fs}\bord10\blur18\shad0\c{ACC}&\3c{ACC}&\alpha&HC8&" + "}" + plain, layer - 1)
         add(t0, t1, "{" + rf"\an{an}{mv}\fad(120,180)\blur6\t(0,220,\blur0)" + MONT + rf"\fs{fs}\bord0\shad0\c{col}&" + "}" + body, layer)
 
+    T3 = SR.get("text3d")              # optional extruded "3D" lettering for lower-thirds (cards stay flat)
+    if T3:
+        _F["t3"] = T3["path"]
+        F3 = r"\fn" + T3["family"]
+
+    def _shade(hexcol, k):
+        r, g, b = (int(hexcol[i:i + 2], 16) for i in (0, 2, 4))
+        return C(f"{int(r * k):02X}{int(g * k):02X}{int(b * k):02X}")
+
+    def _lift(hexcol):
+        r, g, b = (int(hexcol[i:i + 2], 16) for i in (0, 2, 4))
+        return C("".join(f"{min(255, int(v * 1.08 + 28)):02X}" for v in (r, g, b)))
+
+    def text3d(t0, t1, text, x, y, fs, depth=None, layer=8, fsp=0, enter=True, white="F5F3EE"):
+        """Extruded lettering: `depth` stacked copies stepping down-right (dark -> lighter toward the face), a lit face,
+        and a thin dark rim. *word* = accent colour. Enters by flipping up (\\frx) out of a blur."""
+        depth = depth if depth is not None else max(3, int(fs / 12))
+        step = T3.get("step", (0.11, 0.14))
+        dx, dy = fs * step[0] / depth, fs * step[1] / depth     # total extrusion = step * fs
+        parts = text.split("*")
+        def body(face_k, side=False):
+            out = ""
+            for i, p in enumerate(parts):
+                if not p: continue
+                base = accent if i % 2 else white
+                out += r"{\c" + (_shade(base, face_k) if side else C(base)) + "&}" + p
+            return out
+        org = rf"\org({x:.0f},{y:.0f})"
+        anim = (rf"\frx-75\t(0,320,0.6,\frx0)" if enter else "")
+        common = rf"\an5{org}\fad(90,180)" + anim + F3 + rf"\fs{fs}\fsp{fsp}\shad0"
+        # soft contact shadow
+        add(t0, t1, "{" + rf"\pos({x + dx * depth + fs * 0.04:.0f},{y + dy * depth + fs * 0.07:.0f})" + common
+            + rf"\bord{max(2, fs * 0.05):.0f}\blur{max(4, fs * 0.11):.0f}\c&H000000&\3c&H000000&\alpha&H70&" + "}" + text.replace("*", ""), layer - 3)
+        for k in range(depth, 0, -1):
+            kk = 0.16 + 0.34 * (1 - k / depth)          # far side dark, near side lighter
+            add(t0, t1, "{" + rf"\pos({x + dx * k:.0f},{y + dy * k:.0f})" + common + rf"\bord0" + "}" + body(kk, side=True), layer - 2)
+        # face: rim + bright fill, top half lit (clip) for a bevel-like gradient
+        add(t0, t1, "{" + rf"\pos({x:.0f},{y:.0f})" + common + rf"\bord2\3c&H101010&" + "}" + body(1.0), layer - 1)
+        add(t0, t1, "{" + rf"\pos({x:.0f},{y:.0f})" + common + rf"\bord0\clip(0,{y - fs * 0.62:.0f},1080,{y - fs * 0.05:.0f})"
+            + "}" + "".join((r"{\c" + _lift(accent if i % 2 else white) + "&}" + p) for i, p in enumerate(parts) if p), layer)
+        add(t0, t1, "{" + rf"\pos({x:.0f},{y:.0f})" + common + rf"\bord0\clip(0,{y + fs * 0.05:.0f},1080,{y + fs * 0.7:.0f})"
+            + "}" + body(1.0).replace(r"{\c" + C(white), r"{\c" + _shade(white, 0.86)).replace(r"{\c" + C(accent), r"{\c" + _shade(accent, 0.82)), layer)
+
     def underline(t0, t1, y, w=120, x=540):
         add(t0 + 0.15, t1, "{" + A7 + rf"\fad(0,180)\clip({x - w/2:.0f},0,{x - w/2:.0f},1920)\t(0,260,\clip({x - w/2:.0f},0,{x + w/2:.0f},1920))"
             + rf"\p1\bord0\shad0\c{ACC}&" + "}" + rect(x - w / 2, y, w, 6), 8)
@@ -297,9 +340,22 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B"):
         if t1 <= t0: continue
         scrims.append((t0, t1))
         y = lo.get("y", 1500)
-        if lo.get("kicker"): typewriter(t0, t1, lo["kicker"].upper(), 540, y - lo.get("fs", 124) * 0.5 - 52, fs=32)
+        flat = not T3 or lo.get("box") or lo.get("counter")          # calculation lowers stay flat
+        if lo.get("kicker"):
+            if flat:
+                typewriter(t0, t1, lo["kicker"].upper(), 540, y - lo.get("fs", 124) * 0.5 - 52, fs=32)
+            else:
+                text3d(t0, t1, lo["kicker"].upper(), 540, y - lo.get("fs", 124) * 0.5 - 62, T3.get("kicker_fs", 40),
+                       depth=4, fsp=4, enter=False, white=accent)
         if lo.get("big"):
-            headline(t0 + 0.08, t1, lo["big"], y, lo.get("fs", 124)); sfx_events.append((t0 + 0.08, "thump" if lo.get("thump") else "click"))
+            if flat:
+                headline(t0 + 0.08, t1, lo["big"], y, lo.get("fs", 124))
+            else:
+                fs3 = int(lo.get("fs", 124) * T3.get("scale", 0.9))
+                plain = lo["big"].replace("*", "")
+                fs3 = int(min(fs3, fs3 * 940 / max(1, tw(plain, "t3", fs3))))
+                text3d(t0 + 0.08, t1, lo["big"], 540, y, fs3)
+            sfx_events.append((t0 + 0.08, "thump" if lo.get("thump") else "click"))
         if lo.get("counter"):
             cdef = lo["counter"]
             counter(t0 + 0.08, t1, cdef["to"], y, lo.get("fs", 150), cdef.get("dur", 1.2))

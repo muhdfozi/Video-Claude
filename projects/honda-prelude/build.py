@@ -544,6 +544,12 @@ if not args.hdr:
     enc += ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
     VF_OUT = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
 fontsdir = os.path.join(HERE, "fonts")
+if getattr(edl, "FONT_FILES", None):                  # extra fonts for the ASS layer (e.g. the user's Formula1)
+    _fd = os.path.join(args.work, "_fonts"); os.makedirs(_fd, exist_ok=True)
+    for _f in [os.path.join(fontsdir, x) for x in os.listdir(fontsdir)] + list(edl.FONT_FILES):
+        _dst = os.path.join(_fd, os.path.basename(_f))
+        if not os.path.exists(_dst): os.symlink(os.path.abspath(_f), _dst)
+    fontsdir = _fd
 TIKTOK = args.mode == "final" and not args.hdr          # standard TikTok upload export
 OUT_STAGE = os.path.join(args.work, "_master_tmp.mkv") if TIKTOK else args.out
 writer = subprocess.Popen(
@@ -696,14 +702,38 @@ if getattr(edl, "BEHIND", None):
         rgba = Image.new("RGBA", (W0, H0), (0, 0, 0, 0)); dr = ImageDraw.Draw(rgba)
         acc = tuple(int(getattr(edl, "ACCENT", "E6C07B")[i:i + 2], 16) for i in (0, 2, 4))
         # main line: centred, *word* in the accent colour
-        x = (W0 - (bbm[2] - bbm[0])) / 2 - bbm[0]
-        for k, part in enumerate(main_txt.split("*")):
-            if not part: continue
-            dr.text((x, main_top - bbm[1]), part, font=fm, fill=(acc + (255,)) if k % 2 else (255, 255, 255, 255))
-            x += fm.getlength(part)
-        x = (W0 - tw_) / 2
-        for c in top_txt:
-            dr.text((x, top_bottom - cap_t - bbt[1]), c, font=ft, fill=(255, 255, 255, 235)); x += ft.getlength(c) + trk
+        x0m = (W0 - (bbm[2] - bbm[0])) / 2 - bbm[0]
+        def _main(d, ox, oy, colf):
+            x = x0m
+            for k, part in enumerate(main_txt.split("*")):
+                if not part: continue
+                d.text((x + ox, main_top - bbm[1] + oy), part, font=fm, fill=colf(k % 2)); x += fm.getlength(part)
+        def _top(d, ox, oy, col):
+            x = (W0 - tw_) / 2
+            for c in top_txt:
+                d.text((x + ox, top_bottom - cap_t - bbt[1] + oy), c, font=ft, fill=col); x += ft.getlength(c) + trk
+        D3 = bh.get("depth3d")
+        if D3:                                           # extruded "3D" lettering: dark sides stepping down-right
+            n = int(D3); sx, sy = bh.get("step3d", (0.10, 0.13))
+            for kk in range(n, 0, -1):
+                sh_k = 0.16 + 0.36 * (1 - kk / n)
+                ox, oy = size * sx * kk / n, size * sy * kk / n
+                _main(dr, ox, oy, lambda a_, s=sh_k: tuple(int(v * s) for v in (acc if a_ else (245, 243, 238))) + (255,))
+                tx, ty = fs_top * sx * 0.6 * kk / n, fs_top * sy * 0.6 * kk / n
+                _top(dr, tx, ty, tuple(int(v * sh_k) for v in (245, 243, 238)) + (255,))
+        face = Image.new("RGBA", (W0, H0), (0, 0, 0, 0)); fd = ImageDraw.Draw(face)
+        _main(fd, 0, 0, lambda a_: (acc + (255,)) if a_ else (255, 255, 255, 255))
+        _top(fd, 0, 0, (255, 255, 255, 235))
+        if D3:                                           # lit face: brighter top, slightly darker bottom (bevel feel)
+            fa = np.array(face).astype(np.float32)
+            yy_ = np.arange(H0, dtype=np.float32)[:, None]
+            g = np.where(yy_ < main_top + cap * 0.45, 1.0, 0.84)
+            g = np.where(yy_ < main_top - cap * 0.05, 1.0, g)
+            fa[..., :3] = np.clip(fa[..., :3] * g[..., None] + (yy_ < main_top + cap * 0.18)[..., None] * 18, 0, 255)
+            face = Image.fromarray(fa.astype(np.uint8))
+            rim = face.split()[3].filter(ImageFilter.MaxFilter(5))
+            rgba.paste(Image.new("RGBA", (W0, H0), (16, 16, 16, 255)), (0, 0), rim)
+        rgba.alpha_composite(face)
         a = np.array(rgba).astype(np.float32) / 255.0
         sh = Image.fromarray((a[..., 3] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(18))
         sh = np.roll(np.array(sh).astype(np.float32) / 255.0, 10, axis=0) * 0.55
