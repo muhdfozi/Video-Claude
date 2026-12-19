@@ -19,7 +19,7 @@ SEGMENTS = [dict(id="all", a=(0.0, 24.66), keys=[(0.0, 1.0, 0.5, 0.5)], cut_paus
 
 F1 = "/home/user/fonts_dl/f1/Formula1-Bold.ttf"
 MASK_MODEL = "birefnet-general-lite"
-BEHIND = [dict(win=(0.07, 2.65), font=F1, top="TOYOTA", main="VELLFIRE", bottom=715, width=980, top_scale=0.36, depth3d=14, step3d=(0.045, 0.06),
+BEHIND = [dict(win=(0.07, 2.65), font=F1, top="TOYOTA", main="VELLFIRE", bottom=715, width=980, top_scale=0.36,
                dim=0.45, enter="slam", exit=True)]
 
 SHOWROOM = dict(
@@ -33,7 +33,7 @@ SHOWROOM = dict(
                     dict(kind="chip", at=23.10, text="BERMINAT? TEKAN LINK", y=1130, solid=True, fs=44)]),
     ],
     lowers=[
-        dict(at=0.77, until=2.62, kicker="Toyota Vellfire 2025", big="Z *PREMIER*", fs=150, y=1480, thump=True, font3d="mont"),
+        dict(at=0.77, until=2.62, kicker="Toyota Vellfire 2025", big="Z *PREMIER*", fs=150, y=1480, thump=True),
         dict(at=2.65, until=4.30, kicker="Enjin turbo", big="2.4L *TURBO*", fs=130, chips=[(3.20, "279 PS · 430 NM", False)]),
         dict(at=4.34, until=6.00, kicker="Transmisi", big="8-SPEED *AUTO*", fs=130),
         dict(at=6.04, until=8.33, kicker="Sport rims", big="*19* INCI", fs=160, thump=True),
@@ -46,7 +46,3 @@ SHOWROOM = dict(
     ],
 )
 
-# 3D lettering = the user's approved "Render 3D" look from main (MX-5 edl_3d.py): Formula1 extruded lower-thirds,
-# cards / ledger / counters stay flat.
-FONT_FILES = [F1]
-SHOWROOM["text3d"] = dict(family="Formula1 Display Bold", path=F1, scale=0.95, kicker_fs=36, step=(0.10, 0.13))

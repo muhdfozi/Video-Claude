@@ -96,3 +96,6 @@ Muzik user (Drive Music/) −29 LUFS, duck 8 dB di bawah suara.
 - Mask BiRefNet ~12 GB RAM: kira dulu dengan `premask2.py` (proses berasingan), jangan serentak dengan Whisper.
 - Mesin baru: tools dipasang oleh skrip setup environment "Video-Claude"; muzik/font dimuat turun dari Drive.
 
+## Keputusan user: tulisan 3D TAK dipakai secara lalai (Dis 2026)
+Selepas Vellfire Z Premier 3D: "macam tak cantik untuk 3D punya design tu... kekalkan yang asal". DEFAULT Poji Padu =
+flat (tanpa `text3d` / `depth3d`). Guna 3D hanya bila user minta jelas ("Render 3D" / "font 3D").
