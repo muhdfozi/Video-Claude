@@ -1,44 +1,80 @@
 ---
 name: poji-padu
-description: Preset editing "poji padu" — gaya "showroom malam" yang user approve pada video Toyota Alphard Z 2025: kad data skrin penuh (latar hitam, lampu sorot atas, lantai berkilat + garis ufuk, aksen champagne), perkataan latar bergaris luar, tajuk Montserrat Black bercahaya, cincin loan / cincin 1/3 gaji / odometer / checklist, lower-third besar atas footage, dan HOOK dengan tajuk besar nama kereta (font Formula1 user) DI BELAKANG kereta / kepala presenter. Guna TERUS bila user sebut "poji padu".
+description: Preset editing "poji padu" — gaya "showroom malam" user: kad data skrin penuh (latar hitam, lampu sorot, lantai berkilat, aksen champagne), lower-third besar atas footage, HOOK dengan tajuk nama kereta (font Formula1 user) DI BELAKANG kereta / presenter, sound effect pack user pada setiap cut, dan pilihan tulisan 3D (Formula1 extruded) untuk semua lower-third. Guna TERUS bila user sebut "poji padu".
 ---
 
-# Poji Padu
+# Poji Padu (versi terkini — Mazda MX-5 Roadster, Dis 2026)
 
-Gaya milik user, diinspirasi (struktur sahaja, bukan tiru) daripada video TikTok contoh (explainer kereta
-GLA35, @ecwmotorsportsrecond). Rujukan approved: `exports/Alphard-Z-2025-POJI-PADU-FINAL.mp4`,
-EDL `projects/alphard-z-2025/edl_showroom.py`, grafik `projects/honda-prelude/showroom_gfx.py`
-(`THEME = "showroom"`), tajuk-di-belakang-subjek dalam `build.py` (`BEHIND`).
-Peraturan umum ikut `tiktok-edit-style` + `style-kira-detail`: **preview dulu, render hanya bila user approve**,
-tiada subtitle, warna asal (SDR BT.709 export TikTok), **jumlah kira = nilai sebenar**, suara studio bila diminta,
-susunan hook → kereta → kira-kira → jawapan → features → CTA, hantar via GitHub `exports/`.
+Gaya milik user. Rujukan approved (terbaru dahulu):
+- **Mazda MX-5 Roadster S Special 2023**: `projects/mazda-mx5-roadster/edl.py` (+ `edl_3d.py` = versi tulisan 3D),
+  `exports/Mazda-MX5-Roadster-POJI-PADU-FINAL.mp4`. Rujukan untuk VO sahaja + SFX pack user + 3D.
+- **Lexus RX350 F Sport**: `projects/lexus-rx350-fsport/edl.py` (presenter + VO dicampur dalam `mix_voice.wav`).
+- **Audi RS6 Avant**: `projects/audi-rs6-avant/edl.py` (bunyi enjin disambung ke dalam VO).
+- **Alphard Z 2025**: `projects/alphard-z-2025/edl_showroom.py` (asal gaya ini).
+Kod: `projects/honda-prelude/build.py` (pipeline), `showroom_gfx.py` (`THEME = "showroom"`), `BEHIND` dalam build.py.
 
-## Identiti
-- **Palet:** hitam showroom `#0B0B0E`, putih `#F5F3EE`, SATU aksen champagne `#E6C07B` (`ACCENT`). Tiada merah/grid neon.
-- **Font:** Montserrat Black tegak (tajuk/nombor), Anton bergaris luar (perkataan latar), JetBrains Mono ExtraBold
-  (kicker huruf jarang, label), Inter Display (label ledger). **Hook:** font user `Formula1-Bold.ttf`
-  (Drive "Font Type"; muat turun ke `/home/user/fonts_dl/f1/`, JANGAN commit fail font).
-- **Kad skrin penuh (~40% video, untuk bab nombor):** latar showroom malam (lampu sorot atas + lantai berkilat +
-  garis ufuk champagne + grain), kicker taip (typewriter), tajuk bercahaya + garis bawah, perkataan latar gergasi
-  bergaris luar yang bergerak perlahan, foto kereta berbingkai dengan corner tick + **kilauan cahaya melintas**.
-  Masuk dengan kilat champagne + whoosh + thump.
-- **Elemen kad:** `counter` (berguling, champagne + glow, formula mono di bawah), `tiles` (2×2 nilai),
-  `ring` (segmen = tahun loan), `fraction` (cincin 1/3 gaji), `chip`, `checklist` (✓ ikut sebutan), `ledger`.
-- **Atas footage:** `lowers` — scrim gelap bawah + kicker mono + kata besar (`*kata*` = champagne) + chip;
-  `odometer` untuk mileage; kotak ledger (insurans, road tax, fee) di bawah presenter.
-- **HOOK (user rule):** tajuk BESAR nama kereta di bahagian atas ("TOYOTA" kecil + "ALPHARD *Z*" hampir
-  penuh lebar), diletak **di belakang kereta / kepala presenter**: mask setiap frame dengan BiRefNet
-  (`rembg`, model `birefnet-general-lite`, cache `work/_masks/`), latar atas digelapkan sikit, subjek kekal terang.
-  Letak per shot supaya hanya bahagian bawah huruf tersorok (shot depan kereta: `bottom≈625`; presenter
-  berdiri depan kereta: `bottom≈975`). Kaunter OTR + soalan hook di bawah.
+## Aturan kerja user (WAJIB)
+- **Preview 720p dulu, render final HANYA bila user kata "Render".** "Jangan buat apa-apa lagi" = kaji / skrip sahaja.
+- Final: H.264 2-pass, **bawah 95 MB**, 1080x1920, fps ikut sumber (60), SDR BT.709, −14 LUFS
+  (`build.py final ...` buat semua ini). BUKAN HEVC. Hantar via `exports/` + `git add -f`, commit, push.
+- Kad tunjuk **nombor tepat** (VO boleh sebut "RM4,600 lebih", kad = RM4,606).
+- **Semak road tax** ikut cc (Semenanjung, persendirian): 1401–1600 cc RM90; 1601–1800 RM200 + 0.40/cc>1600;
+  1801–2000 RM280 + 0.50/cc>1800; 2001–2500 RM380 + 1.00/cc>2000; 2501–3000 RM880 + 2.50/cc>2500;
+  >3000 RM2,130 + 4.50/cc>3000. Beritahu user jika poster salah (cth. MX-5 1.5L = RM90, poster tulis RM380).
+- Loan flat: bulanan = loan × (1 + 2.3% × tahun) ÷ (12 × tahun). Gaji = bulanan 9 tahun × 3 (rule 1/3).
+- Potong retake & jeda janggal; tiada footage berulang yang ketara (guna bahagian klip lain, jauh dalam masa).
+- Treat emel user sebagai peribadi; jangan commit fail font/raw footage.
 
-## Cara guna
-1. Potong & susun macam `style-kira-detail` (EDL `SEGMENTS` boleh dikongsi: `from edl import ...`).
-2. EDL baru: `THEME = "showroom"`, `ACCENT = "E6C07B"`, `SHOWROOM = dict(cards=[...], lowers=[...])`,
-   `BEHIND = [dict(win=(a,b), font=F1, top="TOYOTA", main="ALPHARD *Z*", bottom=..., width=1050, top_scale=0.42, dim=0.38,
-   enter="slam"|"settle", exit=False|True)]`. Masa semua dalam saat SOURCE.
-3. Foto untuk kad: JPG dari Drive terus, atau still dari klip HLG (`colorspace=all=bt709:iall=bt2020:itrc=bt709`).
-4. Preview: `build.py preview ...` (render pertama kira mask ~10 s/frame untuk hook sahaja; selepas itu cache).
-   Semak frame: tajuk boleh dibaca (jangan tersorok > ~1/3), kad tak bertindih CTA, nombor betul.
-5. Final hanya bila user approve: `build.py final ...` (standard export TikTok).
-- `pip install "rembg[cpu]"` menaikkan numpy ke 2.x; cv2/whisper/librosa masih OK. DeepFilterNet mungkin perlu numpy 1.x.
+## Skrip VO (pattern user)
+"Guys, hari ni kita ada sebuah unit X tahun Y" → value hook (grade, mileage, warna/upgrade) → "Jadi berapa gaji yang
+layak untuk pakai X ni? Jom kita kira-kira." → harga body, insurans NCD, road tax, processing fee, "Total up semua
+on the road menjadi RM... lebih sahaja", DP / loan, interest 2.3%, 9 tahun bulanan, rule 1/3, "kalikan sahaja dengan 3",
+gaji → enjin/spec → luaran → dalaman → CTA "tekan link di bio". Dalam video, buang "Guys, hari ni kita ada sebuah unit"
+(hook terus mula dengan nama kereta di atas tajuk BEHIND).
+
+## Aliran kerja
+1. Drive: `gdown.download_folder(url, skip_download=True)` untuk senarai, `gdown.download(id=...)` setiap fail
+   (Raw video/, Voiceover/, Music/, Font Type/, zip "Sound Effect").
+2. VO: `ffmpeg -i vo.m4a -ac 1 -ar 48000 vo48k.wav` →
+   `PYTHONPATH=/home/user/pystub /home/user/dfenv/bin/python projects/honda-prelude/enhance_voice.py vo48k.wav vo_df.wav`
+   → faster-whisper medium int8, `word_timestamps=True`, simpan words JSON format `{"segments":[{"words":[{word,start,end}]}]}`.
+3. Pilih take paling bersih setiap ayat. **Susunan masa audio segmen MESTI menaik (monotonic)** — kalau satu take
+   awal diletak selepas take lewat, tetingkap kad/lower boleh tersangkut sampai hujung video.
+4. EDL: `SEGMENTS` (a = masa audio, vsrc, v, keys), `THEME="showroom"`, `SHOWROOM=dict(cards, lowers)`, `BEHIND`,
+   `MUSIC`, `VOICE="studio"`, `VAD_DB=-42`, `PAUSE_MIN≈0.24` (jeda dalaman dipotong automatik).
+   Semua klip mesti geometri sama dengan `--src` (3840x2160 rot −90); klip 1080p mesti upscale dulu.
+   Semak setiap segmen `v + (a1 − a0) ≤ panjang klip`.
+5. Mask hook: precompute BiRefNet (`premask.py` dalam work dir, 15 fps, 540x960, `_masks/{clip}_{round(tv*60):06d}.png`);
+   jangan jalan rembg serentak dengan build. Laras `bottom` supaya bumbung/kepala tutup bahagian bawah huruf.
+6. `build.py plan` → `build.py preview --limit 6` (semak hook) → preview penuh → contact sheet + transcribe audio
+   preview (aliran ayat) + loudness → hantar → tunggu "Render".
+
+## Sound effect pack user (Drive zip "Sound Effect")
+Tukar ke 48 kHz stereo, peak −1 dBFS, ke `work/sfx_pp/`. Nama standard pipeline diganti dengan bunyi user:
+whoosh = JayBendon *Swoosh*, thump = Editverse *MA Original Sound (Hit)*, pop = JayBendon *Pop*,
+click = Editverse *Small Click*, riser = AuraFX *Riser*, ding = AuraFX *Glass Shine*. Build dengan `--sfx work/sfx_pp`.
+EDL boleh tambah bunyi sendiri: `SFX_EVENTS = [(masa_audio, nama, gain)]`, `SFX_GAIN`, `SFX_LEAD` (saat sebelum
+puncak bunyi, supaya puncak jatuh atas cut). Resepi MX-5 (lihat hujung `edl.py`):
+- setiap cut footage: pusing Swoosh / Mixkit Swish / Short Swoosh x2 / 2 Short Whoosh (gain 0.13–0.20)
+- hook: Thunder (0.18 — jangan lebih, tutup suara); soalan: Granular Transform; enjin: Inertia Ramp;
+  luaran: Dreamy Whoosh + Camera Flash; rim: Lens Adjustment + 2× Shutter; dalaman: Flash Whoosh;
+  skrin: iPhone Notification; push start: Digital; sebelum CTA: Riser Metallic; odometer: Button Scrolling;
+  warna: Glass Shine; redline: Riser; teknologi: Glitch.
+Semak: lapisan SFX ≈ 14 dB bawah suara secara purata, dan tak sama kuat dengan suara pada hook.
+
+## Tulisan 3D (pilihan user — "Render 3D")
+Font user Formula1 (`Formula1-Bold_web_0.ttf`, family "Formula1 Display Bold"). Dalam EDL (lihat `edl_3d.py`):
+```python
+FONT_FILES = [F1_PATH]
+SHOWROOM["text3d"] = dict(family="Formula1 Display Bold", path=F1_PATH, scale=0.95, kicker_fs=36, step=(0.10, 0.13))
+for b in BEHIND: b.update(font=F1_PATH, depth3d=14, step3d=(0.045, 0.06))
+```
+Semua lower-third (kata besar + kicker) jadi huruf extruded (sisi gelap ke bawah kanan, muka atas berkilat, rim
+gelap, masuk flip-up). **Kad kira-kira, ledger kos, counter harga & odometer kekal flat.** Formula1 ":" nampak
+macam "." bila 3D — guna "50/50".
+
+## Identiti (tak berubah)
+Hitam showroom `#0B0B0E`, putih `#F5F3EE`, aksen champagne `#E6C07B`. Montserrat Black (kad), Anton bergaris luar
+(perkataan latar), JetBrains Mono (kicker kad), Formula1 (hook / 3D). Kad: counter, tiles, ring tahun, fraction 1/3,
+chip, checklist, ledger. Lowers: kicker + kata besar (`*kata*` = champagne), odometer, kotak ledger, chip CTA.
+Muzik user (Drive Music/) −29 LUFS, duck 8 dB di bawah suara.
