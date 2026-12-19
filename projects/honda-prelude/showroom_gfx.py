@@ -104,17 +104,6 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=N
             add(a, min(b, t1), "{" + rf"\an{an}\pos({x:.0f},{y:.0f})" + (r"\fad(0,180)" if i == n - 1 else "") + MONO
                 + rf"\fs{fs}\fsp{fsp}\bord0\shad0\c{col}&" + "}" + text[:i + 1] + cur, layer)
 
-    TEXT3D = bool(SR.get("text3d"))
-    _side = (150, 122, 78); _N3 = 12
-    _shades = [C("%02X%02X%02X" % tuple(int(v * (0.38 + 0.50 * (1 - i / _N3))) for v in _side)) for i in range(1, _N3 + 1)]
-
-    def extrude(t0, t1, head, tail_fn, text, layer, fs):
-        """3D: N copies offset down-right (1 px steps at fs 150, scaled), farthest first, under the face."""
-        k = max(0.5, fs / 150.0)
-        for i in range(_N3, 0, -1):
-            dx, dy = 0.45 * i * k, 1.0 * i * k
-            add(t0, t1, "{" + head(dx, dy) + tail_fn(_shades[i - 1]) + "}" + text, layer)
-
     def headline(t0, t1, text, y, fs=150, x=540, an=5, col=None, glow=True, layer=8):
         """Montserrat Black; rises 28px out of a blur; soft champagne glow behind."""
         col = col or WHITE
@@ -125,10 +114,50 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=N
         mv = rf"\move({x:.0f},{y + 28:.0f},{x:.0f},{y:.0f},0,260)"
         if glow:
             add(t0, t1, "{" + rf"\an{an}{mv}\fad(120,180)" + MONT + rf"\fs{fs}\bord10\blur18\shad0\c{ACC}&\3c{ACC}&\alpha&HC8&" + "}" + plain, layer - 1)
-        if TEXT3D:
-            extrude(t0, t1, lambda dx, dy: rf"\an{an}\move({x + dx:.1f},{y + 28 + dy:.1f},{x + dx:.1f},{y + dy:.1f},0,260)\fad(120,180)",
-                    lambda c: MONT + rf"\fs{fs}\bord0\shad0\c{c}&", plain, layer - 1, fs)
         add(t0, t1, "{" + rf"\an{an}{mv}\fad(120,180)\blur6\t(0,220,\blur0)" + MONT + rf"\fs{fs}\bord0\shad0\c{col}&" + "}" + body, layer)
+
+    T3 = SR.get("text3d")              # optional extruded "3D" lettering for lower-thirds (cards stay flat)
+    if T3:
+        _F["t3"] = T3["path"]
+        F3 = r"\fn" + T3["family"]
+
+    def _shade(hexcol, k):
+        r, g, b = (int(hexcol[i:i + 2], 16) for i in (0, 2, 4))
+        return C(f"{int(r * k):02X}{int(g * k):02X}{int(b * k):02X}")
+
+    def _lift(hexcol):
+        r, g, b = (int(hexcol[i:i + 2], 16) for i in (0, 2, 4))
+        return C("".join(f"{min(255, int(v * 1.08 + 28)):02X}" for v in (r, g, b)))
+
+    def text3d(t0, t1, text, x, y, fs, depth=None, layer=8, fsp=0, enter=True, white="F5F3EE"):
+        """Extruded lettering: `depth` stacked copies stepping down-right (dark -> lighter toward the face), a lit face,
+        and a thin dark rim. *word* = accent colour. Enters by flipping up (\\frx) out of a blur."""
+        depth = depth if depth is not None else max(3, int(fs / 12))
+        step = T3.get("step", (0.11, 0.14))
+        dx, dy = fs * step[0] / depth, fs * step[1] / depth     # total extrusion = step * fs
+        parts = text.split("*")
+        def body(face_k, side=False):
+            out = ""
+            for i, p in enumerate(parts):
+                if not p: continue
+                base = accent if i % 2 else white
+                out += r"{\c" + (_shade(base, face_k) if side else C(base)) + "&}" + p
+            return out
+        org = rf"\org({x:.0f},{y:.0f})"
+        anim = (rf"\frx-75\t(0,320,0.6,\frx0)" if enter else "")
+        common = rf"\an5{org}\fad(90,180)" + anim + F3 + rf"\fs{fs}\fsp{fsp}\shad0"
+        # soft contact shadow
+        add(t0, t1, "{" + rf"\pos({x + dx * depth + fs * 0.04:.0f},{y + dy * depth + fs * 0.07:.0f})" + common
+            + rf"\bord{max(2, fs * 0.05):.0f}\blur{max(4, fs * 0.11):.0f}\c&H000000&\3c&H000000&\alpha&H70&" + "}" + text.replace("*", ""), layer - 3)
+        for k in range(depth, 0, -1):
+            kk = 0.16 + 0.34 * (1 - k / depth)          # far side dark, near side lighter
+            add(t0, t1, "{" + rf"\pos({x + dx * k:.0f},{y + dy * k:.0f})" + common + rf"\bord0" + "}" + body(kk, side=True), layer - 2)
+        # face: rim + bright fill, top half lit (clip) for a bevel-like gradient
+        add(t0, t1, "{" + rf"\pos({x:.0f},{y:.0f})" + common + rf"\bord2\3c&H101010&" + "}" + body(1.0), layer - 1)
+        add(t0, t1, "{" + rf"\pos({x:.0f},{y:.0f})" + common + rf"\bord0\clip(0,{y - fs * 0.62:.0f},1080,{y - fs * 0.05:.0f})"
+            + "}" + "".join((r"{\c" + _lift(accent if i % 2 else white) + "&}" + p) for i, p in enumerate(parts) if p), layer)
+        add(t0, t1, "{" + rf"\pos({x:.0f},{y:.0f})" + common + rf"\bord0\clip(0,{y + fs * 0.05:.0f},1080,{y + fs * 0.7:.0f})"
+            + "}" + body(1.0).replace(r"{\c" + C(white), r"{\c" + _shade(white, 0.86)).replace(r"{\c" + C(accent), r"{\c" + _shade(accent, 0.82)), layer)
 
     def underline(t0, t1, y, w=120, x=540):
         add(t0 + 0.15, t1, "{" + A7 + rf"\fad(0,180)\clip({x - w/2:.0f},0,{x - w/2:.0f},1920)\t(0,260,\clip({x - w/2:.0f},0,{x + w/2:.0f},1920))"
@@ -149,18 +178,12 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=N
             a, b = t0 + i / FPS, t0 + (i + 1) / FPS
             if a >= t1: break
             v = to * ease_out((i + 1) / n)
-            if TEXT3D:
-                extrude(a, min(b, t1), lambda dx, dy: rf"\an{an}\pos({x + dx:.1f},{y + dy:.1f})" + (r"\fad(120,0)" if i == 0 else ""),
-                        lambda c: MONT + rf"\fs{fs}\bord0\shad0\c{c}&", pre + money(v, prefix, dec), 7, fs)
             add(a, min(b, t1), "{" + rf"\an{an}\pos({x:.0f},{y:.0f})" + (r"\fad(120,0)" if i == 0 else "") + MONT
                 + rf"\fs{fs}\bord0\shad0\c{col}&" + "}" + pre + money(v, prefix, dec), 8)
         if t0 + dur < t1:
             if glow:
                 add(t0 + dur, t1, "{" + rf"\an{an}\pos({x:.0f},{y:.0f})\fad(0,180)" + MONT
                     + rf"\fs{fs}\bord8\blur20\shad0\c{col}&\3c{col}&\alpha&HB4&\t(0,250,\alpha&HD8&)" + "}" + pre + money(to, prefix, dec), 7)
-            if TEXT3D:
-                extrude(t0 + dur, t1, lambda dx, dy: rf"\an{an}\pos({x + dx:.1f},{y + dy:.1f})\fad(0,180)",
-                        lambda c: MONT + rf"\fs{fs}\bord0\shad0\c{c}&", pre + money(to, prefix, dec), 7, fs)
             add(t0 + dur, t1, "{" + rf"\an{an}\pos({x:.0f},{y:.0f})\fad(0,180)" + MONT + rf"\fs{fs}\bord0\shad0\c{col}&" + "}" + pre + money(to, prefix, dec), 8)
         if sfx: sfx_events.append((t0, sfx))
 
@@ -352,9 +375,22 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=N
         if t1 <= t0: continue
         scrims.append((t0, t1))
         y = lo.get("y", 1500)
-        if lo.get("kicker"): typewriter(t0, t1, lo["kicker"].upper(), 540, y - lo.get("fs", 124) * 0.5 - 52, fs=32)
+        flat = not T3 or lo.get("box") or lo.get("counter")          # calculation lowers stay flat
+        if lo.get("kicker"):
+            if flat:
+                typewriter(t0, t1, lo["kicker"].upper(), 540, y - lo.get("fs", 124) * 0.5 - 52, fs=32)
+            else:
+                text3d(t0, t1, lo["kicker"].upper(), 540, y - lo.get("fs", 124) * 0.5 - 62, T3.get("kicker_fs", 40),
+                       depth=4, fsp=4, enter=False, white=accent)
         if lo.get("big"):
-            headline(t0 + 0.08, t1, lo["big"], y, lo.get("fs", 124)); sfx_events.append((t0 + 0.08, "thump" if lo.get("thump") else "click"))
+            if flat:
+                headline(t0 + 0.08, t1, lo["big"], y, lo.get("fs", 124))
+            else:
+                fs3 = int(lo.get("fs", 124) * T3.get("scale", 0.9))
+                plain = lo["big"].replace("*", "")
+                fs3 = int(min(fs3, fs3 * 940 / max(1, tw(plain, "t3", fs3))))
+                text3d(t0 + 0.08, t1, lo["big"], 540, y, fs3)
+            sfx_events.append((t0 + 0.08, "thump" if lo.get("thump") else "click"))
         if lo.get("counter"):
             cdef = lo["counter"]
             counter(t0 + 0.08, t1, cdef["to"], y, lo.get("fs", 150), cdef.get("dur", 1.2))

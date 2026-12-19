@@ -19,11 +19,10 @@ SEGMENTS = [dict(id="all", a=(0.0, 24.66), keys=[(0.0, 1.0, 0.5, 0.5)], cut_paus
 
 F1 = "/home/user/fonts_dl/f1/Formula1-Bold.ttf"
 MASK_MODEL = "birefnet-general-lite"
-BEHIND = [dict(win=(0.07, 2.65), font=F1, top="TOYOTA", main="VELLFIRE", bottom=715, width=980, top_scale=0.36, style="3d", depth=24,
+BEHIND = [dict(win=(0.07, 2.65), font=F1, top="TOYOTA", main="VELLFIRE", bottom=715, width=980, top_scale=0.36, depth3d=14, step3d=(0.045, 0.06),
                dim=0.45, enter="slam", exit=True)]
 
 SHOWROOM = dict(
-    text3d=True,        # user: poji padu, but 3D lettering (extruded, champagne-bronze sides)
     cards=[
         dict(win=(11.73, 15.14), kicker="Siap dengan", heading="SPEC PADU", head_fs=130, ghost="SPEC",
              items=[dict(kind="checklist", y=560, x=130, items=[(12.31, "Dual power sliding door"), (12.86, "Power back door"),
@@ -46,3 +45,8 @@ SHOWROOM = dict(
         dict(at=19.69, until=21.90, kicker="Jumlah on the road", counter=dict(to=361280, dur=1.1), fs=150),
     ],
 )
+
+# 3D lettering = the user's approved "Render 3D" look from main (MX-5 edl_3d.py): Formula1 extruded lower-thirds,
+# cards / ledger / counters stay flat.
+FONT_FILES = [F1]
+SHOWROOM["text3d"] = dict(family="Formula1 Display Bold", path=F1, scale=0.95, kicker_fs=36, step=(0.10, 0.13))

@@ -46,6 +46,7 @@ STUDIO_CHAIN = ("highpass=f=75:poles=2,"
 THEME = getattr(edl, "THEME", "clean")      # "clean" (Prelude look) or "paper" (collage look)
 NO_ZOOM = getattr(edl, "NO_ZOOM", False)   # source has burned-in graphics: never crop/zoom
 LAYOUT = getattr(edl, "LAYOUT", None)       # dict(kind="inset", box=(x,y,w,h) in 1080x1920, border=16): video as a photo on paper
+PAUSE_MIN = getattr(edl, "PAUSE_MIN", 0.28)   # internal pauses at least this long become jump cuts
 AUDIO_SRC = getattr(edl, "AUDIO", None)    # optional cleaner audio file with identical timing     # dict(file=..., start=sec, lufs=-27, duck_db=6)
 
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -92,7 +93,7 @@ mono = voice_src.mean(1)
 HOP = 480                                           # 10 ms
 nfr = len(mono) // HOP
 rms_db = 20 * np.log10(np.sqrt((mono[:nfr * HOP].reshape(nfr, HOP) ** 2).mean(1)) + 1e-9)
-GAP_MIN, GAP_PAD = getattr(edl, "GAP_MIN", 0.28), getattr(edl, "GAP_PAD", 0.07)
+GAP_MIN, GAP_PAD = getattr(edl, "GAP_MIN", PAUSE_MIN), getattr(edl, "GAP_PAD", 0.07)
 THR = getattr(edl, "VAD_DB", None) or max(np.percentile(rms_db, 15) + 9, -46)   # EDL can override (boosted audio)
 voiced = rms_db > THR
 # close tiny holes (< 60 ms) inside words
@@ -495,12 +496,19 @@ if MUSIC:
     mix += mus * gain[:, None]
 
 GAIN = dict(whoosh=0.20, pop=0.22, cash=0.30, riser=0.20, scratch=0.28, ding=0.25, thump=0.38, paper=0.16, click=0.30, soft=0.09)
-for t0, name in sfx_events:
+GAIN.update(getattr(edl, "SFX_GAIN", {}) or {})          # per-project overrides / gains for extra SFX names
+SFX_LEAD = getattr(edl, "SFX_LEAD", {}) or {}            # name -> seconds the file starts before its event (peak on the cut)
+for ev in getattr(edl, "SFX_EVENTS", []) or []:         # extra SFX: (audio_time, name[, gain]) mapped to the edit
+    _t = src2out(ev[0])
+    if _t is not None: sfx_events.append((_t, ev[1]) if len(ev) < 3 else (_t, ev[1], ev[2]))
+for ev in sfx_events:
+    t0, name = ev[0], ev[1]
     base = {"riser_in": "riser", "soft": "whoosh"}.get(name, name)
     x = read_wav(os.path.join(args.sfx, base + ".wav"))
-    start = t0 - (len(x) / SR if name == "riser_in" else 0.20 if base == "whoosh" else 0)
+    start = t0 - (len(x) / SR if name == "riser_in" else SFX_LEAD[name] if name in SFX_LEAD
+                  else 0.20 if base == "whoosh" else 0)
     i = max(0, int(start * SR)); x = x[: max(0, n_total - i)]
-    mix[i:i + len(x)] += x * GAIN.get(name, GAIN.get(base, 0.2))
+    mix[i:i + len(x)] += x * (ev[2] if len(ev) > 2 else GAIN.get(name, GAIN.get(base, 0.2)))
 mix_path = os.path.join(args.work, "mix.wav")
 write_wav(mix_path, mix)
 final_audio = os.path.join(args.work, "mix_lim.wav")
@@ -545,6 +553,12 @@ if not args.hdr:
     enc += ["-color_primaries", "bt709", "-color_trc", "bt709", "-colorspace", "bt709"]
     VF_OUT = "scale=out_color_matrix=bt709:out_range=tv,format=yuv420p"
 fontsdir = os.path.join(HERE, "fonts")
+if getattr(edl, "FONT_FILES", None):                  # extra fonts for the ASS layer (e.g. the user's Formula1)
+    _fd = os.path.join(args.work, "_fonts"); os.makedirs(_fd, exist_ok=True)
+    for _f in [os.path.join(fontsdir, x) for x in os.listdir(fontsdir)] + list(edl.FONT_FILES):
+        _dst = os.path.join(_fd, os.path.basename(_f))
+        if not os.path.exists(_dst): os.symlink(os.path.abspath(_f), _dst)
+    fontsdir = _fd
 TIKTOK = args.mode == "final" and not args.hdr          # standard TikTok upload export
 OUT_STAGE = os.path.join(args.work, "_master_tmp.mkv") if TIKTOK else args.out
 writer = subprocess.Popen(
@@ -697,31 +711,39 @@ if getattr(edl, "BEHIND", None) or KFX is not None:
         rgba = Image.new("RGBA", (W0, H0), (0, 0, 0, 0)); dr = ImageDraw.Draw(rgba)
         acc = tuple(int(getattr(edl, "ACCENT", "E6C07B")[i:i + 2], 16) for i in (0, 2, 4))
         # main line: centred, *word* in the accent colour
-        x = (W0 - (bbm[2] - bbm[0])) / 2 - bbm[0]
-        for k, part in enumerate(main_txt.split("*")):
-            if not part: continue
-            dr.text((x, main_top - bbm[1]), part, font=fm, fill=(acc + (255,)) if k % 2 else (255, 255, 255, 255))
-            x += fm.getlength(part)
-        x = (W0 - tw_) / 2
-        for c in top_txt:
-            dr.text((x, top_bottom - cap_t - bbt[1]), c, font=ft, fill=(255, 255, 255, 235)); x += ft.getlength(c) + trk
+        x0m = (W0 - (bbm[2] - bbm[0])) / 2 - bbm[0]
+        def _main(d, ox, oy, colf):
+            x = x0m
+            for k, part in enumerate(main_txt.split("*")):
+                if not part: continue
+                d.text((x + ox, main_top - bbm[1] + oy), part, font=fm, fill=colf(k % 2)); x += fm.getlength(part)
+        def _top(d, ox, oy, col):
+            x = (W0 - tw_) / 2
+            for c in top_txt:
+                d.text((x + ox, top_bottom - cap_t - bbt[1] + oy), c, font=ft, fill=col); x += ft.getlength(c) + trk
+        D3 = bh.get("depth3d")
+        if D3:                                           # extruded "3D" lettering: dark sides stepping down-right
+            n = int(D3); sx, sy = bh.get("step3d", (0.10, 0.13))
+            for kk in range(n, 0, -1):
+                sh_k = 0.16 + 0.36 * (1 - kk / n)
+                ox, oy = size * sx * kk / n, size * sy * kk / n
+                _main(dr, ox, oy, lambda a_, s=sh_k: tuple(int(v * s) for v in (acc if a_ else (245, 243, 238))) + (255,))
+                tx, ty = fs_top * sx * 0.6 * kk / n, fs_top * sy * 0.6 * kk / n
+                _top(dr, tx, ty, tuple(int(v * sh_k) for v in (245, 243, 238)) + (255,))
+        face = Image.new("RGBA", (W0, H0), (0, 0, 0, 0)); fd = ImageDraw.Draw(face)
+        _main(fd, 0, 0, lambda a_: (acc + (255,)) if a_ else (255, 255, 255, 255))
+        _top(fd, 0, 0, (255, 255, 255, 235))
+        if D3:                                           # lit face: brighter top, slightly darker bottom (bevel feel)
+            fa = np.array(face).astype(np.float32)
+            yy_ = np.arange(H0, dtype=np.float32)[:, None]
+            g = np.where(yy_ < main_top + cap * 0.45, 1.0, 0.84)
+            g = np.where(yy_ < main_top - cap * 0.05, 1.0, g)
+            fa[..., :3] = np.clip(fa[..., :3] * g[..., None] + (yy_ < main_top + cap * 0.18)[..., None] * 18, 0, 255)
+            face = Image.fromarray(fa.astype(np.uint8))
+            rim = face.split()[3].filter(ImageFilter.MaxFilter(5))
+            rgba.paste(Image.new("RGBA", (W0, H0), (16, 16, 16, 255)), (0, 0), rim)
+        rgba.alpha_composite(face)
         a = np.array(rgba).astype(np.float32) / 255.0
-        if bh.get("style") == "3d":
-            # 3D extruded title: stacked offset copies (far = darker) under a face with a soft top-to-bottom gradient
-            A0 = a[..., 3]; depth = int(bh.get("depth", 22)); dx, dy = bh.get("dir", (0.45, 1.0))
-            P = np.zeros((H0, W0, 3), np.float32); AA = np.zeros((H0, W0), np.float32)
-            side = np.array(bh.get("side_rgb", (150, 122, 78)), np.float32) / 255.0
-            for i in range(depth, 0, -1):
-                M = np.float32([[1, 0, dx * i], [0, 1, dy * i]])
-                Ai = cv2.warpAffine(A0, M, (W0, H0))
-                col = side * (0.38 + 0.50 * (1 - i / depth))
-                P = col[None, None, :] * Ai[..., None] + P * (1 - Ai[..., None]); AA = Ai + AA * (1 - Ai)
-            ys, xs = np.nonzero(A0 > 0.01)
-            y0, y1 = (ys.min(), ys.max()) if len(ys) else (0, H0)
-            grad = np.clip(1.0 - 0.22 * (np.arange(H0, dtype=np.float32) - y0) / max(1, y1 - y0), 0.75, 1.0)[:, None, None]
-            face = a[..., :3] * grad
-            P = face * A0[..., None] + P * (1 - A0[..., None]); AA = A0 + AA * (1 - A0)
-            a = np.dstack([np.where(AA[..., None] > 1e-4, P / np.maximum(AA[..., None], 1e-4), 0), AA]).astype(np.float32)
         sh = Image.fromarray((a[..., 3] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(18))
         sh = np.roll(np.array(sh).astype(np.float32) / 255.0, 10, axis=0) * 0.55
         a = cv2.resize(a, (OW, OH), interpolation=cv2.INTER_AREA); sh = cv2.resize(sh, (OW, OH), interpolation=cv2.INTER_AREA)
@@ -743,6 +765,7 @@ if getattr(edl, "BEHIND", None) or KFX is not None:
         if os.path.exists(key):
             m = cv2.imread(key, 0)
         else:
+            print(f"\nmask: computing {os.path.basename(key)} (not cached)", flush=True)
             if "s" not in _rb:
                 from rembg import new_session, remove
                 _rb["s"] = new_session(getattr(edl, "MASK_MODEL", "birefnet-general-lite")); _rb["remove"] = remove
@@ -858,6 +881,7 @@ if TIKTOK:
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT_STAGE, *common, "-pass", "1", "-passlogfile", plog, "-an", "-f", "mp4", "/dev/null"], check=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", OUT_STAGE, *common, "-pass", "2", "-passlogfile", plog,
                     "-c:a", "aac", "-b:a", "320k", "-ar", "48000", "-movflags", "+faststart", args.out], check=True)
-    os.remove(OUT_STAGE)
+    if not os.environ.get("KEEP_MASTER"):
+        os.remove(OUT_STAGE)                   # KEEP_MASTER=1 keeps the CRF-12 master for re-encodes
     print(f"\nTikTok export: H.264 {vk} kbps, {FPS} fps, -14 LUFS")
 print("\ndone", args.out, f"{TOTAL:.2f}s")
