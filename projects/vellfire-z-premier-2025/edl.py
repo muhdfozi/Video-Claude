@@ -33,7 +33,7 @@ SHOWROOM = dict(
                     dict(kind="chip", at=23.10, text="BERMINAT? TEKAN LINK", y=1130, solid=True, fs=44)]),
     ],
     lowers=[
-        dict(at=0.77, until=2.62, kicker="Toyota Vellfire 2025", big="Z *PREMIER*", fs=150, y=1480, thump=True),
+        dict(at=0.77, until=2.62, kicker="Toyota Vellfire 2025", big="Z *PREMIER*", fs=150, y=1480, thump=True, font3d="mont"),
         dict(at=2.65, until=4.30, kicker="Enjin turbo", big="2.4L *TURBO*", fs=130, chips=[(3.20, "279 PS · 430 NM", False)]),
         dict(at=4.34, until=6.00, kicker="Transmisi", big="8-SPEED *AUTO*", fs=130),
         dict(at=6.04, until=8.33, kicker="Sport rims", big="*19* INCI", fs=160, thump=True),

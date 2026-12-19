@@ -129,7 +129,7 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=N
         r, g, b = (int(hexcol[i:i + 2], 16) for i in (0, 2, 4))
         return C("".join(f"{min(255, int(v * 1.08 + 28)):02X}" for v in (r, g, b)))
 
-    def text3d(t0, t1, text, x, y, fs, depth=None, layer=8, fsp=0, enter=True, white="F5F3EE"):
+    def text3d(t0, t1, text, x, y, fs, depth=None, layer=8, fsp=0, enter=True, white="F5F3EE", fam=None):
         """Extruded lettering: `depth` stacked copies stepping down-right (dark -> lighter toward the face), a lit face,
         and a thin dark rim. *word* = accent colour. Enters by flipping up (\\frx) out of a blur."""
         depth = depth if depth is not None else max(3, int(fs / 12))
@@ -145,7 +145,7 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=N
             return out
         org = rf"\org({x:.0f},{y:.0f})"
         anim = (rf"\frx-75\t(0,320,0.6,\frx0)" if enter else "")
-        common = rf"\an5{org}\fad(90,180)" + anim + F3 + rf"\fs{fs}\fsp{fsp}\shad0"
+        common = rf"\an5{org}\fad(90,180)" + anim + (fam or F3) + rf"\fs{fs}\fsp{fsp}\shad0"
         # soft contact shadow
         add(t0, t1, "{" + rf"\pos({x + dx * depth + fs * 0.04:.0f},{y + dy * depth + fs * 0.07:.0f})" + common
             + rf"\bord{max(2, fs * 0.05):.0f}\blur{max(4, fs * 0.11):.0f}\c&H000000&\3c&H000000&\alpha&H70&" + "}" + text.replace("*", ""), layer - 3)
@@ -388,8 +388,9 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=N
             else:
                 fs3 = int(lo.get("fs", 124) * T3.get("scale", 0.9))
                 plain = lo["big"].replace("*", "")
-                fs3 = int(min(fs3, fs3 * 940 / max(1, tw(plain, "t3", fs3))))
-                text3d(t0 + 0.08, t1, lo["big"], 540, y, fs3)
+                alt = lo.get("font3d") == "mont"                # e.g. Formula1's "Z" reads as "2": use Montserrat Black
+                fs3 = int(min(fs3, fs3 * 940 / max(1, tw(plain, "mont" if alt else "t3", fs3))))
+                text3d(t0 + 0.08, t1, lo["big"], 540, y, fs3, fam=MONT if alt else None)
             sfx_events.append((t0 + 0.08, "thump" if lo.get("thump") else "click"))
         if lo.get("counter"):
             cdef = lo["counter"]
