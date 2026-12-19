@@ -487,12 +487,19 @@ if MUSIC:
     mix += mus * gain[:, None]
 
 GAIN = dict(whoosh=0.20, pop=0.22, cash=0.30, riser=0.20, scratch=0.28, ding=0.25, thump=0.38, paper=0.16, click=0.30, soft=0.09)
-for t0, name in sfx_events:
+GAIN.update(getattr(edl, "SFX_GAIN", {}) or {})          # per-project overrides / gains for extra SFX names
+SFX_LEAD = getattr(edl, "SFX_LEAD", {}) or {}            # name -> seconds the file starts before its event (peak on the cut)
+for ev in getattr(edl, "SFX_EVENTS", []) or []:         # extra SFX: (audio_time, name[, gain]) mapped to the edit
+    _t = src2out(ev[0])
+    if _t is not None: sfx_events.append((_t, ev[1]) if len(ev) < 3 else (_t, ev[1], ev[2]))
+for ev in sfx_events:
+    t0, name = ev[0], ev[1]
     base = {"riser_in": "riser", "soft": "whoosh"}.get(name, name)
     x = read_wav(os.path.join(args.sfx, base + ".wav"))
-    start = t0 - (len(x) / SR if name == "riser_in" else 0.20 if base == "whoosh" else 0)
+    start = t0 - (len(x) / SR if name == "riser_in" else SFX_LEAD[name] if name in SFX_LEAD
+                  else 0.20 if base == "whoosh" else 0)
     i = max(0, int(start * SR)); x = x[: max(0, n_total - i)]
-    mix[i:i + len(x)] += x * GAIN.get(name, GAIN.get(base, 0.2))
+    mix[i:i + len(x)] += x * (ev[2] if len(ev) > 2 else GAIN.get(name, GAIN.get(base, 0.2)))
 mix_path = os.path.join(args.work, "mix.wav")
 write_wav(mix_path, mix)
 final_audio = os.path.join(args.work, "mix_lim.wav")

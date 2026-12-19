@@ -171,3 +171,41 @@ SHOWROOM = dict(
 )
 
 MUSIC = dict(file="/home/user/drive_dl/mx5/music.mp4", start=1.0, lufs=-29, duck_db=8, fade_out=1.8)
+
+# ---------------------------------------------------------------- sound design (user's SFX pack, Drive "Sound Effect")
+# Build with --sfx /home/user/work_mx5/sfx_pp: the standard names (whoosh, thump, pop, click, riser, ding) there are the
+# user's sounds (JayBendon Swoosh, Editverse MA Hit, JayBendon Pop, Editverse Small Click, AuraFX Riser, AuraFX Glass
+# Shine), all peak-normalised to -1 dBFS; the extra names below are placed on every cut and section change.
+SFX_GAIN = dict(whoosh=0.16, thump=0.30, pop=0.20, click=0.20, riser=0.15, ding=0.18)
+SFX_LEAD = dict(swish=0.10, swoosh2=0.01, whoosh2=0.31, shortwhoosh=0.28, dreamy=0.30, flashwhoosh=0.29,
+                granular=0.14, chargeswoosh=0.21, lens=0.36, inertia=1.01, metalriser=1.69, riserpre=1.05,
+                thunder=0.28, scroll=0.0, glitch=0.03, shutter=0.07, camflash=0.18, digital=0.01, notif=0.02)
+_SPECIAL = {   # segment start (audio time) -> section / accent sound
+    2.14: [("thunder", 0.18)],                                   # hook impact
+    23.34: [("granular", 0.24)],                                 # into the question
+    191.82: [("inertia", 0.22)],                                 # engine section
+    430.44: [("dreamy", 0.26), ("camflash", 0.16)],              # exterior section
+    432.88: [("lens", 0.26)],                                    # focus on the TE37
+    435.54: [("shutter", 0.26)], 437.78: [("shutter", 0.22)],    # rim snaps
+    443.82: [("chargeswoosh", 0.20)],                            # TEIN
+    453.68: [("swoosh2", 0.20)],                                 # soft top
+    789.52: [("flashwhoosh", 0.26)],                             # interior section
+    794.62: [("notif", 0.20)],                                   # Mazda Connect
+    797.74: [("digital", 0.22)],                                 # push start
+    807.06: [("metalriser", 0.20)],                              # build into the CTA
+}
+_ROT = [("whoosh", 0.14), ("swish", 0.20), ("swoosh2", 0.13), ("whoosh2", 0.16)]
+SFX_EVENTS = []
+for _i, _s in enumerate(SEGMENTS[1:], 1):
+    _a = _s["a"][0]
+    if _a in _SPECIAL:
+        SFX_EVENTS += [(_a, n, g) for n, g in _SPECIAL[_a]]
+    elif not _s["why"].startswith("Card"):                       # plain cut (cards bring their own flash + whoosh)
+        n, g = _ROT[_i % len(_ROT)]
+        SFX_EVENTS.append((_a, n, g))
+SFX_EVENTS += [(2.14, "thunder", 0.18),                         # first segment
+               (9.70, "scroll", 0.16),                           # odometer rolls
+               (16.48, "ding", 0.20),                            # Zircon Sand shine
+               (204.62, "riserpre", 0.16),                       # rev up into the 7,500 rpm
+               (219.50, "glitch", 0.14)]                         # Kinematic Posture Control (tech)
+SFX_EVENTS = list(dict.fromkeys(SFX_EVENTS))
