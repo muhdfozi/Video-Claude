@@ -19,10 +19,11 @@ SEGMENTS = [dict(id="all", a=(0.0, 24.66), keys=[(0.0, 1.0, 0.5, 0.5)], cut_paus
 
 F1 = "/home/user/fonts_dl/f1/Formula1-Bold.ttf"
 MASK_MODEL = "birefnet-general-lite"
-BEHIND = [dict(win=(0.07, 2.65), font=F1, top="TOYOTA", main="VELLFIRE", bottom=715, width=1000, top_scale=0.36,
+BEHIND = [dict(win=(0.07, 2.65), font=F1, top="TOYOTA", main="VELLFIRE", bottom=715, width=980, top_scale=0.36, style="3d", depth=24,
                dim=0.45, enter="slam", exit=True)]
 
 SHOWROOM = dict(
+    text3d=True,        # user: poji padu, but 3D lettering (extruded, champagne-bronze sides)
     cards=[
         dict(win=(11.73, 15.14), kicker="Siap dengan", heading="SPEC PADU", head_fs=130, ghost="SPEC",
              items=[dict(kind="checklist", y=560, x=130, items=[(12.31, "Dual power sliding door"), (12.86, "Power back door"),

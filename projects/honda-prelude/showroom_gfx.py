@@ -104,6 +104,17 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=N
             add(a, min(b, t1), "{" + rf"\an{an}\pos({x:.0f},{y:.0f})" + (r"\fad(0,180)" if i == n - 1 else "") + MONO
                 + rf"\fs{fs}\fsp{fsp}\bord0\shad0\c{col}&" + "}" + text[:i + 1] + cur, layer)
 
+    TEXT3D = bool(SR.get("text3d"))
+    _side = (150, 122, 78); _N3 = 12
+    _shades = [C("%02X%02X%02X" % tuple(int(v * (0.38 + 0.50 * (1 - i / _N3))) for v in _side)) for i in range(1, _N3 + 1)]
+
+    def extrude(t0, t1, head, tail_fn, text, layer, fs):
+        """3D: N copies offset down-right (1 px steps at fs 150, scaled), farthest first, under the face."""
+        k = max(0.5, fs / 150.0)
+        for i in range(_N3, 0, -1):
+            dx, dy = 0.45 * i * k, 1.0 * i * k
+            add(t0, t1, "{" + head(dx, dy) + tail_fn(_shades[i - 1]) + "}" + text, layer)
+
     def headline(t0, t1, text, y, fs=150, x=540, an=5, col=None, glow=True, layer=8):
         """Montserrat Black; rises 28px out of a blur; soft champagne glow behind."""
         col = col or WHITE
@@ -114,6 +125,9 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=N
         mv = rf"\move({x:.0f},{y + 28:.0f},{x:.0f},{y:.0f},0,260)"
         if glow:
             add(t0, t1, "{" + rf"\an{an}{mv}\fad(120,180)" + MONT + rf"\fs{fs}\bord10\blur18\shad0\c{ACC}&\3c{ACC}&\alpha&HC8&" + "}" + plain, layer - 1)
+        if TEXT3D:
+            extrude(t0, t1, lambda dx, dy: rf"\an{an}\move({x + dx:.1f},{y + 28 + dy:.1f},{x + dx:.1f},{y + dy:.1f},0,260)\fad(120,180)",
+                    lambda c: MONT + rf"\fs{fs}\bord0\shad0\c{c}&", plain, layer - 1, fs)
         add(t0, t1, "{" + rf"\an{an}{mv}\fad(120,180)\blur6\t(0,220,\blur0)" + MONT + rf"\fs{fs}\bord0\shad0\c{col}&" + "}" + body, layer)
 
     def underline(t0, t1, y, w=120, x=540):
@@ -135,12 +149,18 @@ def render(SR, src2out, add, TOTAL, C, sfx_events, FPS, accent="E6C07B", BEATS=N
             a, b = t0 + i / FPS, t0 + (i + 1) / FPS
             if a >= t1: break
             v = to * ease_out((i + 1) / n)
+            if TEXT3D:
+                extrude(a, min(b, t1), lambda dx, dy: rf"\an{an}\pos({x + dx:.1f},{y + dy:.1f})" + (r"\fad(120,0)" if i == 0 else ""),
+                        lambda c: MONT + rf"\fs{fs}\bord0\shad0\c{c}&", pre + money(v, prefix, dec), 7, fs)
             add(a, min(b, t1), "{" + rf"\an{an}\pos({x:.0f},{y:.0f})" + (r"\fad(120,0)" if i == 0 else "") + MONT
                 + rf"\fs{fs}\bord0\shad0\c{col}&" + "}" + pre + money(v, prefix, dec), 8)
         if t0 + dur < t1:
             if glow:
                 add(t0 + dur, t1, "{" + rf"\an{an}\pos({x:.0f},{y:.0f})\fad(0,180)" + MONT
                     + rf"\fs{fs}\bord8\blur20\shad0\c{col}&\3c{col}&\alpha&HB4&\t(0,250,\alpha&HD8&)" + "}" + pre + money(to, prefix, dec), 7)
+            if TEXT3D:
+                extrude(t0 + dur, t1, lambda dx, dy: rf"\an{an}\pos({x + dx:.1f},{y + dy:.1f})\fad(0,180)",
+                        lambda c: MONT + rf"\fs{fs}\bord0\shad0\c{c}&", pre + money(to, prefix, dec), 7, fs)
             add(t0 + dur, t1, "{" + rf"\an{an}\pos({x:.0f},{y:.0f})\fad(0,180)" + MONT + rf"\fs{fs}\bord0\shad0\c{col}&" + "}" + pre + money(to, prefix, dec), 8)
         if sfx: sfx_events.append((t0, sfx))
 

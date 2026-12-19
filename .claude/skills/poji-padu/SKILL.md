@@ -44,6 +44,15 @@ regangkan muzik ke 110 BPM (`atempo`), dan `showroom_gfx` snap setiap lower-thir
 (toleransi 0.22 s). Jika dua lower jatuh pada beat yang sama, jarakkan masa `at` (contoh: projects/alphard-z-2025-c).
 Contoh: `projects/alphard-z-2025-c/edl.py`.
 
+## Pilihan tulisan 3D (user: "teknik poji padu juga, tapi font 3D")
+`SHOWROOM = dict(text3d=True, ...)` → kata besar, tajuk kad dan kaunter dapat sisi timbul (12 salinan offset bawah-kanan,
+warna champagne-gangsa makin gelap). Tajuk hook 3D: `BEHIND[i]["style"] = "3d"` (+ `depth`). Contoh: projects/vellfire-z-premier-2025.
+
+## Versi senyap / selingan
+Video dah siap dengan muzik: `AUDIO` = audio video itu, `VOICE = "raw"`, `MUSIC = None`, `NO_ZOOM = True`, satu segmen
+`cut_pauses=False`; setiap grafik pada masa beat (librosa). Fokus spec, kira-kira satu kad ringkas. SFX: guna pek
+"Sound Effect" user dari Drive bila ada (petakan ke whoosh/click/pop/ding/thump/riser/cash).
+
 ## Keputusan user: kekal Poji Padu asal
 Percubaan teknik dari 3 reference TikTok (real-estate): kinetic words di belakang presenter, tulisan atas jalan,
 zoom-blur transition (`kinetic_fx.py`, EDL `projects/alphard-z-2025-d/edl.py`). User: "macam tak jadi, kekalkan saja

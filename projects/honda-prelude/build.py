@@ -706,6 +706,22 @@ if getattr(edl, "BEHIND", None) or KFX is not None:
         for c in top_txt:
             dr.text((x, top_bottom - cap_t - bbt[1]), c, font=ft, fill=(255, 255, 255, 235)); x += ft.getlength(c) + trk
         a = np.array(rgba).astype(np.float32) / 255.0
+        if bh.get("style") == "3d":
+            # 3D extruded title: stacked offset copies (far = darker) under a face with a soft top-to-bottom gradient
+            A0 = a[..., 3]; depth = int(bh.get("depth", 22)); dx, dy = bh.get("dir", (0.45, 1.0))
+            P = np.zeros((H0, W0, 3), np.float32); AA = np.zeros((H0, W0), np.float32)
+            side = np.array(bh.get("side_rgb", (150, 122, 78)), np.float32) / 255.0
+            for i in range(depth, 0, -1):
+                M = np.float32([[1, 0, dx * i], [0, 1, dy * i]])
+                Ai = cv2.warpAffine(A0, M, (W0, H0))
+                col = side * (0.38 + 0.50 * (1 - i / depth))
+                P = col[None, None, :] * Ai[..., None] + P * (1 - Ai[..., None]); AA = Ai + AA * (1 - Ai)
+            ys, xs = np.nonzero(A0 > 0.01)
+            y0, y1 = (ys.min(), ys.max()) if len(ys) else (0, H0)
+            grad = np.clip(1.0 - 0.22 * (np.arange(H0, dtype=np.float32) - y0) / max(1, y1 - y0), 0.75, 1.0)[:, None, None]
+            face = a[..., :3] * grad
+            P = face * A0[..., None] + P * (1 - A0[..., None]); AA = A0 + AA * (1 - A0)
+            a = np.dstack([np.where(AA[..., None] > 1e-4, P / np.maximum(AA[..., None], 1e-4), 0), AA]).astype(np.float32)
         sh = Image.fromarray((a[..., 3] * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(18))
         sh = np.roll(np.array(sh).astype(np.float32) / 255.0, 10, axis=0) * 0.55
         a = cv2.resize(a, (OW, OH), interpolation=cv2.INTER_AREA); sh = cv2.resize(sh, (OW, OH), interpolation=cv2.INTER_AREA)
