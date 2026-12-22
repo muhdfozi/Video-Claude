@@ -165,7 +165,7 @@ SHOWROOM = dict(
         dict(at=122.66, until=128.38, kicker="Belakang", big="POWER *BOOT*", fs=140),
         # the answer
         dict(at=129.88, until=131.58, kicker="Jawapan", big="KENAPA *MURAH?*", fs=130, thump=True),
-        dict(at=135.14, until=135.93, kicker="Sebab", big="GRADE *R*", fs=170),
+        dict(at=133.58, until=135.93, kicker="Sebab kereta ni datang dengan", big="GRADE *R*", fs=170),
         dict(at=137.14, until=141.93, kicker="Grade R · korang consider", big="BERBALOI *KE TIDAK?*", fs=120),
         dict(at=162.66, until=166.88, kicker="Dibaiki sebelum masuk Malaysia", big="ORANG *JEPUN* BUAT", fs=120),
         dict(at=169.92, until=170.68, kicker="Kalau berminat", big="SANGAT *BERBALOI*", fs=130),
