@@ -4,8 +4,8 @@ Audio = vo_fix.wav: Drive "Voiceover/Platinum Lake PV20 2.m4a" (647.6 s, many re
 misread "RM11,000 lebih sahaja" (74.74-77.0) muted: the GAJI LAYAK card shows the real answer RM12,012 instead.
 Takes used: hook 94.60-101.54 ("Di Jepun, engine turbo ni cuma ada pada Vellfire ... Alphard tak akan ada turbo",
 flash-forward), intro 0.00-12.60, question 14.90-20.60, maths 21.68-76.24 (one take), engine 190.82-200.64 +
-suspension 208.10-217.64 (last full take; its second "di Jepun" line dropped, the hook already says it), exterior
-343.08-362.56, interior 552.60-573.72 (the take with moonroof + 14"/12.1"), CTA 629.90-646.20.
+no suspension lines (user: cut), exterior
+343.08-362.56, interior 552.60-573.72 (the take with moonroof + 14"/12.1"), CTA take 2 637.80-645.95 (take 1 630.2-636.0 dropped, user).
 Numbers (road tax 2,393 cc = RM380 + RM393 = RM773): OTR 350,000 + 4,700 + 773 + 2,800 = RM358,273; full loan, no DP;
 2.3% flat: 9 yrs RM4,004.03, 7 yrs RM4,951.84, 5 yrs RM6,657.91; salary 4,004.03 x 3 = RM12,012.
 Mileage: meter in IMG_3189 = 6,766 km (auction sheet 6,747 km); VO "6,700 lebih".
@@ -60,10 +60,6 @@ SEGMENTS = [
     V("hold", 74.74, 76.24, CARD, 0.0, "Card hold: 1.5 s on the answer (muted audio, music only).", cut_pauses=False),
     # engine
     V("enjin", 190.82, 200.64, CARD, 0.0, "Card: 2.4 turbo, 279 PS, 430 Nm, 8-speed."),
-    V("susp1", 208.10, 210.32, "b94", 0.0, "'Suspension Vellfire pula' (rear 3/4)."),
-    V("susp2", 210.32, 212.42, "b96", 0.0, "'ditala sporty' (rear close)."),
-    V("susp3", 212.42, 214.70, "b95", 0.0, "'MPV ni walaupun dia besar' (rear)."),
-    V("susp4", 214.70, 217.64, "b04", 0.3, "'rasa tegap atas jalan raya' (front, lights on)."),
     # exterior
     V("luar1", 343.08, 345.66, "b78", 0.0, "'Untuk bahagian luaran, Toyota Vellfire'."),
     V("rim1", 345.66, 347.48, "b74", 2.55, "'wajib datang dengan sport rim' (sweep to the wheel)."),
@@ -88,11 +84,9 @@ SEGMENTS = [
     V("mirror", 571.34, 572.44, "b91", 0.0, "Digital inner mirror."),
     V("hud", 572.44, 573.72, "b90", 0.0, "Head-up display."),
     # CTA
-    V("cta1", 629.90, 633.43, "b74", 0.0, "'Jadi andai kata korang berminat dengan Toyota Vellfire' (hero front, bookend)."),
-    V("cta2", 633.43, 636.60, "b77", 0.0, "'Z Premier' (3/4 front)."),
-    V("cta3", 638.00, 640.60, "b03", 0.0, "'berwarna Precious Metal ni' (3/4 front)."),
-    V("cta4", 640.60, 643.60, "b00", 0.0, "'korang boleh sahaja' (POV)."),
-    V("cta5", 643.60, 646.20, "b04", 0.6, "'tekan link' (front, lights on)."),
+    V("cta1", 637.80, 640.42, "b74", 0.0, "'Jadi andai kata korang berminat dengan Toyota Vellfire' (hero front, bookend; take 2)."),
+    V("cta2", 640.42, 643.30, "b77", 0.2, "'Z Premier berwarna Precious Metal ni' (3/4 front)."),
+    V("cta3", 643.30, 645.95, "b04", 0.5, "'korang boleh saja tekan link yang ada di bio saya' (front, lights on).")
 ]
 
 FRONT, GRILLE = W + "still_front.png", W + "still_grille.png"
@@ -153,8 +147,6 @@ SHOWROOM = dict(
                    (35.54, "Processing fee", "RM2,800")]),
         dict(at=65.68, until=70.74, kicker="Rule paling simple", big="MAKS *1/3 GAJI*", fs=130),
         # engine
-        dict(at=208.10, until=212.40, kicker="Suspension Vellfire", big="TALAAN *SPORTY*", fs=130),
-        dict(at=212.42, until=217.62, kicker="Walaupun MPV besar", big="RASA *TEGAP*", fs=140),
         # exterior
         dict(at=345.66, until=349.40, kicker="Luaran · 01 · rim original", big="*19* INCI", fs=160),
         dict(at=349.42, until=352.60, kicker="Alphard cuma", big="*18* INCI", fs=150),
@@ -171,8 +163,8 @@ SHOWROOM = dict(
         dict(at=571.36, until=572.42, kicker="Cermin", big="DIGITAL *MIRROR*", fs=120),
         dict(at=572.44, until=573.70, kicker="Head-up display", big="*HUD*", fs=160),
         # CTA
-        dict(at=629.90, until=646.18, kicker="Vellfire Z Premier · grade 6A", big="BERMINAT?",
-             chips=[(644.40, "TEKAN LINK", True)], thump=True),
+        dict(at=637.80, until=645.93, kicker="Vellfire Z Premier · grade 6A", big="BERMINAT?",
+             chips=[(644.14, "TEKAN LINK DI BIO", True)], thump=True),
     ],
 )
 
@@ -186,7 +178,6 @@ SFX_LEAD = dict(swish=0.10, swoosh2=0.01, whoosh2=0.31, shortwhoosh=0.28, dreamy
 _SPECIAL = {
     94.60: [("thunder", 0.18)],                                  # hook impact
     14.90: [("granular", 0.22)],                                 # the question
-    208.10: [("chargeswoosh", 0.20)],                            # suspension
     343.08: [("dreamy", 0.24), ("camflash", 0.14)],              # exterior
     347.48: [("lens", 0.24)],                                    # 19-inch rim
     357.92: [("swoosh2", 0.20)],                                 # power door
@@ -194,7 +185,7 @@ _SPECIAL = {
     562.70: [("notif", 0.18)],                                   # 14-inch screen
     569.98: [("shutter", 0.22)],                                 # 360 camera
     571.36: [("digital", 0.20)],                                 # digital mirror
-    629.90: [("metalriser", 0.18)],                              # build into the CTA
+    637.80: [("metalriser", 0.18)],                              # build into the CTA
 }
 _ROT = [("whoosh", 0.14), ("swish", 0.20), ("swoosh2", 0.13), ("whoosh2", 0.16)]
 SFX_EVENTS = []
