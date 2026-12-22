@@ -100,7 +100,7 @@ F1 = "/home/user/fonts_dl/f1/Formula1-Bold.ttf"
 MASK_MODEL = "birefnet-general-lite"
 BEHIND = [
     dict(win=(94.60, 98.98), font=F1, top="TOYOTA · Z PREMIER", main="VELLFIRE", bottom=800, width=1000, top_scale=0.24, dim=0.40, enter="slam", exit=False),
-    dict(win=(98.98, 101.54), font=F1, top="2.4 TURBO · 2025", main="VELLFIRE", bottom=800, width=1000, top_scale=0.24, dim=0.40, enter="settle", exit=True),
+    dict(win=(98.98, 101.54), font=F1, top="2.4 TURBO · 2025", main="VELLFIRE", bottom=590, width=1000, top_scale=0.24, dim=0.40, enter="settle", exit=True),
 ]
 
 SHOWROOM = dict(
