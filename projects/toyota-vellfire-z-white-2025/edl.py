@@ -3,7 +3,7 @@
 Audio = vo_df.wav: Drive "Voiceover/Jalan 1-48G 23.m4a" (237 s, retakes) -> DeepFilterNet3.
 Takes used: intro 1.38-11.12 (drops "Guys, hari ni kita ada sebuah unit"), question 12.28-17.20, maths 18.22-35.70,
 loan take 3 58.54-83.96 (+1.1 s silent hold on the salary card), exterior 105.24-130.48 (one take: Modelista,
-Illumination Blade, 19-inch piano black, universal step), interior 144.26-156.42, safety take 3 192.86-202.70,
+Illumination Blade, 19-inch piano black; side step lines 125.10-130.48 cut: unit has none), interior 144.26-156.42, safety take 3 192.86-202.70,
 CTA take 4 226.50-235.84.
 Numbers (as the user's poster; road tax RM780 kept, engine not confirmed): OTR 363,000 + 4,800 + 780 + 2,800 =
 RM371,380; full loan, no DP; 2.3% flat: 9 yrs RM4,150.52, 7 yrs RM5,133.00, 5 yrs RM6,901.48;
@@ -69,8 +69,6 @@ SEGMENTS = [
     V("rim1", 119.74, 121.24, "b42", 0.5, "'Untuk sport rim pula, dia datang dengan' (wheel)."),
     V("rim2", 121.24, 123.32, "b39", 0.0, "'sport rim berukuran 19 inci' (wheel)."),
     V("piano", 123.32, 124.74, "b42", 0.3, "'berwarna piano black' (wheel punch-in).", 1.35, 1.42),
-    V("step1", 125.10, 127.04, "b57", 0.0, "'Dan unit ini datang juga dengan side step' (door)."),
-    V("step2", 127.04, 130.48, "b62", 0.0, "'universal original untuk senang naik ke atas' (POV into the cabin)."),
     # interior
     V("dalam1", 144.26, 146.68, "b43", 0.0, "'Kemudian untuk bahagian dalam pula, dia datang dengan' (captain seats)."),
     V("hitam", 146.68, 148.38, "b46", 0.0, "'interior berwarna hitam' (dashboard)."),
@@ -152,7 +150,6 @@ SHOWROOM = dict(
         dict(at=113.86, until=116.22, kicker="Bampar depan", big="LED *BIRU*", fs=140),
         dict(at=116.24, until=119.50, kicker="Original dari Jepun", big="ILLUMINATION *BLADE*", fs=100),
         dict(at=121.24, until=124.72, kicker="Sport rim · piano black", big="*19* INCI", fs=160),
-        dict(at=126.58, until=130.46, kicker="Side step original", big="UNIVERSAL *STEP*", fs=120),
         # interior
         dict(at=146.68, until=148.36, kicker="Dalaman", big="INTERIOR *HITAM*", fs=120),
         dict(at=148.66, until=150.06, kicker="Kerusi", big="PILOT *SEAT*", fs=140),
@@ -186,7 +183,6 @@ _SPECIAL = {
     113.86: [("glitch", 0.14)],                                  # blue LED
     121.24: [("lens", 0.24)],                                    # 19-inch rim
     123.32: [("shutter", 0.22)],                                 # piano black snap
-    125.10: [("swoosh2", 0.20)],                                 # side step
     144.26: [("flashwhoosh", 0.24)],                             # interior
     152.58: [("notif", 0.18)],                                   # JBL
     192.86: [("chargeswoosh", 0.20)],                            # safety

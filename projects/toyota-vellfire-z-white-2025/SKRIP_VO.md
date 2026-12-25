@@ -48,9 +48,11 @@ sebelum ni, gaji tersebut "RM11,000" dan aku terpaksa senyapkan bahagian tu.
 ## 5. LUARAN (52–66 s)
 > "Untuk luaran, bodykit Modelista original, depan, tepi dan belakang.
 > Kat depan, spoiler Modelista datang dengan lampu LED.
-> Rim sport original, dan side step USS original untuk senang naik."
+> Rim sport original."
 
-*Lower: MODELISTA ORI (IMG_3238, IMG_3241), LED SPOILER (IMG_3260, tangan tunjuk LED biru; IMG_3232/3233 spoiler belakang), RIM (IMG_3239, IMG_3242), SIDE STEP.*
+*(Side step: dibuang. Unit ni tak ada side step.)*
+
+*Lower: MODELISTA ORI (IMG_3238, IMG_3241), LED SPOILER (IMG_3260, tangan tunjuk LED biru; IMG_3232/3233 spoiler belakang), RIM (IMG_3239, IMG_3242).*
 
 ## 6. DALAMAN (66–86 s)
 > "Masuk dalam, kerusi full leather hitam, dengan executive seat untuk penumpang belakang.
@@ -92,7 +94,7 @@ sebelum ni, gaji tersebut "RM11,000" dan aku terpaksa senyapkan bahagian tu.
 - Vellfire Z (moonroof), fully loaded JBL, spec Jepun, 2025 belum register
 - Putih, interior hitam, full leather hitam
 - JBL 15 speaker, moonroof, roof monitor
-- Modelista ori dengan LED spoiler, USS side step ori
+- Modelista ori dengan LED spoiler (tiada side step)
 - Auto parking, HUD, digital inner mirror, BSM
 - ID 014102, mileage 33 km (meter dalam IMG_3248 tunjuk 33 km), grade 6A
 
@@ -103,5 +105,5 @@ sebelum ni, gaji tersebut "RM11,000" dan aku terpaksa senyapkan bahagian tu.
   - Poster tulis RM780.
   - Sebab itu skrip **tak sebut saiz enjin** dan guna angka poster. Bagitahu aku enjin unit ni, nanti aku betulkan kad road tax. Bulanan dan gaji tetap sama (beza paling banyak RM1–3).
 - **Warna kerusi:** dalam footage kerusi nampak kelabu gelap sebab cahaya. Skrip ikut iklan: hitam.
-- **Side step dan BSM:** tak ada shot khusus dalam footage, jadi lower-third keluar atas shot pintu atau tepi kereta.
+- **BSM:** tak ada shot khusus dalam footage, jadi lower-third keluar atas shot tepi kereta.
 - **Sound effect:** masa edit nanti aku guna pack sound effect dalam folder ni.
