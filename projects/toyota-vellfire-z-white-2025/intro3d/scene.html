@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html><head><meta charset="utf-8">
+<style>html,body{margin:0;background:#000;overflow:hidden}canvas{display:block}</style>
+<script type="importmap">{"imports":{"three":"./node_modules/three/build/three.module.js"}}</script>
+</head><body>
+<script type="module">
+import * as THREE from 'three';
+// ------------------------------------------------------------------ "night showroom" turntable intro, 1080x1920
+// Each car view = the real photo cut out (BiRefNet) on a plane displaced by its estimated depth (Depth Anything V2),
+// so it turns with true parallax. Views swap on fast whip turns; the turntable keeps spinning one way.
+const W = 1080, H = 1920, ACC = new THREE.Color(0xE6C07B);
+THREE.ColorManagement.enabled = false;
+const renderer = new THREE.WebGLRenderer({antialias: true, preserveDrawingBuffer: true});
+renderer.outputColorSpace = THREE.LinearSRGBColorSpace;
+renderer.setPixelRatio(1); renderer.setSize(W, H); renderer.setClearColor(0x000000, 1);
+renderer.sortObjects = true;
+document.body.appendChild(renderer.domElement);
+const scene = new THREE.Scene();
+const camera = new THREE.PerspectiveCamera(30, W / H, 0.1, 200);
+
+const P = new URLSearchParams(location.search);
+const tl = new THREE.TextureLoader();
+const load = u => new Promise(r => tl.load(u, t => { t.colorSpace = THREE.NoColorSpace; t.anisotropy = 8; r(t); }));
+
+// ---------------------------------------------------------------- background (spotlight glow + vignette), screen space
+const bgMat = new THREE.ShaderMaterial({
+  depthWrite: false, depthTest: false,
+  uniforms: {uT: {value: 0}},
+  vertexShader: `varying vec2 vUv; void main(){ vUv = uv; gl_Position = vec4(position.xy, 0.9999, 1.0); }`,
+  fragmentShader: `varying vec2 vUv; uniform float uT;
+    void main(){
+      vec2 p = vUv; p.y = 1.0 - p.y;                       // 0 = top
+      float g = exp(-pow((p.x - 0.5) / 0.42, 2.0) - pow((p.y - 0.05) / 0.55, 2.0));
+      vec3 c = vec3(0.018, 0.017, 0.02) + vec3(0.16, 0.13, 0.095) * g;
+      // soft vertical beams
+      float beams = 0.0;
+      for (int i = 0; i < 3; i++) { float x = 0.5 + (float(i) - 1.0) * 0.28;
+        float w = 0.04 + 0.35 * p.y * 0.18; beams += exp(-pow((p.x - x - (p.y) * (x - 0.5) * 0.6) / w, 2.0)) * (1.0 - smoothstep(0.0, 0.62, p.y)); }
+      c += vec3(0.07, 0.06, 0.045) * beams * (0.85 + 0.15 * sin(uT * 0.7));
+      float v = smoothstep(1.15, 0.35, length((vUv - 0.5) * vec2(1.1, 0.8)));
+      gl_FragColor = vec4(c * (0.55 + 0.45 * v), 1.0);
+    }`});
+const bg = new THREE.Mesh(new THREE.PlaneGeometry(2, 2), bgMat); bg.frustumCulled = false; bg.renderOrder = -10; scene.add(bg);
+
+// ---------------------------------------------------------------- floor (glossy black, spotlight pool, horizon line)
+const floorMat = new THREE.ShaderMaterial({
+  transparent: true, depthWrite: false,
+  uniforms: {uR: {value: 2.0}, uSpin: {value: 0}, uAcc: {value: ACC}},
+  vertexShader: `varying vec3 vW; void main(){ vec4 w = modelMatrix * vec4(position, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`,
+  fragmentShader: `varying vec3 vW; uniform float uR, uSpin; uniform vec3 uAcc;
+    void main(){
+      float r = length(vW.xz);
+      float pool = exp(-pow(r / 3.4, 2.0));
+      vec3 c = vec3(0.012, 0.012, 0.014) + vec3(0.10, 0.085, 0.065) * pool;
+      float a = 0.78 - 0.30 * pool;                             // lets the mirrored car show through as a reflection
+      // turntable: darker disc, concentric grooves + radial ticks that spin with it
+      if (r < uR) {
+        float ang = atan(vW.z, vW.x) + uSpin;
+        float groove = smoothstep(0.012, 0.0, abs(fract(r * 3.2) - 0.5) - 0.47);
+        float tick = smoothstep(0.035, 0.0, abs(fract(ang * 24.0 / 6.2831853) - 0.5) - 0.465) * smoothstep(uR - 0.35, uR - 0.22, r);
+        c = c * 0.85 + vec3(0.045, 0.04, 0.035) * groove * pool + uAcc * 0.22 * tick;
+      }
+      float rim = exp(-pow((r - uR) / 0.018, 2.0));
+      float glow = exp(-pow((r - uR) / 0.16, 2.0));
+      c += uAcc * (1.25 * rim + 0.16 * glow);
+      a = max(a, rim);
+      float fade = 1.0 - smoothstep(9.0, 22.0, length(vW.xz - vec2(0.0, 0.0)));
+      gl_FragColor = vec4(c * fade, a);
+    }`});
+const floor = new THREE.Mesh(new THREE.PlaneGeometry(80, 80), floorMat);
+floor.rotation.x = -Math.PI / 2; floor.renderOrder = 2; scene.add(floor);
+
+// ---------------------------------------------------------------- title behind the car (Formula1, as the BEHIND titles)
+const tcan = document.createElement('canvas'); tcan.width = 2048; tcan.height = 640;
+const ttex = new THREE.CanvasTexture(tcan); ttex.colorSpace = THREE.NoColorSpace;
+const titleMat = new THREE.MeshBasicMaterial({map: ttex, transparent: true, depthWrite: false, opacity: 0});
+const title = new THREE.Mesh(new THREE.PlaneGeometry(1, 640 / 2048), titleMat); title.renderOrder = 1; scene.add(title);
+let lastTop = null;
+function drawTitle(top) {
+  if (top === lastTop) return; lastTop = top;
+  const g = tcan.getContext('2d'); g.clearRect(0, 0, 2048, 640);
+  g.textAlign = 'center'; g.textBaseline = 'alphabetic';
+  g.font = '400 92px F1'; g.letterSpacing = '16px'; g.fillStyle = '#E6C07B'; g.fillText(top, 1024, 150);
+  g.font = '400 410px F1'; g.letterSpacing = '0px';
+  const gr = g.createLinearGradient(0, 200, 0, 600); gr.addColorStop(0, '#ffffff'); gr.addColorStop(1, '#d9d4cb');
+  g.fillStyle = gr; g.fillText('VELLFIRE', 1024, 590);
+  ttex.needsUpdate = true;
+}
+
+// ---------------------------------------------------------------- dust in the light
+const NP = 260, pg = new THREE.BufferGeometry(), pp = new Float32Array(NP * 3), ps = [];
+for (let i = 0; i < NP; i++) { ps.push([Math.random() * 9 - 4.5, Math.random() * 7, Math.random() * 8 - 6, Math.random()]); }
+pg.setAttribute('position', new THREE.BufferAttribute(pp, 3));
+const pm = new THREE.PointsMaterial({color: 0xffe7c2, size: 0.028, transparent: true, opacity: 0.55, depthWrite: false, blending: THREE.AdditiveBlending});
+const dust = new THREE.Points(pg, pm); dust.renderOrder = 20; scene.add(dust);
+
+// ---------------------------------------------------------------- car views (depth-displaced cut-outs)
+const carVS = `uniform sampler2D uD; uniform float uDepth; varying vec2 vUv; varying vec3 vW;
+  void main(){ vUv = uv; vec3 p = position; float d = texture2D(uD, uv).r; p.z += (d - 0.55) * uDepth;
+    vec4 w = modelMatrix * vec4(p, 1.0); vW = w.xyz; gl_Position = projectionMatrix * viewMatrix * w; }`;
+const carFS = `uniform sampler2D uMap; uniform float uOp, uSweep, uRefl, uFlash; varying vec2 vUv; varying vec3 vW;
+  void main(){
+    vec4 c = texture2D(uMap, vUv);
+    float a = smoothstep(0.30, 0.70, c.a);
+    if (a < 0.01) discard;
+    vec3 col = c.rgb;
+    col = pow(col, vec3(1.10)) * 0.93;                                   // night grade: a touch deeper
+    float top = smoothstep(0.55, 1.0, vUv.y); col *= 1.0 - 0.18 * top;  // sky reflections on the roof calmer
+    float band = exp(-pow((vUv.x * 0.8 + vUv.y * 0.45 - uSweep) / 0.07, 2.0));
+    col += vec3(1.0, 0.94, 0.84) * band * 0.38 * c.a;                    // light sweep
+    col = mix(col, vec3(1.0), uFlash);
+    if (uRefl > 0.5) { float f = 1.0 - smoothstep(0.0, 0.75, -vW.y); a *= 0.60 * f; col *= 0.80; }
+    gl_FragColor = vec4(col, a * uOp);
+  }`;
+const views = {};
+async function makeView(name, hgt, depth) {
+  const [map, dmap] = await Promise.all([load(`assets/${name}.png`), load(`assets/${name}_d.png`)]);
+  const asp = map.image.width / map.image.height, w = hgt * asp;
+  const geo = new THREE.PlaneGeometry(w, hgt, 320, Math.round(320 / asp)); geo.translate(0, hgt / 2, 0);
+  const mk = refl => new THREE.ShaderMaterial({vertexShader: carVS, fragmentShader: carFS, transparent: true,
+    depthWrite: !refl, side: THREE.DoubleSide,
+    uniforms: {uMap: {value: map}, uD: {value: dmap}, uDepth: {value: depth}, uOp: {value: 1}, uSweep: {value: -1},
+               uRefl: {value: refl ? 1 : 0}, uFlash: {value: 0}}});
+  const g = new THREE.Group();
+  const car = new THREE.Mesh(geo, mk(false)); car.renderOrder = 5;
+  const ref = new THREE.Mesh(geo, mk(true)); ref.scale.y = -1; ref.renderOrder = 1;
+  // contact shadow
+  const sh = new THREE.Mesh(new THREE.CircleGeometry(1, 48), new THREE.MeshBasicMaterial({color: 0x000000, transparent: true, opacity: 0.45, depthWrite: false}));
+  sh.rotation.x = -Math.PI / 2; sh.scale.set(w * 0.46, depth * 0.6 + 0.35, 1); sh.position.y = 0.004; sh.renderOrder = 3;
+  g.add(ref, sh, car); g.visible = false; scene.add(g);
+  views[name] = {g, mats: [car.material, ref.material], w, hgt, shm: sh.material};
+}
+
+// ---------------------------------------------------------------- timeline (output seconds; matches the edit's hook)
+// [view, t0, t1, yaw0 deg, yaw1 deg, mirror]
+const SHOTS = [
+  ['f34b', 0.00, 2.52, 16, -4, false],
+  ['front', 2.52, 4.20, 9, -9, false],
+  ['r34', 4.20, 6.70, 14, -6, false],
+  ['rear', 6.70, 9.73, 10, -10, false],
+  ['f34b', 9.73, 14.70, 18, -6, false],
+];
+const WHIP = 0.16;           // seconds each side of a cut
+const ease = x => x < 0 ? 0 : x > 1 ? 1 : x * x * (3 - 2 * x);
+const eo = x => 1 - Math.pow(1 - Math.min(1, Math.max(0, x)), 3);
+
+function shotAt(t) { for (let i = 0; i < SHOTS.length; i++) if (t < SHOTS[i][2] || i === SHOTS.length - 1) return i; }
+
+window.renderAt = function (t) {
+  bgMat.uniforms.uT.value = t;
+  for (const k in views) views[k].g.visible = false;
+  const i = shotAt(t), S = SHOTS[i], [nm, t0, t1, y0, y1] = S;
+  const u = (t - t0) / (t1 - t0);
+  let yaw = y0 + (y1 - y0) * u, op = 1, flash = 0;
+  // whip-in at the start of a shot (not the first), whip-out at the end (not the last)
+  if (i > 0 && t - t0 < WHIP) { const k = 1 - (t - t0) / WHIP; yaw += 38 * k * k; op = ease(1 - k + 0.15); flash = 0.35 * k; }
+  if (i < SHOTS.length - 1 && t1 - t < WHIP) { const k = 1 - (t1 - t) / WHIP; yaw -= 38 * k * k; op = ease(1 - k + 0.15); flash = 0.35 * k; }
+  const V = views[nm]; V.g.visible = true; V.g.rotation.y = THREE.MathUtils.degToRad(yaw);
+  V.g.scale.x = S[5] ? -1 : 1;
+  for (const m of V.mats) { m.uniforms.uOp.value = op; m.uniforms.uFlash.value = flash;
+    m.uniforms.uSweep.value = -0.4 + 2.2 * Math.min(1, (t - t0 - 0.10) / 0.9); }
+  V.shm.opacity = 0.45 * op;
+  // turntable spins one way all the time; faster through the whips
+  let spin = t * 0.35; for (const s of SHOTS.slice(1)) spin += 1.1 * ease((t - (s[1] - WHIP)) / (2 * WHIP));
+  floorMat.uniforms.uSpin.value = spin;
+  floorMat.uniforms.uR.value = Math.max(V.w * 0.56, 2.0);
+  // camera: slow push-in through the whole intro, a little more on the last shot
+  const dist = 13.9 - 0.9 * eo(t / 14.6) - 0.7 * ease((t - 9.73) / 4.8);
+  const camY = 0.95 - 0.12 * eo(t / 14.6);
+  camera.position.set(Math.sin(t * 0.08) * 0.35, camY, dist);
+  camera.lookAt(0, 1.62 - 0.10 * eo(t / 14.6), 0);
+  // title: slam in 0-0.35 s, swap top line on the front view, exit 3.95-4.20
+  const tin = eo(t / 0.35), tout = ease((t - 3.95) / 0.25);
+  drawTitle(t < 2.52 ? 'TOYOTA \u00B7 Z PREMIER' : 'FULLY LOADED \u00B7 JBL \u00B7 2025');
+  titleMat.opacity = tin * (1 - tout);
+  const tw = 3.75 * (1.25 - 0.25 * tin);
+  title.scale.set(tw, tw, 1); title.position.set(0, 2.92 + 0.5 * tout, -2.6);
+  title.visible = titleMat.opacity > 0.001;
+  // dust drifts upward
+  for (let j = 0; j < NP; j++) { const q = ps[j];
+    pp[j * 3] = q[0] + Math.sin(t * 0.3 + q[3] * 9) * 0.15; pp[j * 3 + 1] = (q[1] + t * (0.06 + 0.08 * q[3])) % 7; pp[j * 3 + 2] = q[2]; }
+  pg.attributes.position.needsUpdate = true;
+  renderer.render(scene, camera);
+};
+
+const font = new FontFace('F1', 'url(assets/f1.ttf)');
+await font.load(); document.fonts.add(font);
+await Promise.all([makeView('f34b', 2.55, 1.15), makeView('front', 2.25, 0.75), makeView('rear', 2.35, 0.75), makeView('r34', 2.45, 1.15)]);
+window.READY = true;
+if (P.has('t')) window.renderAt(parseFloat(P.get('t')));
+</script></body></html>
