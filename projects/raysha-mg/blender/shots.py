@@ -316,6 +316,9 @@ def PORTRAIT(P, N):  # gambar kad pelajar
 
 # ------------------------------------------------------------------ main
 def run(sid, out, w, h, spp):
+    d = os.path.join(out, sid)
+    if os.environ.get("SKIP_DONE") and os.path.isdir(d) and len(os.listdir(d)) >= nframes(sid) and os.path.exists(os.path.join(out, f"{sid}.json")):
+        print(f"[{sid}] sudah ada, langkau", flush=True); return
     T.reset(); K._M.clear(); P = T.palette(os.path.join(HERE, "..", "..", "..", "tools", "blender", "tex"))
     N = nframes(sid)
     anchors = globals()[sid](P, N)
