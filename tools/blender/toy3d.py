@@ -66,7 +66,7 @@ def sphere(name, loc, scale, m, parent=None, rot=(0, 0, 0), seg=32):
 def rbox(name, loc, dims, m, parent=None, bev=0.1, rot=(0, 0, 0)):
     bpy.ops.mesh.primitive_cube_add(location=loc, rotation=rot)
     o = bpy.context.object; o.name = name; o.scale = [d / 2 for d in dims]
-    bpy.ops.object.transform_apply(scale=True)
+    bpy.ops.object.transform_apply(location=False, rotation=False, scale=True)
     bv = o.modifiers.new("b", "BEVEL"); bv.width = bev; bv.segments = 5
     return _finish(o, m, parent)
 
@@ -111,7 +111,7 @@ def palette(here):
     P["mouth"] = mat("mouth", (0.55, 0.16, 0.18), 0.4)
     P["lip"] = mat("lip", (0.88, 0.48, 0.48), 0.4, sss=0.2)
     P["cheek"] = mat("cheek", (1.0, 0.5, 0.5), 0.6, alpha=0.6)
-    P["floral"] = mat("floral", (1, 1, 1), 0.75, sheen=0.5, tex=os.path.join(here, "floral.png"), tex_scale=0.4)
+    P["floral"] = mat("floral", (1, 1, 1), 0.75, sheen=0.5, tex=os.path.join(os.path.dirname(__file__), "tex", "floral.png"), tex_scale=0.4)
     P["piping"] = mat("piping", (0.93, 0.6, 0.7), 0.6)
     P["yellow"] = mat("yellow", (1.0, 0.7, 0.04), 0.45, sss=0.12)
     P["red"] = mat("red", (0.92, 0.18, 0.12), 0.4)
@@ -148,8 +148,9 @@ def kid(P, loc=(0, 0, 0), rotz=0.0, mouth="o"):
     pijama berkolar corak bunga, kaki ayam. Pulangkan dict tulang (empties)."""
     R = empty("kid", loc, rot=(0, 0, rotz))
     # kaki
+    legs = {}
     for s in (-1, 1):
-        leg = empty(f"leg{s}", (s * 0.17, 0, 0.62), R)
+        leg = empty(f"leg{s}", (s * 0.17, 0, 0.62), R); legs[s] = leg
         sphere("pant", (0, 0, -0.27), (0.17, 0.17, 0.33), P["floral"], leg)
         sphere("cuff", (0, 0, -0.52), (0.15, 0.15, 0.05), P["floral"], leg)
         sphere("foot", (0, -0.07, -0.58), (0.12, 0.17, 0.08), P["skin"], leg)
@@ -174,26 +175,38 @@ def kid(P, loc=(0, 0, 0), rotz=0.0, mouth="o"):
         arms[s] = sh
     # kepala
     head = empty("head", (0, 0, 1.38), body)
+    eyes, shut, mouths = {}, {}, {}
     sphere("neck", (0, 0, -0.38), (0.11, 0.11, 0.12), P["skin"], head)
     sphere("face", (0, 0, 0.0), (0.56, 0.52, 0.55), P["skin"], head)
     for s in (-1, 1):
         sphere("ear", (s * 0.55, 0.02, -0.04), (0.08, 0.05, 0.11), P["skin"], head)
-        # mata besar, coklat gelap
-        sphere("eyewhite", (s * 0.2, -0.43, -0.02), (0.13, 0.08, 0.135), P["white"], head)
-        sphere("iris", (s * 0.2, -0.485, -0.03), (0.105, 0.05, 0.115), P["iris"], head)
-        sphere("pupil", (s * 0.2, -0.52, -0.035), (0.065, 0.03, 0.07), P["eye"], head)
-        sphere("glint", (s * 0.2 - 0.035, -0.555, 0.02), (0.028, 0.012, 0.03), P["glint"], head, seg=12)
-        sphere("glint2", (s * 0.2 + 0.035, -0.55, -0.07), (0.012, 0.008, 0.012), P["glint"], head, seg=12)
-        sphere("lash", (s * 0.2, -0.47, 0.085), (0.13, 0.05, 0.025), P["hair"], head, rot=(0, s * 0.18, 0))
+        # mata besar, coklat gelap — dalam empty "eye" supaya boleh pejam (skala Z)
+        ey = empty(f"eye{s}", (s * 0.2, -0.45, -0.03), head); eyes[s] = ey
+        sphere("eyewhite", (0, 0.02, 0.01), (0.13, 0.08, 0.135), P["white"], ey)
+        sphere("iris", (0, -0.035, 0), (0.105, 0.05, 0.115), P["iris"], ey)
+        sphere("pupil", (0, -0.07, -0.005), (0.065, 0.03, 0.07), P["eye"], ey)
+        sphere("glint", (-0.035, -0.105, 0.05), (0.028, 0.012, 0.03), P["glint"], ey, seg=12)
+        sphere("glint2", (0.035, -0.1, -0.04), (0.012, 0.008, 0.012), P["glint"], ey, seg=12)
+        sphere("lash", (0, -0.02, 0.115), (0.13, 0.05, 0.025), P["hair"], ey, rot=(0, s * 0.18, 0))
+        # garis mata tertutup (lengkung senyum), skala 0 bila mata buka
+        cl = empty(f"shut{s}", (s * 0.2, -0.5, -0.04), head); shut[s] = cl; cl.scale = (0, 0, 0)
+        torus("shutarc", (0, 0, 0.03), 0.09, 0.018, P["hair"], cl, rot=(math.pi / 2, 0, 0)).scale = (1, 1, 0.55)
+        sphere("shutmask", (0, 0.01, 0.075), (0.12, 0.03, 0.075), P["skin"], cl)
         sphere("brow", (s * 0.21, -0.48, 0.19), (0.075, 0.02, 0.015), P["hair"], head, rot=(0, s * 0.18, 0))
         sphere("cheek", (s * 0.34, -0.4, -0.17), (0.1, 0.03, 0.06), P["cheek"], head)
     sphere("nose", (0, -0.535, -0.12), (0.045, 0.035, 0.035), P["skin"], head)
-    if mouth == "o":
-        sphere("mouth", (0, -0.49, -0.27), (0.055, 0.03, 0.04), P["mouth"], head)
-        sphere("lipl", (0, -0.49, -0.305), (0.05, 0.025, 0.015), P["lip"], head)
-    else:  # senyum
-        sphere("mouth", (0, -0.5, -0.27), (0.11, 0.03, 0.045), P["mouth"], head)
-        sphere("mouthtop", (0, -0.52, -0.245), (0.12, 0.03, 0.03), P["skin"], head)
+    # mulut: tiga bentuk, tukar dengan skala (0/1)
+    mo = empty("mouth_o", (0, -0.49, -0.28), head); mouths["o"] = mo
+    sphere("m", (0, 0, 0.01), (0.055, 0.03, 0.04), P["mouth"], mo)
+    sphere("lipl", (0, 0, -0.025), (0.05, 0.025, 0.015), P["lip"], mo)
+    ms = empty("mouth_smile", (0, -0.5, -0.27), head); mouths["smile"] = ms
+    sphere("m", (0, 0, 0), (0.11, 0.03, 0.045), P["mouth"], ms)
+    sphere("mtop", (0, -0.02, 0.025), (0.12, 0.03, 0.03), P["skin"], ms)
+    ml = empty("mouth_laugh", (0, -0.49, -0.29), head); mouths["laugh"] = ml
+    sphere("m", (0, 0, 0), (0.12, 0.035, 0.09), P["mouth"], ml)
+    sphere("tongue", (0, -0.015, -0.045), (0.07, 0.03, 0.035), P["lip"], ml)
+    sphere("mtop", (0, -0.025, 0.06), (0.14, 0.03, 0.04), P["skin"], ml)
+    for k, e in mouths.items(): e.scale = (1, 1, 1) if k == mouth else (0, 0, 0)
     # rambut: tempurung + helaian ke bahu + poni tepi
     hair = empty("hair", (0, 0, 0), head)
     sphere("cap", (0, 0.08, 0.1), (0.58, 0.55, 0.52), P["hair"], hair, rot=(0.15, 0, 0))
@@ -212,28 +225,40 @@ def kid(P, loc=(0, 0, 0), rotz=0.0, mouth="o"):
                rot=(0.35, -0.35 - x * 0.6, 0))
     for s in (-1, 1):  # helaian depan telinga
         sphere("sidelock", (s * 0.52, -0.18, -0.22), (0.11, 0.1, 0.36), P["hair"], hair, rot=(0.12, s * 0.2, 0))
-    return {"root": R, "body": body, "head": head, "arms": arms}
+    return {"root": R, "body": body, "head": head, "arms": arms, "legs": legs, "eyes": eyes, "shut": shut, "mouths": mouths}
 
 
 # ------------------------------------------------------------------ watak: kawan kuning (rekaan asal)
 def buddy(P, loc=(0, 0, 0), scale=1.0, rotz=0.0):
-    """Kawan kuning bulat — telinga bulat beruang dengan dalam pink, ekor bintang.
+    """Kawan kuning bulat — telinga bulat beruang dengan dalam pink, ekor bulat.
     Rekaan asal (bukan watak berhak cipta)."""
     R = empty("buddy", loc, rot=(0, 0, rotz)); R.scale = (scale,) * 3
-    sphere("body", (0, 0, 0.62), (0.55, 0.5, 0.6), P["yellow"], R)
-    sphere("belly", (0, -0.3, 0.5), (0.36, 0.25, 0.36), mat("belly", (1.0, 0.88, 0.55), 0.5, sss=0.1), R)
+    B = empty("bbody", (0, 0, 0), R)   # badan (untuk squash & stretch)
+    sphere("body", (0, 0, 0.62), (0.55, 0.5, 0.6), P["yellow"], B)
+    sphere("belly", (0, -0.3, 0.5), (0.36, 0.25, 0.36), mat("belly", (1.0, 0.88, 0.55), 0.5, sss=0.1), B)
+    eyes, shut, arms = {}, {}, {}
     for s in (-1, 1):
-        sphere("ear", (s * 0.34, 0.05, 1.15), (0.18, 0.12, 0.2), P["yellow"], R, rot=(0, s * 0.5, 0))
-        sphere("earin", (s * 0.33, -0.05, 1.15), (0.1, 0.04, 0.12), P["pinkin"], R, rot=(0, s * 0.5, 0))
-        sphere("eye", (s * 0.19, -0.44, 0.82), (0.075, 0.04, 0.095), P["eye"], R)
-        sphere("glint", (s * 0.19 - 0.02, -0.48, 0.86), (0.024, 0.012, 0.028), P["glint"], R, seg=12)
-        sphere("cheek", (s * 0.34, -0.37, 0.64), (0.1, 0.05, 0.1), P["red"], R)
-        sphere("arm", (s * 0.48, -0.15, 0.5), (0.1, 0.1, 0.17), P["yellow"], R, rot=(0.4, s * -0.6, 0))
+        sphere("ear", (s * 0.34, 0.05, 1.15), (0.18, 0.12, 0.2), P["yellow"], B, rot=(0, s * 0.5, 0))
+        sphere("earin", (s * 0.33, -0.05, 1.15), (0.1, 0.04, 0.12), P["pinkin"], B, rot=(0, s * 0.5, 0))
+        ey = empty(f"beye{s}", (s * 0.19, -0.45, 0.82), B); eyes[s] = ey
+        sphere("eye", (0, 0.01, 0), (0.075, 0.04, 0.095), P["eye"], ey)
+        sphere("glint", (-0.02, -0.03, 0.04), (0.024, 0.012, 0.028), P["glint"], ey, seg=12)
+        cl = empty(f"bshut{s}", (s * 0.19, -0.47, 0.8), B); shut[s] = cl; cl.scale = (0, 0, 0)
+        torus("shutarc", (0, 0, 0.02), 0.06, 0.014, P["eye"], cl, rot=(math.pi / 2, 0, 0)).scale = (1, 1, 0.55)
+        sphere("shutmask", (0, 0.008, 0.05), (0.08, 0.02, 0.05), P["yellow"], cl)
+        sphere("cheek", (s * 0.34, -0.37, 0.64), (0.1, 0.05, 0.1), P["red"], B)
+        ar = empty(f"barm{s}", (s * 0.42, -0.12, 0.62), B, rot=(0.4, s * -0.6, 0)); arms[s] = ar
+        sphere("arm", (0, 0, -0.12), (0.1, 0.1, 0.17), P["yellow"], ar)
         sphere("foot", (s * 0.22, -0.1, 0.06), (0.15, 0.2, 0.07), P["yellow"], R)
-    sphere("nose", (0, -0.5, 0.72), (0.03, 0.02, 0.02), P["eye"], R, seg=12)
-    sphere("smile", (0, -0.49, 0.64), (0.07, 0.02, 0.03), P["mouth"], R)
-    sphere("tail", (0, 0.5, 0.45), (0.12, 0.12, 0.12), P["yellow"], R)
-    return {"root": R}
+    sphere("nose", (0, -0.5, 0.72), (0.03, 0.02, 0.02), P["eye"], B, seg=12)
+    mouths = {}
+    ms = empty("bmouth_smile", (0, -0.49, 0.64), B); mouths["smile"] = ms
+    sphere("smile", (0, 0, 0), (0.07, 0.02, 0.03), P["mouth"], ms)
+    ml = empty("bmouth_laugh", (0, -0.48, 0.62), B); mouths["laugh"] = ml; ml.scale = (0, 0, 0)
+    sphere("m", (0, 0, 0), (0.1, 0.03, 0.08), P["mouth"], ml)
+    sphere("tongue", (0, -0.012, -0.04), (0.06, 0.025, 0.03), P["pinkin"], ml)
+    sphere("tail", (0, 0.5, 0.45), (0.12, 0.12, 0.12), P["yellow"], B)
+    return {"root": R, "body": B, "eyes": eyes, "shut": shut, "arms": arms, "mouths": mouths}
 
 
 # ------------------------------------------------------------------ prop: basikal kanak-kanak pink
