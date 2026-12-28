@@ -366,7 +366,7 @@ def coin(loc, r=0.45, label="RM1", rot=(math.pi / 2, 0, 0)):
     o = bpy.context.object; o.data.materials.append(m)
     bv = o.modifiers.new("b", 'BEVEL'); bv.width = r * 0.03; bv.segments = 3; bpy.ops.object.shade_smooth()
     for sgn in (1, -1):
-        t = text3d(label, (0, 0, sgn * r * 0.075), r * 0.55, m, parent=o, rot=(0 if sgn > 0 else math.pi, 0, 0), extrude=r * 0.02, font=FONT_P)
+        t = text3d(label, (0, 0, sgn * r * 0.075), r * 0.55, m, parent=o, rot=(0, 0 if sgn > 0 else math.pi, 0), extrude=r * 0.02, font=FONT_P)
         T.torus("coinrim", (0, 0, sgn * r * 0.07), r * 0.88, r * 0.03, m, parent=o)
     return o
 
