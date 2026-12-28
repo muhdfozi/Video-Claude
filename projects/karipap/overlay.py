@@ -426,11 +426,10 @@ def draw_shot(base, sid, t, tl, A, S):
         if t >= W("sebulan", 0): place(base, big_text("UNTUNG BERSIH / BULAN", 44), X(0.5), Y(0.29), S * appear(t, W("sebulan", 0)), shadow=False)
         if t >= W("sehari", 0): place(base, big_text("?", 260, (255, 255, 255)), X(0.78), Y(0.42), S * appear(t, W("sehari", 0)), rot=-12)
     elif sid == "K03":
-        place(base, receipt(t), X(0.5), Y(0.3), S * 1.15 * appear(t, W("tepung", 2) - 0.2), rot=-2)
-        if t >= W("100", 2): place(base, big_text("100 BIJI", 70, YEL), X(0.5), Y(0.6), S * appear(t, W("100", 2)), shadow=False)
+        if t >= W("100", 2): place(base, big_text("100 BIJI", 70, YEL), X(0.5), Y(0.62), S * appear(t, W("100", 2)), shadow=False)
     elif sid == "K04":
-        place(base, receipt(1e9, True), X(0.5), Y(0.27), S * 1.0, rot=-2)
-        if t >= W("RM40", 3): place(base, stamp("RM40"), X(0.66), Y(0.44), S * appear(t, W("RM40", 3)))
+        place(base, receipt(1e9, True), X(0.5), Y(0.29), S * 1.0 * appear(t, LS[3]), rot=-2)
+        if t >= W("RM40", 3): place(base, stamp("RM40"), X(0.7), Y(0.53), S * appear(t, W("RM40", 3)))
         if t >= W("40", 3, 1):
             im = big_text("RM40 ÷ 100 = 40 SEN", 66, YEL)
             place(base, im, X(0.5), Y(0.6), S * appear(t, W("40", 3, 1)), shadow=False)
@@ -550,12 +549,15 @@ def main(mode, only=None):
     fdir = os.path.join(HERE, "build", "frames24")
     VIG = vignette(W_, H_)
     out = os.path.join(HERE, "build", "preview_video.mp4" if mode != "final" else "video.mp4")
+    if os.environ.get("PART"): out = os.path.join(HERE, "build", "part_video.mp4")
     ff = None
     if not only:
         ff = subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "rgb24", "-s", f"{W_}x{H_}", "-r", str(FPS), "-i", "-",
                                "-c:v", "libx264", "-preset", "veryfast" if mode != "final" else "slow", "-crf", "20" if mode != "final" else "16",
                                "-pix_fmt", "yuv420p", "-movflags", "+faststart", out], stdin=subprocess.PIPE)
+    part = os.environ.get("PART")
     for sid, a, b in SHOTS:
+        if part and sid not in part.split(","): continue
         g0, n, ta = STARTS[sid]
         jp = os.path.join(HERE, "build", "frames12", f"{sid}.json")
         anc = json.load(open(jp)) if os.path.exists(jp) else {}

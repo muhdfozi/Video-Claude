@@ -4,7 +4,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.argv += []
 import importlib.util
 src = open(os.path.join(HERE, "overlay.py")).read()
-ns = {}
+ns = {"__file__": os.path.join(HERE, "overlay.py")}
 exec(src.split("# ------------------------------------------------------------------ primitif")[0], ns)
 SHOTS, STARTS = ns["SHOTS"], ns["STARTS"]
 ids = sys.argv[1:] or [s for s, _, _ in SHOTS]
