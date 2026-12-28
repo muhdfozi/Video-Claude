@@ -11,7 +11,7 @@
 | # | Bahagian | Ayat VO | Nada | Animasi / paparan skrin |
 |---|---|---|---|---|
 | 1 | HOOK | Tak mampu bayar **tapak**? Atau tapak kau, **orang tak lalu**? Ni cara jual karipap **tanpa tapak**. | Faham perasaan penonton, kemudian beri harapan | Gerai kosong, angin tiup daun kering; papan "SEWA RM500" dipangkah ✗; karipap melompat keluar dari gerai |
-| 2 | CARA 1: TITIP | Cara pertama: **titip**. Kedai runcit, **kantin kilang**, kedai serbaneka **stesen minyak**. | Laju, sebut ikut beat | Peta kawasan; 3 pin muncul satu-satu (kedai, kilang, stesen minyak) dan karipap terbang ke setiap pin |
+| 2 | CARA 1: TITIP | Cara pertama: **letak kat kedai orang**. Kedai runcit, **kantin kilang**, kedai serbaneka **stesen minyak**. | Laju, sebut ikut beat | Peta kawasan; 3 pin muncul satu-satu (kedai, kilang, stesen minyak) dan karipap terbang ke setiap pin |
 | 3 | CARA 1 | Tapi biasanya kedai ambil **25 sen** sebiji. Untung kau tinggal **35 sen**. | "Tapi" diberi tekanan | Syiling RM1 dibelah 3: 40 sen kos (merah), 25 sen kedai (kelabu), **35 sen** kau (hijau) |
 | 4 | CARA 1 | Kalau jual **720 sehari** macam tadi, potongan tu **RM4,680 sebulan**. **Lagi mahal dari sewa tapak!** | Terkejut | Kaunter 25 sen × 720 × 26 = **RM4,680**; dibandingkan dengan kad sewa RM500 yang mengecil |
 | 5 | CARA 1 | Jadi titip ni bukan untuk untung besar. Ini supaya **orang kenal** karipap kau. | Bijak, macam bagi tips | Ikon mata / kenal; pelanggan di kaunter stesen minyak ambil karipap |
@@ -33,7 +33,7 @@
 | Saluran | Sehari | Sebulan | Untung sebiji | Untung sebulan |
 |---|---|---|---|---|
 | Pre-order WhatsApp (pejabat, sekolah, kilang, taman) | 420 biji | 10,920 | 60 sen | RM6,552 |
-| Titip (6 lokasi, ~33 biji setiap satu) | buat 200, jual 180 | jual 4,680 | 35 sen | RM1,638 − lebihan RM208 = **RM1,430** |
+| Letak kat kedai (6 lokasi, ~33 biji setiap satu) | buat 200, jual 180 | jual 4,680 | 35 sen | RM1,638 − lebihan RM208 = **RM1,430** |
 | Sejuk beku (pek 20 biji, RM15) | 12 pek (240 biji) | 312 pek | RM6 sepek (kos 40 sen × 20 + pek RM1) | RM1,872 |
 | Tempahan majlis (400 biji @ 90 sen) | — | 5 majlis = 2,000 biji | 50 sen | RM1,000 |
 | **Untung kasar** | **~940 biji dibuat** | | | **RM10,854** |
