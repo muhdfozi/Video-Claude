@@ -1,0 +1,446 @@
+{
+ "title": "Untung RM8,000 jual karipap",
+ "bpm": 110,
+ "beatsPerBar": 4,
+ "fps": 24,
+ "width": 1080,
+ "height": 1920,
+ "lines": [
+  {
+   "text": "Nak untung bersih *RM8,000* sebulan, jual *karipap* je. | Berapa biji kena jual *sehari?*"
+  },
+  {
+   "text": "Jom kira *betul-betul.*"
+  },
+  {
+   "text": "Untuk *100 biji* karipap: | tepung, marjerin, kentang, bawang, rempah, minyak goreng, gas, dan plastik."
+  },
+  {
+   "text": "Semua sekali lebih kurang *RM40.* | Maknanya, kos satu karipap, *40 sen.*"
+  },
+  {
+   "text": "Jual *seringgit*, untung kasar *60 sen* sebiji."
+  },
+  {
+   "text": "Tapi tunggu. Ada kos bulanan: | sewa tapak, gaji pembantu, minyak kereta, bil api air, dan lesen. | Semua sekali, *RM2,800* sebulan."
+  },
+  {
+   "text": "Jadi, *8,000* tambah *2,800.* | Kau perlukan untung kasar *RM10,800.*"
+  },
+  {
+   "text": "Bahagi *60 sen*, jadi *18,000* biji karipap sebulan."
+  },
+  {
+   "text": "Kalau niaga *26 hari*, itu hampir *700 biji* sehari."
+  },
+  {
+   "text": "Tapi bukan semua habis. | Jadi kena buat *750*, jual *720* sehari."
+  },
+  {
+   "text": "Jualan sebulan, *RM18,720.* | Tolak kos bahan, tolak kos bulanan. | Baki, *RM8,120.* Lepas target!"
+  },
+  {
+   "text": "Untung bersih sebenar satu karipap? | Cuma *43 sen.*"
+  },
+  {
+   "text": "Tapi macam mana kalau tapak kau, orang tak lalu? | Atau tak mampu bayar sewa? | Ni cara jual karipap *tanpa tapak.*"
+  },
+  {
+   "text": "Cara pertama: letak karipap kat *kedai orang.* | Kedai runcit, kantin kilang, kedai serbaneka stesen minyak."
+  },
+  {
+   "text": "Tapi biasanya kedai ambil *25 sen* sebiji. | Untung kau tinggal *35 sen.*"
+  },
+  {
+   "text": "Kalau 720 biji sehari, potongan tu *RM4,680* sebulan. | Lagi mahal dari *sewa tapak!*"
+  },
+  {
+   "text": "Ini supaya orang *kenal* karipap kau. | Tampal sticker *QR WhatsApp* dekat setiap plastik."
+  },
+  {
+   "text": "Cara kedua: *tempahan awal.* | Ambil order waktu malam, hantar pagi ke pejabat, sekolah, dan kilang. | Untung penuh *60 sen*, tak ada yang terbuang."
+  },
+  {
+   "text": "Cara ketiga: karipap *sejuk beku.* | Satu pek 20 biji, *RM15.* | Mak-mak beli, simpan dalam peti sejuk."
+  },
+  {
+   "text": "Cara keempat: *tempahan majlis.* | Kenduri, mesyuarat, tahlil. | Sekali order, *400 biji.*"
+  },
+  {
+   "text": "Gabung semua: | *420* tempahan awal, *200* letak kat kedai, | *12 pek* sejuk beku sehari, dan *5 majlis* sebulan."
+  },
+  {
+   "text": "Tolak kos tanpa tapak, *RM2,600.* | Untung bersih, *RM8,254.*"
+  },
+  {
+   "text": "Tapi perasan tak? Kena buat hampir *940 biji* sehari. | Lebih banyak dari ada tapak."
+  },
+  {
+   "text": "Sebab tu, tapak bukan masalah utama. | Masalahnya… *pelanggan tetap.*"
+  },
+  {
+   "text": "Letak kat kedai, supaya orang kenal. | Tempahan awal, untuk untung. | Sejuk beku, untuk pendapatan stabil."
+  },
+  {
+   "text": "Kau pilih cara mana? | *Komen* kat bawah!"
+  }
+ ],
+ "totalBeats": 294.65,
+ "tailSeconds": 1.0,
+ "sfx": [
+  [
+   1.344,
+   "pop"
+  ],
+  [
+   7.517,
+   "boing"
+  ],
+  [
+   9.0,
+   "whoosh"
+  ],
+  [
+   9.365,
+   "ding"
+  ],
+  [
+   11.5,
+   "whoosh"
+  ],
+  [
+   12.142,
+   "pop"
+  ],
+  [
+   15.042,
+   "pop"
+  ],
+  [
+   15.904,
+   "pop"
+  ],
+  [
+   17.272,
+   "pop"
+  ],
+  [
+   18.28,
+   "pop"
+  ],
+  [
+   19.362,
+   "pop"
+  ],
+  [
+   20.482,
+   "pop"
+  ],
+  [
+   22.022,
+   "pop"
+  ],
+  [
+   22.665,
+   "pop"
+  ],
+  [
+   23.5,
+   "whoosh"
+  ],
+  [
+   26.16,
+   "stamp"
+  ],
+  [
+   31.988,
+   "ding"
+  ],
+  [
+   33.5,
+   "whoosh"
+  ],
+  [
+   36.175,
+   "ding"
+  ],
+  [
+   39.0,
+   "whoosh"
+  ],
+  [
+   39.598,
+   "thud"
+  ],
+  [
+   42.981,
+   "swish"
+  ],
+  [
+   45.14,
+   "swish"
+  ],
+  [
+   46.294,
+   "swish"
+  ],
+  [
+   47.667,
+   "whoosh"
+  ],
+  [
+   48.448,
+   "swish"
+  ],
+  [
+   50.677,
+   "swish"
+  ],
+  [
+   52.769,
+   "stamp"
+  ],
+  [
+   57.0,
+   "whoosh"
+  ],
+  [
+   66.691,
+   "ding"
+  ],
+  [
+   72.001,
+   "whoosh"
+  ],
+  [
+   75.077,
+   "riser3"
+  ],
+  [
+   79.999,
+   "whoosh"
+  ],
+  [
+   86.64,
+   "ding"
+  ],
+  [
+   90.999,
+   "whoosh"
+  ],
+  [
+   96.147,
+   "pop"
+  ],
+  [
+   100.843,
+   "pop"
+  ],
+  [
+   104.5,
+   "whoosh"
+  ],
+  [
+   106.203,
+   "swish"
+  ],
+  [
+   113.504,
+   "crack"
+  ],
+  [
+   115.61,
+   "crack"
+  ],
+  [
+   121.398,
+   "sparkle"
+  ],
+  [
+   121.398,
+   "stamp"
+  ],
+  [
+   123.501,
+   "whoosh"
+  ],
+  [
+   128.187,
+   "ding"
+  ],
+  [
+   131.001,
+   "whoosh"
+  ],
+  [
+   138.164,
+   "crack"
+  ],
+  [
+   143.999,
+   "whoosh"
+  ],
+  [
+   150.055,
+   "pop"
+  ],
+  [
+   151.03,
+   "pop"
+  ],
+  [
+   154.337,
+   "pop"
+  ],
+  [
+   155.5,
+   "whoosh"
+  ],
+  [
+   158.142,
+   "crack"
+  ],
+  [
+   162.25,
+   "ding"
+  ],
+  [
+   165.0,
+   "whoosh"
+  ],
+  [
+   172.154,
+   "riser3"
+  ],
+  [
+   178.314,
+   "stamp"
+  ],
+  [
+   181.0,
+   "whoosh"
+  ],
+  [
+   186.125,
+   "pop"
+  ],
+  [
+   189.999,
+   "whoosh"
+  ],
+  [
+   195.274,
+   "bubble"
+  ],
+  [
+   196.682,
+   "bubble"
+  ],
+  [
+   198.367,
+   "whoosh"
+  ],
+  [
+   205.766,
+   "stamp"
+  ],
+  [
+   207.0,
+   "whoosh"
+  ],
+  [
+   214.762,
+   "pop"
+  ],
+  [
+   220.0,
+   "whoosh"
+  ],
+  [
+   228.653,
+   "ding"
+  ],
+  [
+   230.5,
+   "whoosh"
+  ],
+  [
+   232.355,
+   "pop"
+  ],
+  [
+   237.373,
+   "pop"
+  ],
+  [
+   240.486,
+   "pop"
+  ],
+  [
+   245.357,
+   "pop"
+  ],
+  [
+   247.5,
+   "whoosh"
+  ],
+  [
+   255.394,
+   "sparkle"
+  ],
+  [
+   255.394,
+   "stamp"
+  ],
+  [
+   261.001,
+   "whoosh"
+  ],
+  [
+   264.627,
+   "thud"
+  ],
+  [
+   272.499,
+   "whoosh"
+  ],
+  [
+   278.507,
+   "sparkle"
+  ],
+  [
+   280.0,
+   "whoosh"
+  ],
+  [
+   280.955,
+   "swish"
+  ],
+  [
+   283.492,
+   "swish"
+  ],
+  [
+   286.029,
+   "swish"
+  ],
+  [
+   290.0,
+   "whoosh"
+  ],
+  [
+   292.231,
+   "pop"
+  ]
+ ],
+ "music": {
+  "breakBeat": 131.0,
+  "returnBeat": 144.0,
+  "endBeat": 293.74,
+  "introBeats": 4,
+  "crashBeats": [
+   131.0,
+   230.5
+  ]
+ }
+}

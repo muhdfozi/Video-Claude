@@ -1,0 +1,2242 @@
+[
+{
+"w": "Nak",
+"t": 0.0,
+"e": 0.147,
+"emph": false,
+"line": 0
+},
+{
+"w": "untung",
+"t": 0.147,
+"e": 0.44,
+"emph": false,
+"line": 0
+},
+{
+"w": "bersih",
+"t": 0.44,
+"e": 0.733,
+"emph": false,
+"line": 0
+},
+{
+"w": "RM8,000",
+"t": 0.733,
+"e": 1.613,
+"emph": true,
+"line": 0
+},
+{
+"w": "sebulan,",
+"t": 1.613,
+"e": 2.053,
+"emph": false,
+"line": 0
+},
+{
+"w": "jual",
+"t": 2.053,
+"e": 2.34,
+"emph": false,
+"line": 0
+},
+{
+"w": "karipap",
+"t": 2.34,
+"e": 2.78,
+"emph": true,
+"line": 0
+},
+{
+"w": "je.",
+"t": 2.78,
+"e": 2.927,
+"emph": false,
+"line": 0
+},
+{
+"w": "Berapa",
+"t": 2.927,
+"e": 3.367,
+"emph": false,
+"line": 0
+},
+{
+"w": "biji",
+"t": 3.367,
+"e": 3.66,
+"emph": false,
+"line": 0
+},
+{
+"w": "kena",
+"t": 3.66,
+"e": 3.953,
+"emph": false,
+"line": 0
+},
+{
+"w": "jual",
+"t": 3.953,
+"e": 4.1,
+"emph": false,
+"line": 0
+},
+{
+"w": "sehari?",
+"t": 4.1,
+"e": 4.54,
+"emph": true,
+"line": 0
+},
+{
+"w": "Jom",
+"t": 4.94,
+"e": 5.108,
+"emph": false,
+"line": 1
+},
+{
+"w": "kira",
+"t": 5.108,
+"e": 5.444,
+"emph": false,
+"line": 1
+},
+{
+"w": "betul-betul.",
+"t": 5.444,
+"e": 6.117,
+"emph": true,
+"line": 1
+},
+{
+"w": "Untuk",
+"t": 6.273,
+"e": 6.623,
+"emph": false,
+"line": 2
+},
+{
+"w": "100",
+"t": 6.623,
+"e": 7.149,
+"emph": true,
+"line": 2
+},
+{
+"w": "biji",
+"t": 7.149,
+"e": 7.499,
+"emph": true,
+"line": 2
+},
+{
+"w": "karipap:",
+"t": 7.499,
+"e": 8.205,
+"emph": false,
+"line": 2
+},
+{
+"w": "tepung,",
+"t": 8.205,
+"e": 8.675,
+"emph": false,
+"line": 2
+},
+{
+"w": "marjerin,",
+"t": 8.675,
+"e": 9.421,
+"emph": false,
+"line": 2
+},
+{
+"w": "kentang,",
+"t": 9.421,
+"e": 9.971,
+"emph": false,
+"line": 2
+},
+{
+"w": "bawang,",
+"t": 9.971,
+"e": 10.561,
+"emph": false,
+"line": 2
+},
+{
+"w": "rempah,",
+"t": 10.561,
+"e": 11.172,
+"emph": false,
+"line": 2
+},
+{
+"w": "minyak",
+"t": 11.172,
+"e": 11.522,
+"emph": false,
+"line": 2
+},
+{
+"w": "goreng,",
+"t": 11.522,
+"e": 12.012,
+"emph": false,
+"line": 2
+},
+{
+"w": "gas,",
+"t": 12.012,
+"e": 12.187,
+"emph": false,
+"line": 2
+},
+{
+"w": "dan",
+"t": 12.187,
+"e": 12.363,
+"emph": false,
+"line": 2
+},
+{
+"w": "plastik.",
+"t": 12.363,
+"e": 12.713,
+"emph": false,
+"line": 2
+},
+{
+"w": "Semua",
+"t": 12.818,
+"e": 13.14,
+"emph": false,
+"line": 3
+},
+{
+"w": "sekali",
+"t": 13.14,
+"e": 13.624,
+"emph": false,
+"line": 3
+},
+{
+"w": "lebih",
+"t": 13.624,
+"e": 13.947,
+"emph": false,
+"line": 3
+},
+{
+"w": "kurang",
+"t": 13.947,
+"e": 14.269,
+"emph": false,
+"line": 3
+},
+{
+"w": "RM40.",
+"t": 14.269,
+"e": 15.337,
+"emph": true,
+"line": 3
+},
+{
+"w": "Maknanya,",
+"t": 15.337,
+"e": 16.26,
+"emph": false,
+"line": 3
+},
+{
+"w": "kos",
+"t": 16.26,
+"e": 16.422,
+"emph": false,
+"line": 3
+},
+{
+"w": "satu",
+"t": 16.422,
+"e": 16.744,
+"emph": false,
+"line": 3
+},
+{
+"w": "karipap,",
+"t": 16.744,
+"e": 17.448,
+"emph": false,
+"line": 3
+},
+{
+"w": "40",
+"t": 17.448,
+"e": 18.093,
+"emph": true,
+"line": 3
+},
+{
+"w": "sen.",
+"t": 18.093,
+"e": 18.254,
+"emph": true,
+"line": 3
+},
+{
+"w": "Jual",
+"t": 18.273,
+"e": 18.43,
+"emph": false,
+"line": 4
+},
+{
+"w": "seringgit,",
+"t": 18.43,
+"e": 18.902,
+"emph": true,
+"line": 4
+},
+{
+"w": "untung",
+"t": 18.902,
+"e": 19.417,
+"emph": false,
+"line": 4
+},
+{
+"w": "kasar",
+"t": 19.417,
+"e": 19.732,
+"emph": false,
+"line": 4
+},
+{
+"w": "60",
+"t": 19.732,
+"e": 20.641,
+"emph": true,
+"line": 4
+},
+{
+"w": "sen",
+"t": 20.641,
+"e": 20.799,
+"emph": true,
+"line": 4
+},
+{
+"w": "sebiji.",
+"t": 20.799,
+"e": 21.271,
+"emph": false,
+"line": 4
+},
+{
+"w": "Tapi",
+"t": 21.273,
+"e": 21.599,
+"emph": false,
+"line": 5
+},
+{
+"w": "tunggu.",
+"t": 21.599,
+"e": 22.245,
+"emph": false,
+"line": 5
+},
+{
+"w": "Ada",
+"t": 22.245,
+"e": 22.571,
+"emph": false,
+"line": 5
+},
+{
+"w": "kos",
+"t": 22.571,
+"e": 22.734,
+"emph": false,
+"line": 5
+},
+{
+"w": "bulanan:",
+"t": 22.734,
+"e": 23.444,
+"emph": false,
+"line": 5
+},
+{
+"w": "sewa",
+"t": 23.444,
+"e": 23.77,
+"emph": false,
+"line": 5
+},
+{
+"w": "tapak,",
+"t": 23.77,
+"e": 24.296,
+"emph": false,
+"line": 5
+},
+{
+"w": "gaji",
+"t": 24.296,
+"e": 24.622,
+"emph": false,
+"line": 5
+},
+{
+"w": "pembantu,",
+"t": 24.622,
+"e": 25.251,
+"emph": false,
+"line": 5
+},
+{
+"w": "minyak",
+"t": 25.251,
+"e": 25.937,
+"emph": false,
+"line": 5
+},
+{
+"w": "kereta,",
+"t": 25.937,
+"e": 26.426,
+"emph": false,
+"line": 5
+},
+{
+"w": "bil",
+"t": 26.426,
+"e": 26.99,
+"emph": false,
+"line": 5
+},
+{
+"w": "api",
+"t": 26.99,
+"e": 27.316,
+"emph": false,
+"line": 5
+},
+{
+"w": "air,",
+"t": 27.316,
+"e": 27.479,
+"emph": false,
+"line": 5
+},
+{
+"w": "dan",
+"t": 27.479,
+"e": 27.642,
+"emph": false,
+"line": 5
+},
+{
+"w": "lesen.",
+"t": 27.642,
+"e": 27.968,
+"emph": false,
+"line": 5
+},
+{
+"w": "Semua",
+"t": 27.968,
+"e": 28.294,
+"emph": false,
+"line": 5
+},
+{
+"w": "sekali,",
+"t": 28.294,
+"e": 28.783,
+"emph": false,
+"line": 5
+},
+{
+"w": "RM2,800",
+"t": 28.783,
+"e": 30.251,
+"emph": true,
+"line": 5
+},
+{
+"w": "sebulan.",
+"t": 30.251,
+"e": 30.74,
+"emph": false,
+"line": 5
+},
+{
+"w": "Jadi,",
+"t": 31.091,
+"e": 31.492,
+"emph": false,
+"line": 6
+},
+{
+"w": "8,000",
+"t": 31.492,
+"e": 32.293,
+"emph": true,
+"line": 6
+},
+{
+"w": "tambah",
+"t": 32.293,
+"e": 32.693,
+"emph": false,
+"line": 6
+},
+{
+"w": "2,800.",
+"t": 32.693,
+"e": 34.095,
+"emph": true,
+"line": 6
+},
+{
+"w": "Kau",
+"t": 34.095,
+"e": 34.295,
+"emph": false,
+"line": 6
+},
+{
+"w": "perlukan",
+"t": 34.295,
+"e": 35.576,
+"emph": false,
+"line": 6
+},
+{
+"w": "untung",
+"t": 35.576,
+"e": 35.977,
+"emph": false,
+"line": 6
+},
+{
+"w": "kasar",
+"t": 35.977,
+"e": 36.377,
+"emph": false,
+"line": 6
+},
+{
+"w": "RM10,800.",
+"t": 36.377,
+"e": 38.58,
+"emph": true,
+"line": 6
+},
+{
+"w": "Bahagi",
+"t": 39.273,
+"e": 39.776,
+"emph": false,
+"line": 7
+},
+{
+"w": "60",
+"t": 39.776,
+"e": 40.448,
+"emph": true,
+"line": 7
+},
+{
+"w": "sen,",
+"t": 40.448,
+"e": 40.615,
+"emph": true,
+"line": 7
+},
+{
+"w": "jadi",
+"t": 40.615,
+"e": 40.951,
+"emph": false,
+"line": 7
+},
+{
+"w": "18,000",
+"t": 40.951,
+"e": 41.958,
+"emph": true,
+"line": 7
+},
+{
+"w": "biji",
+"t": 41.958,
+"e": 42.293,
+"emph": false,
+"line": 7
+},
+{
+"w": "karipap",
+"t": 42.293,
+"e": 42.797,
+"emph": false,
+"line": 7
+},
+{
+"w": "sebulan.",
+"t": 42.797,
+"e": 43.3,
+"emph": false,
+"line": 7
+},
+{
+"w": "Kalau",
+"t": 43.92,
+"e": 44.365,
+"emph": false,
+"line": 8
+},
+{
+"w": "niaga",
+"t": 44.365,
+"e": 44.81,
+"emph": false,
+"line": 8
+},
+{
+"w": "26",
+"t": 44.81,
+"e": 45.922,
+"emph": true,
+"line": 8
+},
+{
+"w": "hari,",
+"t": 45.922,
+"e": 46.368,
+"emph": true,
+"line": 8
+},
+{
+"w": "itu",
+"t": 46.368,
+"e": 46.812,
+"emph": false,
+"line": 8
+},
+{
+"w": "hampir",
+"t": 46.812,
+"e": 47.258,
+"emph": false,
+"line": 8
+},
+{
+"w": "700",
+"t": 47.258,
+"e": 48.148,
+"emph": true,
+"line": 8
+},
+{
+"w": "biji",
+"t": 48.148,
+"e": 48.592,
+"emph": true,
+"line": 8
+},
+{
+"w": "sehari.",
+"t": 48.592,
+"e": 49.26,
+"emph": false,
+"line": 8
+},
+{
+"w": "Tapi",
+"t": 49.64,
+"e": 49.991,
+"emph": false,
+"line": 9
+},
+{
+"w": "bukan",
+"t": 49.991,
+"e": 50.343,
+"emph": false,
+"line": 9
+},
+{
+"w": "semua",
+"t": 50.343,
+"e": 50.694,
+"emph": false,
+"line": 9
+},
+{
+"w": "habis.",
+"t": 50.694,
+"e": 51.046,
+"emph": false,
+"line": 9
+},
+{
+"w": "Jadi",
+"t": 51.046,
+"e": 51.917,
+"emph": false,
+"line": 9
+},
+{
+"w": "kena",
+"t": 51.917,
+"e": 52.268,
+"emph": false,
+"line": 9
+},
+{
+"w": "buat",
+"t": 52.268,
+"e": 52.444,
+"emph": false,
+"line": 9
+},
+{
+"w": "750,",
+"t": 52.444,
+"e": 53.849,
+"emph": true,
+"line": 9
+},
+{
+"w": "jual",
+"t": 53.849,
+"e": 55.005,
+"emph": false,
+"line": 9
+},
+{
+"w": "720",
+"t": 55.005,
+"e": 56.235,
+"emph": true,
+"line": 9
+},
+{
+"w": "sehari.",
+"t": 56.235,
+"e": 56.762,
+"emph": false,
+"line": 9
+},
+{
+"w": "Jualan",
+"t": 57.0,
+"e": 57.371,
+"emph": false,
+"line": 10
+},
+{
+"w": "sebulan,",
+"t": 57.371,
+"e": 57.929,
+"emph": false,
+"line": 10
+},
+{
+"w": "RM18,720.",
+"t": 57.929,
+"e": 60.954,
+"emph": true,
+"line": 10
+},
+{
+"w": "Tolak",
+"t": 60.954,
+"e": 61.326,
+"emph": false,
+"line": 10
+},
+{
+"w": "kos",
+"t": 61.326,
+"e": 61.911,
+"emph": false,
+"line": 10
+},
+{
+"w": "bahan,",
+"t": 61.911,
+"e": 62.283,
+"emph": false,
+"line": 10
+},
+{
+"w": "tolak",
+"t": 62.283,
+"e": 62.654,
+"emph": false,
+"line": 10
+},
+{
+"w": "kos",
+"t": 62.654,
+"e": 63.06,
+"emph": false,
+"line": 10
+},
+{
+"w": "bulanan.",
+"t": 63.06,
+"e": 63.617,
+"emph": false,
+"line": 10
+},
+{
+"w": "Baki,",
+"t": 63.617,
+"e": 63.989,
+"emph": false,
+"line": 10
+},
+{
+"w": "RM8,120.",
+"t": 63.989,
+"e": 66.217,
+"emph": true,
+"line": 10
+},
+{
+"w": "Lepas",
+"t": 66.217,
+"e": 66.589,
+"emph": false,
+"line": 10
+},
+{
+"w": "target!",
+"t": 66.589,
+"e": 66.96,
+"emph": false,
+"line": 10
+},
+{
+"w": "Untung",
+"t": 67.68,
+"e": 68.0,
+"emph": false,
+"line": 11
+},
+{
+"w": "bersih",
+"t": 68.0,
+"e": 68.32,
+"emph": false,
+"line": 11
+},
+{
+"w": "sebenar",
+"t": 68.32,
+"e": 68.8,
+"emph": false,
+"line": 11
+},
+{
+"w": "satu",
+"t": 68.8,
+"e": 69.12,
+"emph": false,
+"line": 11
+},
+{
+"w": "karipap?",
+"t": 69.12,
+"e": 69.6,
+"emph": false,
+"line": 11
+},
+{
+"w": "Cuma",
+"t": 69.6,
+"e": 69.92,
+"emph": false,
+"line": 11
+},
+{
+"w": "43",
+"t": 69.92,
+"e": 70.88,
+"emph": true,
+"line": 11
+},
+{
+"w": "sen.",
+"t": 70.88,
+"e": 71.04,
+"emph": true,
+"line": 11
+},
+{
+"w": "Tapi",
+"t": 71.64,
+"e": 71.994,
+"emph": false,
+"line": 12
+},
+{
+"w": "macam",
+"t": 71.994,
+"e": 72.349,
+"emph": false,
+"line": 12
+},
+{
+"w": "mana",
+"t": 72.349,
+"e": 72.703,
+"emph": false,
+"line": 12
+},
+{
+"w": "kalau",
+"t": 72.703,
+"e": 73.058,
+"emph": false,
+"line": 12
+},
+{
+"w": "tapak",
+"t": 73.058,
+"e": 73.412,
+"emph": false,
+"line": 12
+},
+{
+"w": "kau,",
+"t": 73.412,
+"e": 73.589,
+"emph": false,
+"line": 12
+},
+{
+"w": "orang",
+"t": 73.589,
+"e": 73.944,
+"emph": false,
+"line": 12
+},
+{
+"w": "tak",
+"t": 73.944,
+"e": 74.121,
+"emph": false,
+"line": 12
+},
+{
+"w": "lalu?",
+"t": 74.121,
+"e": 74.476,
+"emph": false,
+"line": 12
+},
+{
+"w": "Atau",
+"t": 74.476,
+"e": 74.83,
+"emph": false,
+"line": 12
+},
+{
+"w": "tak",
+"t": 74.83,
+"e": 75.007,
+"emph": false,
+"line": 12
+},
+{
+"w": "mampu",
+"t": 75.007,
+"e": 75.362,
+"emph": false,
+"line": 12
+},
+{
+"w": "bayar",
+"t": 75.362,
+"e": 75.716,
+"emph": false,
+"line": 12
+},
+{
+"w": "sewa?",
+"t": 75.716,
+"e": 76.071,
+"emph": false,
+"line": 12
+},
+{
+"w": "Ni",
+"t": 76.071,
+"e": 76.408,
+"emph": false,
+"line": 12
+},
+{
+"w": "cara",
+"t": 76.408,
+"e": 76.762,
+"emph": false,
+"line": 12
+},
+{
+"w": "jual",
+"t": 76.762,
+"e": 76.939,
+"emph": false,
+"line": 12
+},
+{
+"w": "karipap",
+"t": 76.939,
+"e": 77.471,
+"emph": false,
+"line": 12
+},
+{
+"w": "tanpa",
+"t": 77.471,
+"e": 77.826,
+"emph": true,
+"line": 12
+},
+{
+"w": "tapak.",
+"t": 77.826,
+"e": 78.18,
+"emph": true,
+"line": 12
+},
+{
+"w": "Cara",
+"t": 78.96,
+"e": 79.253,
+"emph": false,
+"line": 13
+},
+{
+"w": "pertama:",
+"t": 79.253,
+"e": 79.692,
+"emph": false,
+"line": 13
+},
+{
+"w": "letak",
+"t": 79.692,
+"e": 80.384,
+"emph": false,
+"line": 13
+},
+{
+"w": "karipap",
+"t": 80.384,
+"e": 80.823,
+"emph": false,
+"line": 13
+},
+{
+"w": "kat",
+"t": 80.823,
+"e": 80.97,
+"emph": false,
+"line": 13
+},
+{
+"w": "kedai",
+"t": 80.97,
+"e": 81.262,
+"emph": true,
+"line": 13
+},
+{
+"w": "orang.",
+"t": 81.262,
+"e": 81.555,
+"emph": true,
+"line": 13
+},
+{
+"w": "Kedai",
+"t": 81.555,
+"e": 81.848,
+"emph": false,
+"line": 13
+},
+{
+"w": "runcit,",
+"t": 81.848,
+"e": 82.38,
+"emph": false,
+"line": 13
+},
+{
+"w": "kantin",
+"t": 82.38,
+"e": 82.673,
+"emph": false,
+"line": 13
+},
+{
+"w": "kilang,",
+"t": 82.673,
+"e": 82.966,
+"emph": false,
+"line": 13
+},
+{
+"w": "kedai",
+"t": 82.966,
+"e": 83.598,
+"emph": false,
+"line": 13
+},
+{
+"w": "serbaneka",
+"t": 83.598,
+"e": 84.184,
+"emph": false,
+"line": 13
+},
+{
+"w": "stesen",
+"t": 84.184,
+"e": 84.476,
+"emph": false,
+"line": 13
+},
+{
+"w": "minyak.",
+"t": 84.476,
+"e": 84.769,
+"emph": false,
+"line": 13
+},
+{
+"w": "Tapi",
+"t": 84.818,
+"e": 85.138,
+"emph": false,
+"line": 14
+},
+{
+"w": "biasanya",
+"t": 85.138,
+"e": 85.618,
+"emph": false,
+"line": 14
+},
+{
+"w": "kedai",
+"t": 85.618,
+"e": 85.938,
+"emph": false,
+"line": 14
+},
+{
+"w": "ambil",
+"t": 85.938,
+"e": 86.259,
+"emph": false,
+"line": 14
+},
+{
+"w": "25",
+"t": 86.259,
+"e": 87.059,
+"emph": true,
+"line": 14
+},
+{
+"w": "sen",
+"t": 87.059,
+"e": 87.219,
+"emph": true,
+"line": 14
+},
+{
+"w": "sebiji.",
+"t": 87.219,
+"e": 87.699,
+"emph": false,
+"line": 14
+},
+{
+"w": "Untung",
+"t": 87.699,
+"e": 88.019,
+"emph": false,
+"line": 14
+},
+{
+"w": "kau",
+"t": 88.019,
+"e": 88.179,
+"emph": false,
+"line": 14
+},
+{
+"w": "tinggal",
+"t": 88.179,
+"e": 88.5,
+"emph": false,
+"line": 14
+},
+{
+"w": "35",
+"t": 88.5,
+"e": 89.46,
+"emph": true,
+"line": 14
+},
+{
+"w": "sen.",
+"t": 89.46,
+"e": 89.62,
+"emph": true,
+"line": 14
+},
+{
+"w": "Kalau",
+"t": 90.72,
+"e": 91.074,
+"emph": false,
+"line": 15
+},
+{
+"w": "720",
+"t": 91.074,
+"e": 92.311,
+"emph": false,
+"line": 15
+},
+{
+"w": "biji",
+"t": 92.311,
+"e": 92.665,
+"emph": false,
+"line": 15
+},
+{
+"w": "sehari,",
+"t": 92.665,
+"e": 93.195,
+"emph": false,
+"line": 15
+},
+{
+"w": "potongan",
+"t": 93.195,
+"e": 93.726,
+"emph": false,
+"line": 15
+},
+{
+"w": "tu",
+"t": 93.726,
+"e": 93.902,
+"emph": false,
+"line": 15
+},
+{
+"w": "RM4,680",
+"t": 93.902,
+"e": 96.378,
+"emph": true,
+"line": 15
+},
+{
+"w": "sebulan.",
+"t": 96.378,
+"e": 96.908,
+"emph": false,
+"line": 15
+},
+{
+"w": "Lagi",
+"t": 96.908,
+"e": 97.262,
+"emph": false,
+"line": 15
+},
+{
+"w": "mahal",
+"t": 97.262,
+"e": 97.615,
+"emph": false,
+"line": 15
+},
+{
+"w": "dari",
+"t": 97.615,
+"e": 97.969,
+"emph": false,
+"line": 15
+},
+{
+"w": "sewa",
+"t": 97.969,
+"e": 98.322,
+"emph": true,
+"line": 15
+},
+{
+"w": "tapak!",
+"t": 98.322,
+"e": 98.676,
+"emph": true,
+"line": 15
+},
+{
+"w": "Ini",
+"t": 98.727,
+"e": 99.1,
+"emph": false,
+"line": 16
+},
+{
+"w": "supaya",
+"t": 99.1,
+"e": 99.659,
+"emph": false,
+"line": 16
+},
+{
+"w": "orang",
+"t": 99.659,
+"e": 100.032,
+"emph": false,
+"line": 16
+},
+{
+"w": "kenal",
+"t": 100.032,
+"e": 100.404,
+"emph": true,
+"line": 16
+},
+{
+"w": "karipap",
+"t": 100.404,
+"e": 100.964,
+"emph": false,
+"line": 16
+},
+{
+"w": "kau.",
+"t": 100.964,
+"e": 101.15,
+"emph": false,
+"line": 16
+},
+{
+"w": "Tampal",
+"t": 101.15,
+"e": 101.523,
+"emph": false,
+"line": 16
+},
+{
+"w": "sticker",
+"t": 101.523,
+"e": 101.896,
+"emph": false,
+"line": 16
+},
+{
+"w": "QR",
+"t": 101.896,
+"e": 102.082,
+"emph": true,
+"line": 16
+},
+{
+"w": "WhatsApp",
+"t": 102.082,
+"e": 102.455,
+"emph": true,
+"line": 16
+},
+{
+"w": "dekat",
+"t": 102.455,
+"e": 102.827,
+"emph": false,
+"line": 16
+},
+{
+"w": "setiap",
+"t": 102.827,
+"e": 103.2,
+"emph": false,
+"line": 16
+},
+{
+"w": "plastik.",
+"t": 103.2,
+"e": 103.573,
+"emph": false,
+"line": 16
+},
+{
+"w": "Cara",
+"t": 103.636,
+"e": 104.02,
+"emph": false,
+"line": 17
+},
+{
+"w": "kedua:",
+"t": 104.02,
+"e": 104.403,
+"emph": false,
+"line": 17
+},
+{
+"w": "tempahan",
+"t": 104.403,
+"e": 104.979,
+"emph": true,
+"line": 17
+},
+{
+"w": "awal.",
+"t": 104.979,
+"e": 105.362,
+"emph": true,
+"line": 17
+},
+{
+"w": "Ambil",
+"t": 105.362,
+"e": 105.746,
+"emph": false,
+"line": 17
+},
+{
+"w": "order",
+"t": 105.746,
+"e": 106.13,
+"emph": false,
+"line": 17
+},
+{
+"w": "waktu",
+"t": 106.13,
+"e": 106.513,
+"emph": false,
+"line": 17
+},
+{
+"w": "malam,",
+"t": 106.513,
+"e": 106.897,
+"emph": false,
+"line": 17
+},
+{
+"w": "hantar",
+"t": 106.897,
+"e": 107.281,
+"emph": false,
+"line": 17
+},
+{
+"w": "pagi",
+"t": 107.281,
+"e": 107.664,
+"emph": false,
+"line": 17
+},
+{
+"w": "ke",
+"t": 107.664,
+"e": 107.856,
+"emph": false,
+"line": 17
+},
+{
+"w": "pejabat,",
+"t": 107.856,
+"e": 108.432,
+"emph": false,
+"line": 17
+},
+{
+"w": "sekolah,",
+"t": 108.432,
+"e": 109.007,
+"emph": false,
+"line": 17
+},
+{
+"w": "dan",
+"t": 109.007,
+"e": 109.199,
+"emph": false,
+"line": 17
+},
+{
+"w": "kilang.",
+"t": 109.199,
+"e": 109.583,
+"emph": false,
+"line": 17
+},
+{
+"w": "Untung",
+"t": 109.583,
+"e": 109.966,
+"emph": false,
+"line": 17
+},
+{
+"w": "penuh",
+"t": 109.966,
+"e": 110.35,
+"emph": false,
+"line": 17
+},
+{
+"w": "60",
+"t": 110.35,
+"e": 111.117,
+"emph": true,
+"line": 17
+},
+{
+"w": "sen,",
+"t": 111.117,
+"e": 111.309,
+"emph": true,
+"line": 17
+},
+{
+"w": "tak",
+"t": 111.309,
+"e": 111.661,
+"emph": false,
+"line": 17
+},
+{
+"w": "ada",
+"t": 111.661,
+"e": 112.045,
+"emph": false,
+"line": 17
+},
+{
+"w": "yang",
+"t": 112.045,
+"e": 112.236,
+"emph": false,
+"line": 17
+},
+{
+"w": "terbuang.",
+"t": 112.236,
+"e": 112.62,
+"emph": false,
+"line": 17
+},
+{
+"w": "Cara",
+"t": 113.3,
+"e": 113.59,
+"emph": false,
+"line": 18
+},
+{
+"w": "ketiga:",
+"t": 113.59,
+"e": 114.326,
+"emph": false,
+"line": 18
+},
+{
+"w": "karipap",
+"t": 114.326,
+"e": 114.761,
+"emph": false,
+"line": 18
+},
+{
+"w": "sejuk",
+"t": 114.761,
+"e": 115.051,
+"emph": true,
+"line": 18
+},
+{
+"w": "beku.",
+"t": 115.051,
+"e": 115.342,
+"emph": true,
+"line": 18
+},
+{
+"w": "Satu",
+"t": 115.342,
+"e": 115.992,
+"emph": false,
+"line": 18
+},
+{
+"w": "pek",
+"t": 115.992,
+"e": 116.137,
+"emph": false,
+"line": 18
+},
+{
+"w": "20",
+"t": 116.137,
+"e": 116.852,
+"emph": false,
+"line": 18
+},
+{
+"w": "biji,",
+"t": 116.852,
+"e": 117.143,
+"emph": false,
+"line": 18
+},
+{
+"w": "RM15.",
+"t": 117.143,
+"e": 118.273,
+"emph": true,
+"line": 18
+},
+{
+"w": "Mak-mak",
+"t": 118.273,
+"e": 118.564,
+"emph": false,
+"line": 18
+},
+{
+"w": "beli,",
+"t": 118.564,
+"e": 118.854,
+"emph": false,
+"line": 18
+},
+{
+"w": "simpan",
+"t": 118.854,
+"e": 119.144,
+"emph": false,
+"line": 18
+},
+{
+"w": "dalam",
+"t": 119.144,
+"e": 119.434,
+"emph": false,
+"line": 18
+},
+{
+"w": "peti",
+"t": 119.434,
+"e": 119.725,
+"emph": false,
+"line": 18
+},
+{
+"w": "sejuk.",
+"t": 119.725,
+"e": 120.015,
+"emph": false,
+"line": 18
+},
+{
+"w": "Cara",
+"t": 120.0,
+"e": 120.42,
+"emph": false,
+"line": 19
+},
+{
+"w": "keempat:",
+"t": 120.42,
+"e": 120.74,
+"emph": false,
+"line": 19
+},
+{
+"w": "tempahan",
+"t": 120.74,
+"e": 121.58,
+"emph": true,
+"line": 19
+},
+{
+"w": "majlis.",
+"t": 121.58,
+"e": 121.9,
+"emph": true,
+"line": 19
+},
+{
+"w": "Kenduri,",
+"t": 121.9,
+"e": 122.38,
+"emph": false,
+"line": 19
+},
+{
+"w": "mesyuarat,",
+"t": 122.38,
+"e": 123.6,
+"emph": false,
+"line": 19
+},
+{
+"w": "tahlil.",
+"t": 123.6,
+"e": 123.92,
+"emph": false,
+"line": 19
+},
+{
+"w": "Sekali",
+"t": 123.92,
+"e": 124.4,
+"emph": false,
+"line": 19
+},
+{
+"w": "order,",
+"t": 124.4,
+"e": 124.72,
+"emph": false,
+"line": 19
+},
+{
+"w": "400",
+"t": 124.72,
+"e": 125.36,
+"emph": true,
+"line": 19
+},
+{
+"w": "biji.",
+"t": 125.36,
+"e": 125.68,
+"emph": true,
+"line": 19
+},
+{
+"w": "Gabung",
+"t": 125.98,
+"e": 126.36,
+"emph": false,
+"line": 20
+},
+{
+"w": "semua:",
+"t": 126.36,
+"e": 126.739,
+"emph": false,
+"line": 20
+},
+{
+"w": "420",
+"t": 126.739,
+"e": 128.327,
+"emph": true,
+"line": 20
+},
+{
+"w": "tempahan",
+"t": 128.327,
+"e": 128.897,
+"emph": false,
+"line": 20
+},
+{
+"w": "awal,",
+"t": 128.897,
+"e": 129.476,
+"emph": false,
+"line": 20
+},
+{
+"w": "200",
+"t": 129.476,
+"e": 130.046,
+"emph": true,
+"line": 20
+},
+{
+"w": "letak",
+"t": 130.046,
+"e": 130.425,
+"emph": false,
+"line": 20
+},
+{
+"w": "kat",
+"t": 130.425,
+"e": 130.615,
+"emph": false,
+"line": 20
+},
+{
+"w": "kedai,",
+"t": 130.615,
+"e": 131.174,
+"emph": false,
+"line": 20
+},
+{
+"w": "12",
+"t": 131.174,
+"e": 131.744,
+"emph": true,
+"line": 20
+},
+{
+"w": "pek",
+"t": 131.744,
+"e": 131.933,
+"emph": true,
+"line": 20
+},
+{
+"w": "sejuk",
+"t": 131.933,
+"e": 132.313,
+"emph": false,
+"line": 20
+},
+{
+"w": "beku",
+"t": 132.313,
+"e": 132.693,
+"emph": false,
+"line": 20
+},
+{
+"w": "sehari,",
+"t": 132.693,
+"e": 133.262,
+"emph": false,
+"line": 20
+},
+{
+"w": "dan",
+"t": 133.262,
+"e": 133.452,
+"emph": false,
+"line": 20
+},
+{
+"w": "5",
+"t": 133.452,
+"e": 133.831,
+"emph": true,
+"line": 20
+},
+{
+"w": "majlis",
+"t": 133.831,
+"e": 134.211,
+"emph": true,
+"line": 20
+},
+{
+"w": "sebulan.",
+"t": 134.211,
+"e": 134.78,
+"emph": false,
+"line": 20
+},
+{
+"w": "Tolak",
+"t": 135.18,
+"e": 135.575,
+"emph": false,
+"line": 21
+},
+{
+"w": "kos",
+"t": 135.575,
+"e": 135.772,
+"emph": false,
+"line": 21
+},
+{
+"w": "tanpa",
+"t": 135.772,
+"e": 136.167,
+"emph": false,
+"line": 21
+},
+{
+"w": "tapak,",
+"t": 136.167,
+"e": 136.741,
+"emph": false,
+"line": 21
+},
+{
+"w": "RM2,600.",
+"t": 136.741,
+"e": 138.517,
+"emph": true,
+"line": 21
+},
+{
+"w": "Untung",
+"t": 138.517,
+"e": 138.912,
+"emph": false,
+"line": 21
+},
+{
+"w": "bersih,",
+"t": 138.912,
+"e": 139.306,
+"emph": false,
+"line": 21
+},
+{
+"w": "RM8,254.",
+"t": 139.306,
+"e": 142.266,
+"emph": true,
+"line": 21
+},
+{
+"w": "Tapi",
+"t": 142.364,
+"e": 142.767,
+"emph": false,
+"line": 22
+},
+{
+"w": "perasan",
+"t": 142.767,
+"e": 143.252,
+"emph": false,
+"line": 22
+},
+{
+"w": "tak?",
+"t": 143.252,
+"e": 143.534,
+"emph": false,
+"line": 22
+},
+{
+"w": "Kena",
+"t": 143.534,
+"e": 143.857,
+"emph": false,
+"line": 22
+},
+{
+"w": "buat",
+"t": 143.857,
+"e": 144.018,
+"emph": false,
+"line": 22
+},
+{
+"w": "hampir",
+"t": 144.018,
+"e": 144.342,
+"emph": false,
+"line": 22
+},
+{
+"w": "940",
+"t": 144.342,
+"e": 145.796,
+"emph": true,
+"line": 22
+},
+{
+"w": "biji",
+"t": 145.796,
+"e": 146.119,
+"emph": true,
+"line": 22
+},
+{
+"w": "sehari.",
+"t": 146.119,
+"e": 146.604,
+"emph": false,
+"line": 22
+},
+{
+"w": "Lebih",
+"t": 146.604,
+"e": 147.107,
+"emph": false,
+"line": 22
+},
+{
+"w": "banyak",
+"t": 147.107,
+"e": 147.43,
+"emph": false,
+"line": 22
+},
+{
+"w": "dari",
+"t": 147.43,
+"e": 147.754,
+"emph": false,
+"line": 22
+},
+{
+"w": "ada",
+"t": 147.754,
+"e": 148.077,
+"emph": false,
+"line": 22
+},
+{
+"w": "tapak.",
+"t": 148.077,
+"e": 148.4,
+"emph": false,
+"line": 22
+},
+{
+"w": "Sebab",
+"t": 148.78,
+"e": 149.087,
+"emph": false,
+"line": 23
+},
+{
+"w": "tu,",
+"t": 149.087,
+"e": 149.241,
+"emph": false,
+"line": 23
+},
+{
+"w": "tapak",
+"t": 149.241,
+"e": 149.829,
+"emph": false,
+"line": 23
+},
+{
+"w": "bukan",
+"t": 149.829,
+"e": 150.136,
+"emph": false,
+"line": 23
+},
+{
+"w": "masalah",
+"t": 150.136,
+"e": 150.597,
+"emph": false,
+"line": 23
+},
+{
+"w": "utama.",
+"t": 150.597,
+"e": 151.298,
+"emph": false,
+"line": 23
+},
+{
+"w": "Masalahnya…",
+"t": 151.298,
+"e": 151.913,
+"emph": false,
+"line": 23
+},
+{
+"w": "pelanggan",
+"t": 151.913,
+"e": 152.375,
+"emph": true,
+"line": 23
+},
+{
+"w": "tetap.",
+"t": 152.375,
+"e": 152.682,
+"emph": true,
+"line": 23
+},
+{
+"w": "Letak",
+"t": 152.727,
+"e": 153.095,
+"emph": false,
+"line": 24
+},
+{
+"w": "kat",
+"t": 153.095,
+"e": 153.248,
+"emph": false,
+"line": 24
+},
+{
+"w": "kedai,",
+"t": 153.248,
+"e": 153.556,
+"emph": false,
+"line": 24
+},
+{
+"w": "supaya",
+"t": 153.556,
+"e": 154.017,
+"emph": false,
+"line": 24
+},
+{
+"w": "orang",
+"t": 154.017,
+"e": 154.325,
+"emph": false,
+"line": 24
+},
+{
+"w": "kenal.",
+"t": 154.325,
+"e": 154.632,
+"emph": false,
+"line": 24
+},
+{
+"w": "Tempahan",
+"t": 154.632,
+"e": 155.093,
+"emph": false,
+"line": 24
+},
+{
+"w": "awal,",
+"t": 155.093,
+"e": 155.401,
+"emph": false,
+"line": 24
+},
+{
+"w": "untuk",
+"t": 155.401,
+"e": 155.708,
+"emph": false,
+"line": 24
+},
+{
+"w": "untung.",
+"t": 155.708,
+"e": 156.016,
+"emph": false,
+"line": 24
+},
+{
+"w": "Sejuk",
+"t": 156.016,
+"e": 156.443,
+"emph": false,
+"line": 24
+},
+{
+"w": "beku,",
+"t": 156.443,
+"e": 156.751,
+"emph": false,
+"line": 24
+},
+{
+"w": "untuk",
+"t": 156.751,
+"e": 157.058,
+"emph": false,
+"line": 24
+},
+{
+"w": "pendapatan",
+"t": 157.058,
+"e": 157.673,
+"emph": false,
+"line": 24
+},
+{
+"w": "stabil.",
+"t": 157.673,
+"e": 158.181,
+"emph": false,
+"line": 24
+},
+{
+"w": "Kau",
+"t": 158.182,
+"e": 158.33,
+"emph": false,
+"line": 25
+},
+{
+"w": "pilih",
+"t": 158.33,
+"e": 158.626,
+"emph": false,
+"line": 25
+},
+{
+"w": "cara",
+"t": 158.626,
+"e": 158.923,
+"emph": false,
+"line": 25
+},
+{
+"w": "mana?",
+"t": 158.923,
+"e": 159.399,
+"emph": false,
+"line": 25
+},
+{
+"w": "Komen",
+"t": 159.399,
+"e": 159.695,
+"emph": true,
+"line": 25
+},
+{
+"w": "kat",
+"t": 159.695,
+"e": 159.844,
+"emph": false,
+"line": 25
+},
+{
+"w": "bawah!",
+"t": 159.844,
+"e": 160.14,
+"emph": false,
+"line": 25
+}
+]

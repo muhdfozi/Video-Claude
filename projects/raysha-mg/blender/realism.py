@@ -135,9 +135,9 @@ def fog_color(sc):
 OUTDOOR = {"S01", "S02", "S08", "S09", "S10", "S19", "S20", "S21", "S22"}
 
 
-def apply(sc=None, sid=""):
+def apply(sc=None, sid="", fog=None):
     import os
-    fog = 0.2 if sid in OUTDOOR else 0.0
+    fog = (0.2 if sid in OUTDOOR else 0.0) if fog is None else fog
     sc = sc or bpy.context.scene
     for m in list(bpy.data.materials):
         if m.users: treat(m)
