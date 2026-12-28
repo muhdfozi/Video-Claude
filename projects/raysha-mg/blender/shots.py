@@ -328,6 +328,8 @@ def run(sid, out, w, h, spp):
             K.constant_interp(o)
     d = os.path.join(out, sid); os.makedirs(d, exist_ok=True)
     K.render_setup(w, h, spp, os.path.join(d, "####"), 1, N)
+    if os.environ.get("REAL", "1") != "0":
+        import realism; realism.apply(bpy.context.scene, sid)
     if anchors: K.export_anchors(os.path.join(out, f"{sid}.json"), anchors, 1, N)
     t0 = time.time()
     if os.environ.get("STILL"):
