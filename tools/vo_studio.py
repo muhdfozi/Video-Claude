@@ -110,7 +110,7 @@ def main():
             st = 0.0
         else:
             grid = beat if i in ed["fullBeatLines"] else beat / 2
-            k = int(np.ceil((t_end + gmin) / grid))
+            k = int(np.ceil((t_end + gmin + float(ed.get("extraGap", {}).get(str(i), 0))) / grid))
             st = k * grid
         starts.append(st)
         t_end = st + len(sg) / SR - pre - 0.10
