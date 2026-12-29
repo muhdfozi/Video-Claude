@@ -15,7 +15,8 @@ const args = process.argv.slice(3).map(parseFloat);
 const FPS = 30;
 const OW = mode === 'final' ? 1080 : 720;
 
-const MIME = { '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.jpg': 'image/jpeg', '.png': 'image/png' };
+const SCENE = process.env.SCENE || 'scene.html';
+const MIME = { '.woff2': 'font/woff2', '.html': 'text/html', '.js': 'text/javascript', '.json': 'application/json', '.ttf': 'font/ttf', '.jpg': 'image/jpeg', '.png': 'image/png' };
 function serve() {
   return new Promise(res => {
     const srv = http.createServer((req, rsp) => {
@@ -34,7 +35,7 @@ function serve() {
   const page = await browser.newPage({ viewport: { width: OW, height: Math.round(OW * 16 / 9) } });
   page.on('console', m => { if (m.type() === 'error') console.error('[page]', m.text()); });
   page.on('pageerror', e => console.error('[pageerror]', e.message));
-  await page.goto(`http://127.0.0.1:${srv.address().port}/${PROJ}/scene.html?w=${OW}`);
+  await page.goto(`http://127.0.0.1:${srv.address().port}/${PROJ}/${SCENE}?w=${OW}`);
   await page.evaluate(() => window.ready);
   const grab = (t, q) => page.evaluate(async ([t, q]) => { await window.renderFrame(t); return document.getElementById('c').toDataURL('image/jpeg', q); }, [t, q]);
   const outDir = path.join(ROOT, PROJ, 'build');
