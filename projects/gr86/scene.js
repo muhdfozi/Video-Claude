@@ -323,7 +323,7 @@ function buildCaps() {
   // tandakan penekanan dari teks timeline (*...*)
   return out;
 }
-const EMPH = /^(gr86|kosong|besi|2|radio|bajet|tunggu|rz|sz|rc|skip|3|subaru|lsd|manual|boxer|2\.4|work|merah|carbon|bride|momo|screen|cabut|strut|camber|kucing|2024|19,000|rm150,000|modal|fungsi|wing|tergelak|jemur|usik|sama|auto|pandai-pandai|result)$/i;
+const EMPH = /^(gr86|kosong|besi|2|radio|bajet|tunggu|rz|sz|rc|skip|3|subaru|lsd|manual|boxer|2\.4|work|merah|carbon|bride|momo|screen|cabut|strut|camber|kucing|2024|19,000|rm150,000|modal|fungsi|wing|tergelak|jemur|usik|sama|auto|pandai-pandai|result|nut|cabut|serius|bonet|plate|bar|touch|ampun|baju)$/i;
 function captions(c, t) {
   if (T.noCap && T.noCap(t)) return;
   let g = null;
@@ -474,7 +474,8 @@ function loadImg(src) {
   const p = new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
   IMG.set(src, p); return p;
 }
-const FOOT = { 3734: { fps: 60, n: 309 }, 3698: { fps: 30, n: 66 } };
+const FOOT = { 3734: { fps: 60, n: 309 }, 3698: { fps: 30, n: 66 }, 3680: { fps: 60, n: 99 }, 3681: { fps: 60, n: 111 }, 3682: { fps: 60, n: 103 }, 3670: { fps: 60, n: 96 },
+  3671: { fps: 60, n: 146 }, 3689: { fps: 60, n: 117 }, 3687: { fps: 30, n: 55 }, 3691: { fps: 30, n: 52 }, 3692: { fps: 60, n: 108 }, 3693: { fps: 30, n: 41 }, 3695: { fps: 60, n: 124 }, 3699: { fps: 30, n: 51 } };
 function footFrame(id, tl, speed = 1) {
   const f = FOOT[id], n = clamp(Math.floor(Math.max(0, tl) * speed * f.fps) + 1, 1, f.n);
   return loadImg(`${FOOTDIR}/${id}/${String(n).padStart(4, '0')}.jpg`);
@@ -520,14 +521,14 @@ async function scene3(c, t) {
   const kS = life(t, T.sama, T.boxer - 0.2, 0.35, 0.2);
   if (kS > 0) {
     c.save(); c.translate(540, 330); c.scale(kS, kS);
-    txt(c, 'RC', -230, 0, { size: 150, col: RED }); txt(c, '=', 0, 0, { size: 130 }); txt(c, 'RZ', 230, 0, { size: 150 });
+    txt(c, 'RC', -230, 0, { size: 150, col: RED, stroke: 12, strokeCol: '#0a0a0a' }); txt(c, '=', 0, 0, { size: 130 }); txt(c, 'RZ', 230, 0, { size: 150, stroke: 12, strokeCol: '#0a0a0a' });
     txt(c, 'ENJIN SAMA', 0, 120, { size: 44, font: 'F1', col: WHITE, track: 6 });
     c.restore();
   }
   const kB = life(t, T.boxer, T.subaru - 0.2, 0.35, 0.2);
   if (kB > 0) {
     c.save(); c.translate(540, 330); c.scale(kB, kB);
-    txt(c, '2.4L', 0, -20, { size: 190, col: WHITE });
+    txt(c, '2.4L', 0, -20, { size: 190, col: WHITE, stroke: 12, strokeCol: '#0a0a0a' });
     txt(c, 'BOXER', 0, 120, { size: 70, font: 'F1', col: RED, track: 14 });
     c.restore();
     boxerIcon(c, 540, 1150, kB * 0.9, t);
@@ -631,6 +632,168 @@ async function scene4(c, t) {
   flash(c, t, T.jadi + 0.02, 0.35);
 }
 
+
+// ================================================================ shot footage generik
+// shot: { a, b, id, sp (kelajuan), st (mula dlm klip, saat), z: [[t, s, cx, cy], ...] (kunci zum, masa global) }
+function zoomAt(z, t) {
+  if (!z || !z.length) return { s: 1.04, cx: 0.5, cy: 0.5 };
+  if (t <= z[0][0]) return { s: z[0][1], cx: z[0][2], cy: z[0][3] };
+  for (let i = 1; i < z.length; i++) {
+    if (t < z[i][0]) {
+      const [t0, s0, x0, y0] = z[i - 1], [t1, s1, x1, y1, mode] = z[i];
+      const k = mode === 'snap' ? out5(P(t, t1 - 0.16, t1)) : inOut(P(t, t0, t1));
+      if (mode === 'snap' && t < t1 - 0.16) return { s: s0, cx: x0, cy: y0 };
+      return { s: lerp(s0, s1, k), cx: lerp(x0, x1, k), cy: lerp(y0, y1, k) };
+    }
+  }
+  const l = z[z.length - 1]; return { s: l[1], cx: l[2], cy: l[3] };
+}
+async function drawShots(c, t, shots) {
+  const sh = shots.find(x => t >= x.a && t < x.b) || shots[shots.length - 1];
+  const im = await footFrame(sh.id, (sh.st || 0) + (t - sh.a) * (sh.sp ?? 1));
+  const o = zoomAt(sh.z, t), punch = 1 + 0.07 * (1 - out3(P(t, sh.a, sh.a + 0.18)));
+  drawCover(c, im, { ...o, s: o.s * punch });
+  grade(c, 0.16);
+  return sh;
+}
+function win(t, a, b) { return Math.min(P(t, a, a + 0.4), 1 - P(t, b, b + 0.2)); }
+function ring(c, x, y, r, k, col = WHITE) {
+  if (k <= 0) return;
+  c.save(); c.strokeStyle = col; c.lineWidth = 7; c.lineCap = 'round';
+  c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = 12;
+  c.beginPath(); c.arc(x, y, r * lerp(1.3, 1, out3(k)), -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * out3(k)); c.stroke(); c.restore();
+}
+function bigLabel(c, l1, l2, y, k, o = {}) {
+  if (k <= 0) return;
+  c.save(); c.translate(540, y); c.scale(k, k); c.rotate(o.rot || 0);
+  if (l1) txt(c, l1, 0, l2 ? -58 : 0, { size: o.s1 || 84, col: o.c1 || WHITE, stroke: 12, strokeCol: '#0a0a0a' });
+  if (l2) txt(c, l2, 0, l1 ? 58 : 0, { size: o.s2 || 110, col: o.c2 || RED, stroke: 12, strokeCol: '#0a0a0a' });
+  c.restore();
+}
+function shirt(c, x, y, s, t) {   // baju tergantung pada penyangkut
+  if (s <= 0.01) return;
+  c.save(); c.translate(x, y); c.rotate(Math.sin(t * 3.1) * 0.12); c.scale(s, s);
+  c.strokeStyle = '#d9d9d9'; c.lineWidth = 6; c.lineCap = 'round';
+  c.beginPath(); c.arc(0, -8, 12, Math.PI, 0.3 * Math.PI, false); c.stroke();
+  c.beginPath(); c.moveTo(0, 6); c.lineTo(-110, 60); c.lineTo(110, 60); c.closePath(); c.stroke();
+  c.shadowColor = 'rgba(0,0,0,0.5)'; c.shadowBlur = 20; c.shadowOffsetY = 10;
+  c.fillStyle = WHITE;
+  c.beginPath(); c.moveTo(-40, 50); c.quadraticCurveTo(0, 72, 40, 50); c.lineTo(110, 70); c.lineTo(140, 140); c.lineTo(92, 160); c.lineTo(84, 128);
+  c.lineTo(86, 290); c.lineTo(-86, 290); c.lineTo(-84, 128); c.lineTo(-92, 160); c.lineTo(-140, 140); c.lineTo(-110, 70); c.closePath(); c.fill();
+  c.shadowColor = 'transparent'; c.fillStyle = RED; c.font = '44px Euro'; c.textAlign = 'center'; c.fillText('86', 0, 200);
+  c.restore();
+}
+function viewfinder(c, t, k, crossK) {   // UI kamera: REC + bucu
+  if (k <= 0) return;
+  c.save(); c.globalAlpha = k; c.strokeStyle = WHITE; c.lineWidth = 8; c.lineCap = 'square';
+  const m = 90, L = 90, top = 200, bot = 1300;
+  for (const [x, y, dx, dy] of [[m, top, 1, 1], [W - m, top, -1, 1], [m, bot, 1, -1], [W - m, bot, -1, -1]]) { c.beginPath(); c.moveTo(x, y + dy * L); c.lineTo(x, y); c.lineTo(x + dx * L, y); c.stroke(); }
+  if (Math.floor(t * 2) % 2 === 0) { c.fillStyle = RED; c.beginPath(); c.arc(m + 40, top + 60, 16, 0, 7); c.fill(); }
+  txt(c, 'REC', m + 105, top + 62, { size: 40, font: 'F1', shadow: false });
+  const sec = Math.floor(t % 60), fr = Math.floor((t * 30) % 30);
+  txt(c, `00:00:${String(sec).padStart(2, '0')}:${String(fr).padStart(2, '0')}`, W - m - 170, top + 62, { size: 34, font: 'F1', shadow: false });
+  c.strokeStyle = 'rgba(255,255,255,0.6)'; c.lineWidth = 3; c.beginPath(); c.moveTo(510, 750); c.lineTo(570, 750); c.moveTo(540, 720); c.lineTo(540, 780); c.stroke();
+  c.restore();
+  if (crossK > 0) {
+    c.save(); c.strokeStyle = RED; c.lineWidth = 26; c.lineCap = 'round';
+    const k1 = clamp(crossK * 2), k2 = clamp(crossK * 2 - 1);
+    c.beginPath(); c.moveTo(300, 510); c.lineTo(300 + 480 * k1, 510 + 480 * k1); c.stroke();
+    if (k2 > 0) { c.beginPath(); c.moveTo(780, 510); c.lineTo(780 - 480 * k2, 510 + 480 * k2); c.stroke(); }
+    c.restore();
+  }
+}
+
+// ================================================================ BABAK 5 — rim WORK, nat merah, GT wing
+let S5 = [];
+async function scene5(c, t) {
+  await drawShots(c, t, S5);
+  bigLabel(c, 'RIM BESI', 'DAH TAK ADA', 330, life(t, T.r_besi, T.r_ganti - 0.15, 0.3, 0.15), { s2: 96 });
+  const kW = life(t, T.r_work, T.r_nut - 0.15, 0.35, 0.2);
+  if (kW > 0) { c.save(); c.translate(540, 330); c.scale(kW, kW); txt(c, 'SPORT RIM', 0, -70, { size: 54, font: 'F1', track: 8 }); txt(c, 'WORK', 0, 40, { size: 170, col: WHITE, stroke: 12, strokeCol: '#0a0a0a' }); c.restore(); }
+  chip(c, 'NAT MERAH', 540, 330, { sc: life(t, T.r_nut + 0.1, T.r_wing - 0.2, 0.3, 0.2), size: 64 });
+  chip(c, 'LAIN MACAM', 540, 470, { sc: life(t, T.r_lain, T.r_wing - 0.2, 0.3, 0.2), size: 46, bg: WHITE, fg: INK, rot: 0.03 });
+  const kG = life(t, T.r_gt, T.r_besar - 0.2, 0.35, 0.2);
+  if (kG > 0) {
+    c.save(); c.translate(540, 300); c.scale(kG, kG);
+    txt(c, 'GT WING', 0, -40, { size: 120, stroke: 12, strokeCol: '#0a0a0a' });
+    txt(c, 'CARBON FIBER', 0, 60, { size: 50, font: 'F1', col: WHITE, track: 8 });
+    c.restore();
+    chip(c, 'RESULT JAPAN', 540, 470, { sc: life(t, T.r_carbon, T.r_besar - 0.2, 0.3, 0.2), size: 54 });
+  }
+  bigLabel(c, 'BESAR DIA', 'YA AMPUN!', 330, life(t, T.r_besar, T.r_jemur - 0.2, 0.35, 0.2), { s2: 100 });
+  const kJ = P(t, T.r_jemur, T.r_jemur + 0.5);
+  if (kJ > 0) {
+    shirt(c, 0.6 * W, 0.34 * H - (1 - out3(kJ)) * 700, 1.1, t);
+    chip(c, 'BOLEH JEMUR BAJU', 540, 300, { sc: life(t, T.r_baju, T.s6, 0.3, 0.2), size: 54, bg: WHITE, fg: INK, rot: -0.03 });
+  }
+}
+
+// ================================================================ BABAK 6 — dalaman: BRIDE, MOMO, skrin
+let S6 = [];
+async function scene6(c, t) {
+  await drawShots(c, t, S6);
+  const kB = life(t, T.i_bride, T.i_driver - 0.15, 0.35, 0.2);
+  if (kB > 0) { c.save(); c.translate(540, 560); c.scale(kB, kB); txt(c, 'BRIDE', 0, 0, { size: 150, stroke: 12, strokeCol: '#0a0a0a' }); txt(c, 'BUCKET SEAT', 0, 105, { size: 46, font: 'F1', col: RED, track: 8 }); c.restore(); }
+  chip(c, 'DRIVER - BRIDE', 300, 520, { sc: life(t, T.i_driver, T.i_steer - 0.2, 0.3, 0.2), size: 46, rot: -0.03 });
+  chip(c, 'PASSENGER - ASAL', 760, 680, { sc: life(t, T.i_pass, T.i_steer - 0.2, 0.3, 0.2), size: 46, bg: WHITE, fg: INK, rot: 0.03 });
+  const kM = life(t, T.i_momo, T.i_radio - 0.15, 0.35, 0.2);
+  if (kM > 0) { ring(c, 0.57 * W, 0.3 * H, 300, win(t, T.i_steer, T.i_radio - 0.2)); c.save(); c.translate(540, 1000); c.scale(kM, kM); txt(c, 'MOMO', 0, 0, { size: 150, stroke: 12, strokeCol: '#0a0a0a' }); txt(c, 'STEERING', 0, 100, { size: 46, font: 'F1', col: RED, track: 8 }); c.restore(); }
+  // panggilan balik babak 1: radio X -> skrin touch
+  const kR = life(t, T.i_radio, T.s6b, 0.35, 0.2);
+  if (kR > 0) {
+    const sw = P(t, T.i_screen - 0.1, T.i_screen + 0.25);
+    if (sw < 0.5) radioIcon(c, 540, 420, kR * 0.95 * (1 - sw * 2 * 0.0), 1);
+    else chip(c, 'SKRIN TOUCH  \u2713', 540, 420, { sc: back(P(t, T.i_screen + 0.05, T.i_screen + 0.4)), size: 64, bg: '#1fa35b' });
+    if (sw < 0.5) txt(c, 'TADI TIADA RADIO', 540, 560, { size: 40, font: 'F1', track: 4 });
+  }
+  // "saya sendiri pun tergelak" — tease babak 7
+  if (t >= T.s6b) {
+    c.save(); c.fillStyle = 'rgba(0,0,0,0.45)'; c.fillRect(0, 0, W, H); c.restore();
+    const k = back(P(t, T.s6b + 0.05, T.s6b + 0.45));
+    bigLabel(c, 'YANG NI...', null, 520, k, { s1: 110 });
+    if (t > T.i_gelak) { const k2 = back(P(t, T.i_gelak, T.i_gelak + 0.35)); for (let i = 0; i < 3; i++) txt(c, 'HA', 330 + i * 210, 760 + Math.sin(t * 18 + i) * 14, { size: 110 * k2, col: i % 2 ? WHITE : RED }); }
+  }
+}
+
+// ================================================================ BABAK 7 — steering boleh cabut
+let S7 = [];
+async function scene7(c, t) {
+  await drawShots(c, t, S7);
+  ring(c, 0.6 * W, 0.42 * H, 190, win(t, T.c_cabut, T.c_serius - 0.2), '#3ee07a');
+  bigLabel(c, 'STEERING', 'BOLEH CABUT!', 330, life(t, T.c_cabut, T.c_serius - 0.1, 0.35, 0.2), { s2: 96 });
+  bigLabel(c, 'SERIUS!', null, 330, life(t, T.c_serius, T.c_bawa - 0.1, 0.35, 0.2), { s1: 130, c1: RED, rot: -0.05 });
+  chip(c, 'BAWA BALIK RUMAH', 540, 330, { sc: life(t, T.c_bawa, T.c_kalau - 0.15, 0.3, 0.2), size: 60, bg: WHITE, fg: INK, rot: 0.02 });
+  const kP = P(t, T.c_pening, T.s8);
+  if (t >= T.c_kalau) {
+    chip(c, 'PENCURI PENING KEPALA', 540, 330, { sc: life(t, T.c_kalau + 0.1, T.s8, 0.3, 0.2), size: 48, rot: -0.02 });
+    for (let i = 0; i < 6; i++) {   // tanda soal berpusing
+      const a = t * 2.4 + i * Math.PI / 3, k = back(P(t, T.c_pening + i * 0.06, T.c_pening + 0.35 + i * 0.06));
+      txt(c, '?', 0.6 * W + Math.cos(a) * 260, 0.42 * H + Math.sin(a) * 110, { size: 100 * k, col: i % 2 ? WHITE : RED });
+    }
+    bigLabel(c, 'MANA NAK JUMPA?', null, 1180, life(t, T.c_mana, T.s8, 0.3, 0.2), { s1: 70 });
+  }
+}
+
+// ================================================================ BABAK 8 — strut bar & camber plate
+let S8 = [];
+async function scene8(c, t) {
+  await drawShots(c, t, S8);
+  chip(c, 'BUKA BONET', 540, 330, { sc: life(t, T.b_buka, T.b_strut - 0.2, 0.3, 0.2), size: 60, bg: WHITE, fg: INK });
+  const kS = life(t, T.b_strut, T.b_camber - 0.15, 0.35, 0.2);
+  if (kS > 0) { bigLabel(c, 'STRUT BAR', null, 330, kS, { s1: 120 }); }
+  ring(c, 0.5 * W, 0.62 * H, 230, win(t, T.b_camber + 0.1, T.b_so - 0.2), RED);
+  bigLabel(c, 'CAMBER', 'PLATE', 330, life(t, T.b_camber, T.b_so - 0.15, 0.35, 0.2), { s1: 120, s2: 120 });
+  const vf = P(t, T.b_so, T.b_so + 0.25) * (1 - P(t, T.b_fungsi - 0.3, T.b_fungsi));
+  viewfinder(c, t, vf, vf > 0 ? P(t, T.b_bukan, T.b_bukan + 0.35) * vf : 0);
+  chip(c, 'BUKAN UNTUK BERGAMBAR', 540, 1180, { sc: life(t, T.b_bukan + 0.2, T.b_fungsi - 0.3, 0.3, 0.2), size: 48 });
+  const kF = P(t, T.b_fungsi - 0.1, T.b_fungsi + 0.3);
+  if (kF > 0) {
+    bigLabel(c, 'ADA', 'FUNGSI', 300, back(kF), { s1: 80, s2: 120 });
+    chip(c, 'STRUT BAR - BADAN LEBIH TEGAR', 540, 520, { sc: back(P(t, T.b_fungsi + 0.15, T.b_fungsi + 0.5)), size: 40, bg: WHITE, fg: INK });
+    chip(c, 'CAMBER PLATE - GRIP SELEKOH LEBIH BAIK', 540, 620, { sc: back(P(t, T.b_fungsi + 0.35, T.b_fungsi + 0.7)), size: 36, bg: WHITE, fg: INK });
+  }
+}
+
 // ================================================================ jadual babak
 const SCENES = [];
 function scheduleScenes() {
@@ -644,6 +807,47 @@ function scheduleScenes() {
   T.kosong2 = Wd(2, 'kosong'); T.lain = Wd(2, 'yang', 2); T.pandai = Wd(2, 'pandai');
   T.andthen = Wd(3, 'and'); T.jadi = Wd(3, 'jadilah'); T.s5 = Wd(3, 'rim') - 0.15;
   SCENES.push([0, T.s2, scene1], [T.s2, T.s3, scene2], [T.s3, T.s3b, scene3], [T.s3b, T.so2 - 0.15, scene3b], [T.so2 - 0.15, T.jadi - 0.15, scene3c], [T.jadi - 0.15, T.s5, scene4]);
+  // babak 5
+  T.r_besi = Wd(3, 'besi'); T.r_ganti = Wd(3, 'dah', 2); T.r_work = Wd(3, 'work'); T.r_nut = Wd(3, 'nut'); T.r_lain = Wd(3, 'memang');
+  T.r_wing = Wd(3, 'belakang') - 0.1; T.r_gt = Wd(3, 'gt'); T.r_carbon = Wd(3, 'carbon'); T.r_besar = Wd(3, 'besar') - 0.1; T.r_jemur = Wd(3, 'memang', 2) - 0.1; T.r_baju = Wd(3, 'jemur');
+  T.s6 = LS(4) - 0.15;
+  S5 = [
+    { a: T.s5, b: T.r_ganti - 0.1, id: 3680, sp: 0.9, z: [[T.s5, 1.05, 0.5, 0.5]] },
+    { a: T.r_ganti - 0.1, b: T.r_wing, id: 3681, sp: 0.45, z: [[T.r_ganti, 1.05, 0.5, 0.45], [T.r_nut, 1.12, 0.48, 0.42], [T.r_nut + 0.16, 1.8, 0.5, 0.47, 'snap'], [T.r_wing, 1.95, 0.5, 0.47]] },
+    { a: T.r_wing, b: T.r_besar, id: 3671, sp: 0.85, z: [[T.r_wing, 1.15, 0.5, 0.4], [T.r_besar, 1.02, 0.5, 0.45]] },
+    { a: T.r_besar, b: T.r_jemur, id: 3670, sp: 0.8, z: [[T.r_besar, 1.0, 0.5, 0.4], [T.r_jemur, 1.12, 0.45, 0.35]] },
+    { a: T.r_jemur, b: T.s6, id: 3682, sp: 0.75, z: [[T.r_jemur, 1.0, 0.5, 0.5], [T.s6, 1.08, 0.55, 0.45]] },
+  ];
+  // babak 6
+  T.i_bride = Wd(4, 'bride'); T.i_driver = Wd(4, 'tapi'); T.i_pass = Wd(4, 'passenger'); T.i_steer = Wd(4, 'steering') - 0.1; T.i_momo = Wd(4, 'momo');
+  T.i_radio = Wd(4, 'radio') - 0.1; T.i_screen = Wd(4, 'screen'); T.s6b = Wd(4, 'okay') - 0.1; T.i_gelak = Wd(4, 'tergelak');
+  T.s7 = LS(5) - 0.15;
+  S6 = [
+    { a: T.s6, b: T.i_driver - 0.1, id: 3689, sp: 0.6, z: [[T.s6, 1.0, 0.5, 0.5], [T.i_bride, 1.0, 0.5, 0.5], [T.i_bride + 0.16, 1.35, 0.3, 0.3, 'snap'], [T.i_driver, 1.4, 0.3, 0.3]] },
+    { a: T.i_driver - 0.1, b: T.i_steer, id: 3689, st: 1.9, sp: 0.02, z: [[T.i_driver, 1.15, 0.35, 0.5], [T.i_pass, 1.15, 0.35, 0.5], [T.i_steer, 1.25, 0.75, 0.55]] },
+    { a: T.i_steer, b: T.i_radio, id: 3687, sp: 0.8, z: [[T.i_steer, 1.05, 0.55, 0.35], [T.i_radio, 1.2, 0.57, 0.32]] },
+    { a: T.i_radio, b: T.i_screen - 0.1, id: 3692, sp: 0.85, z: [[T.i_radio, 1.05, 0.5, 0.35]] },
+    { a: T.i_screen - 0.1, b: T.s6b, id: 3691, sp: 0.7, z: [[T.i_screen, 1.15, 0.55, 0.15], [T.s6b, 1.25, 0.55, 0.12]] },
+    { a: T.s6b, b: T.s7, id: 3693, sp: 0.15, z: [[T.s6b, 1.0, 0.5, 0.5], [T.s7, 1.15, 0.6, 0.45]] },
+  ];
+  // babak 7
+  T.c_cabut = Wd(5, 'cabut'); T.c_serius = Wd(5, 'serius'); T.c_bawa = Wd(5, 'bawa'); T.c_kalau = Wd(5, 'kalau'); T.c_pening = Wd(5, 'pening'); T.c_mana = Wd(5, 'mana');
+  T.s8 = LS(6) - 0.15;
+  S7 = [
+    { a: T.s7, b: T.c_serius - 0.1, id: 3693, st: 0.2, sp: 0.6, z: [[T.s7, 1.1, 0.6, 0.45], [T.c_cabut, 1.2, 0.6, 0.43]] },
+    { a: T.c_serius - 0.1, b: T.c_kalau - 0.1, id: 3695, sp: 0.6, z: [[T.c_serius, 1.0, 0.5, 0.55], [T.c_kalau, 1.15, 0.45, 0.6]] },
+    { a: T.c_kalau - 0.1, b: T.s8, id: 3693, st: 1.3, sp: -0.3, z: [[T.c_kalau, 1.0, 0.6, 0.45], [T.s8, 1.2, 0.6, 0.42]] },
+  ];
+  // babak 8
+  T.b_buka = Wd(6, 'buka'); T.b_strut = Wd(6, 'strut'); T.b_camber = Wd(6, 'camber'); T.b_so = Wd(6, 'so') - 0.05; T.b_bukan = Wd(6, 'bukannya'); T.b_fungsi = Wd(6, 'memang');
+  T.s9 = LS(7) - 0.15;
+  S8 = [
+    { a: T.s8, b: T.b_camber - 0.1, id: 3698, sp: 0.8, z: [[T.s8, 1.0, 0.5, 0.5], [T.b_strut, 1.05, 0.4, 0.45], [T.b_camber, 1.25, 0.45, 0.5]] },
+    { a: T.b_camber - 0.1, b: T.b_fungsi - 0.1, id: 3699, sp: 0.55, z: [[T.b_camber, 1.0, 0.5, 0.55], [T.b_fungsi, 1.2, 0.5, 0.6]] },
+    { a: T.b_fungsi - 0.1, b: T.s9, id: 3698, st: 1.0, sp: 0.4, z: [[T.b_fungsi, 1.0, 0.5, 0.5], [T.s9, 1.1, 0.45, 0.5]] },
+  ];
+  SCENES.push([T.s5, T.s6, scene5], [T.s6, T.s7, scene6], [T.s7, T.s8, scene7], [T.s8, T.s9, scene8]);
+  const cuts = [...S5, ...S6, ...S7, ...S8].map(x => x.a);
   // SFX: [masa, nama, gain]
   const flipT = [T.kertas + 0.35, T.kertas + 0.95, T.memang, T.memang + 0.55];
   window.SFX = [
@@ -656,9 +860,16 @@ function scheduleScenes() {
     [T.so2 - 0.15, 'swoosh', 0.7], [T.kosong2, 'pop', 0.8], [T.lain, 'pop', 0.6], [T.lain + 0.15, 'pop', 0.6], [T.lain + 0.3, 'pop', 0.6], [T.pandai, 'tap', 0.8],
     [T.jadi - 1.25, 'riser', 0.9], [T.jadi, 'thunder', 0.8], [T.jadi, 'flash', 0.7],
   ];
+  for (const x of cuts) window.SFX.push([x - 0.05, 'whoosh2', 0.45]);
+  window.SFX.push(
+    [T.r_besi, 'hit', 0.7], [T.r_work, 'hit', 0.9], [T.r_nut, 'whoosh2', 0.6], [T.r_nut + 0.1, 'shine', 0.6], [T.r_lain, 'pop', 0.6], [T.r_gt, 'hit', 0.8], [T.r_carbon, 'pop', 0.7],
+    [T.r_besar, 'swoosh', 0.6], [T.r_jemur, 'swish', 0.7], [T.r_baju, 'pop', 0.8],
+    [T.i_bride, 'hit', 0.8], [T.i_driver, 'pop', 0.7], [T.i_pass, 'pop', 0.7], [T.i_momo, 'hit', 0.8], [T.i_radio, 'pop', 0.7], [T.i_screen, 'notif', 0.7], [T.s6b, 'tap', 0.7], [T.i_gelak, 'pop', 0.7],
+    [T.c_cabut, 'hit', 0.9], [T.c_serius, 'swoosh', 0.6], [T.c_bawa, 'pop', 0.7], [T.c_pening, 'glitch', 0.5], [T.c_mana, 'pop', 0.6],
+    [T.b_buka, 'swoosh', 0.6], [T.b_strut, 'hit', 0.8], [T.b_camber, 'hit', 0.8], [T.b_so, 'shutter', 0.8], [T.b_bukan, 'hit', 0.7], [T.b_fungsi, 'shine', 0.7], [T.b_fungsi + 0.2, 'pop', 0.6], [T.b_fungsi + 0.4, 'pop', 0.6]);
   const gdt = (T.so2 - 0.6 - (T.s3b + 0.5)) / 6;
   for (let i = 0; i < 6; i++) window.SFX.push([T.s3b + 0.5 + i * gdt + 0.25, 'tap', 0.7]);
-  SCENES.push([T.s5, DURATION, (c, t) => { studio(c, t); txt(c, 'BAHAGIAN SETERUSNYA', 540, 900, { size: 50, col: GREY }); }]);
+  SCENES.push([T.s9, DURATION, (c, t) => { studio(c, t); txt(c, 'BAHAGIAN SETERUSNYA', 540, 900, { size: 50, col: GREY }); }]);
 }
 function transition(c, t) {   // kilat + glitch antara babak
   for (const [a] of SCENES.slice(1)) {
