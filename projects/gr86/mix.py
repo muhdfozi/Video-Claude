@@ -33,13 +33,18 @@ def main():
         if m > 0: sfx[i:i + m] += a[j0:j0 + m]
     sfx_p = os.path.join(HERE, "build", "sfx_part.wav")
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", sfx_p], input=sfx.tobytes(), check=True)
-    fade = f"afade=t=out:st={max(0, t1 - t0 - 1.2)}:d=1.2" if out.endswith("final.mp4") or t1 > 128 else "anull"
+    fade = f"afade=t=out:st={max(0, t1 - t0 - 1.5)}:d=1.5" if out.endswith("final.mp4") or t1 > 125 else "anull"
+    mute = "1"
+    mp = os.path.join(HERE, "build", "music_mute.json")
+    for a, b in (json.load(open(mp)) if os.path.exists(mp) else []):
+        a, b = a - t0, b - t0
+        mute += f"*(1-min(1,max(0,(t-({a:.3f}))/0.12))*min(1,max(0,(({b:.3f})-t)/0.12)))"
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", vid,
                     "-ss", str(MUSIC_OFF + t0), "-t", str(t1 - t0), "-i", MUSIC,
                     "-i", sfx_p, "-ss", str(t0), "-t", str(t1 - t0), "-i", os.path.join(HERE, "vo", "vo_studio.wav"),
                     "-filter_complex",
                     "[3:a]aformat=channel_layouts=stereo,apad,asplit[vo][key];"
-                    "[1:a]aformat=channel_layouts=stereo,volume=0.30[m];[m][key]sidechaincompress=threshold=0.025:ratio=6:attack=15:release=350[md];"
+                    "[1:a]aformat=channel_layouts=stereo,volume=0.30,volume='" + mute + "':eval=frame[m];[m][key]sidechaincompress=threshold=0.025:ratio=6:attack=15:release=350[md];"
                     "[2:a]volume=0.55[s];[vo][md][s]amix=inputs=3:normalize=0:duration=first," + fade + ",alimiter=limit=0.9,loudnorm=I=-14:TP=-1.5:LRA=11[a]",
                     "-map", "0:v", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "192k", "-t", str(t1 - t0), "-movflags", "+faststart", out], check=True)
     print("->", out)

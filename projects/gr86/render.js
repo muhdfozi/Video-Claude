@@ -40,6 +40,7 @@ function serve() {
   const outDir = path.join(ROOT, PROJ, 'build');
   fs.mkdirSync(outDir, { recursive: true });
   fs.writeFileSync(path.join(outDir, 'sfx.json'), JSON.stringify(await page.evaluate(() => window.SFX || [])));
+  fs.writeFileSync(path.join(outDir, 'music_mute.json'), JSON.stringify(await page.evaluate(() => window.MUSIC_MUTE || [])));
 
   if (mode === 'stills') {
     const sd = path.join(outDir, 'stills'); fs.mkdirSync(sd, { recursive: true });
