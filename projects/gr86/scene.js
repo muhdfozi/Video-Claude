@@ -331,7 +331,7 @@ function captions(c, t) {
   const last = g[g.length - 1];
   if (t > last.e + 0.45) return;
   const words = g.map(w => w.w.replace(/[.,?!]+$/, '').toUpperCase());
-  const size = 76, gap = 22, y = T.capY ? T.capY(t) : 1600;
+  const size = 76, gap = 22, y = T.capY ? T.capY(t) : 1420;
   const widths = words.map(w => tw(c, w, size, 'Mont'));
   const total = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
   let x = W / 2 - total / 2;
