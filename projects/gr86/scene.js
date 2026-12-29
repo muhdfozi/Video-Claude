@@ -308,6 +308,7 @@ function buildCaps() {
     for (const w of ln.words) {
       const s = w.w;
       if (raw.length && /^[.,\-]/.test(s)) { raw[raw.length - 1].w += s; raw[raw.length - 1].e = w.e; continue; }
+      if (/^japan/i.test(s) && raw.length && /^carbon/i.test(raw[raw.length - 1].w)) raw.push({ w: 'Result', t: (raw[raw.length - 1].t + w.t) / 2, e: w.t });
       raw.push({ w: s, t: Math.max(w.t, ln.start - 0.05), e: w.e });
     }
     let cur = [];
@@ -322,7 +323,7 @@ function buildCaps() {
   // tandakan penekanan dari teks timeline (*...*)
   return out;
 }
-const EMPH = /^(gr86|kosong|besi|2|radio|bajet|tunggu|rz|sz|rc|skip|3|subaru|lsd|manual|boxer|2\.4|work|merah|carbon|bride|momo|screen|cabut|strut|camber|kucing|2024|19,000|rm150,000|modal|fungsi|wing|tergelak|jemur)$/i;
+const EMPH = /^(gr86|kosong|besi|2|radio|bajet|tunggu|rz|sz|rc|skip|3|subaru|lsd|manual|boxer|2\.4|work|merah|carbon|bride|momo|screen|cabut|strut|camber|kucing|2024|19,000|rm150,000|modal|fungsi|wing|tergelak|jemur|usik|sama|auto|pandai-pandai|result)$/i;
 function captions(c, t) {
   if (T.noCap && T.noCap(t)) return;
   let g = null;
@@ -335,7 +336,8 @@ function captions(c, t) {
   const widths = words.map(w => tw(c, w, size, 'Mont'));
   const total = widths.reduce((a, b) => a + b, 0) + gap * (words.length - 1);
   let x = W / 2 - total / 2;
-  const age = t - g[0].t, pop = 1 + 0.08 * Math.max(0, 1 - age / 0.12);
+  const fit = Math.min(1, 940 / total);
+  const age = t - g[0].t, pop = (1 + 0.08 * Math.max(0, 1 - age / 0.12)) * fit;
   c.save(); c.translate(W / 2, y); c.scale(pop, pop); c.translate(-W / 2, -y);
   words.forEach((w, i) => {
     const on = g[i].t <= t + 0.02;
@@ -463,6 +465,172 @@ function scene2(c, t) {
   stamp(c, 'SKIP', 790, 560, P(t, T.skip, T.skip + 0.25), { rot: 0.14, size: 80 });
 }
 
+
+// ================================================================ footage
+const FOOTDIR = OW > 720 ? 'build/foot1080' : 'build/foot';
+const IMG = new Map();
+function loadImg(src) {
+  if (IMG.has(src)) return IMG.get(src);
+  const p = new Promise(r => { const im = new Image(); im.onload = () => r(im); im.onerror = () => r(null); im.src = src; });
+  IMG.set(src, p); return p;
+}
+const FOOT = { 3734: { fps: 60, n: 309 }, 3698: { fps: 30, n: 66 } };
+function footFrame(id, tl, speed = 1) {
+  const f = FOOT[id], n = clamp(Math.floor(Math.max(0, tl) * speed * f.fps) + 1, 1, f.n);
+  return loadImg(`${FOOTDIR}/${id}/${String(n).padStart(4, '0')}.jpg`);
+}
+function drawCover(c, im, o = {}) {   // o.s zum, o.cx/o.cy fokus (0..1), o.rot
+  if (!im) return;
+  const iw = im.width, ih = im.height, b = Math.max(W / iw, H / ih) * (o.s || 1);
+  const hw = W / 2 / b, hh = H / 2 / b;
+  const cx = clamp((o.cx ?? 0.5) * iw, hw, iw - hw), cy = clamp((o.cy ?? 0.5) * ih, hh, ih - hh);
+  c.save(); c.translate(W / 2, H / 2); c.rotate(o.rot || 0); c.scale(b, b); c.drawImage(im, -cx, -cy); c.restore();
+}
+function grade(c, a = 0.22) {   // gred filem: gelap sedikit atas & bawah
+  const g = c.createLinearGradient(0, 0, 0, H);
+  g.addColorStop(0, `rgba(0,0,0,${a + 0.25})`); g.addColorStop(0.35, `rgba(0,0,0,${a * 0.3})`); g.addColorStop(0.7, `rgba(0,0,0,${a * 0.3})`); g.addColorStop(1, `rgba(0,0,0,${a + 0.3})`);
+  c.fillStyle = g; c.fillRect(0, 0, W, H);
+}
+function boxerIcon(c, x, y, s, t) {   // dua omboh bertentangan
+  if (s <= 0.01) return;
+  c.save(); c.translate(x, y); c.scale(s, s);
+  c.shadowColor = 'rgba(0,0,0,0.6)'; c.shadowBlur = 20;
+  c.fillStyle = 'rgba(10,11,14,0.75)'; rr(c, -300, -80, 600, 160, 24); c.fill(); c.shadowColor = 'transparent';
+  const a = t * 14, off = Math.cos(a) * 24;
+  c.strokeStyle = '#cfd2d8'; c.lineWidth = 6; rr(c, -270, -42, 180, 84, 10); c.stroke(); rr(c, 90, -42, 180, 84, 10); c.stroke();
+  c.fillStyle = RED; rr(c, -210 + off, -34, 64, 68, 8); c.fill(); rr(c, 146 - off, -34, 64, 68, 8); c.fill();
+  c.strokeStyle = '#9aa0a8'; c.lineWidth = 9; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(-146 + off, 0); c.lineTo(Math.cos(a) * 20, Math.sin(a) * 20); c.lineTo(146 - off, 0); c.stroke();
+  c.fillStyle = '#e8e8e8'; c.beginPath(); c.arc(0, 0, 16, 0, 7); c.fill();
+  c.restore();
+}
+
+// ================================================================ BABAK 3 — enjin (IMG_3697 pegun)
+async function scene3(c, t) {
+  const im = await loadImg(`${FOOTDIR}/../foot/3697hi.jpg`);
+  let o;
+  if (t < T.boxer - 0.1) { const k = P(t, T.s3, T.boxer - 0.1); o = { s: lerp(1.03, 1.2, ease(k)), cx: 0.5, cy: lerp(0.64, 0.56, k) }; }
+  else if (t < T.subaru - 0.1) { const z = out5(P(t, T.boxer - 0.1, T.boxer + 0.12)), k = P(t, T.boxer, T.subaru); o = { s: lerp(1.2, 2.4, z) + 0.12 * k, cx: lerp(0.5, 0.55, z), cy: lerp(0.56, 0.49, z) }; }
+  else { const k = P(t, T.subaru - 0.1, T.s3b); o = { s: lerp(1.55, 1.75, k), cx: lerp(0.38, 0.6, k), cy: 0.7 }; }
+  drawCover(c, im, o);
+  grade(c, 0.2);
+  // label
+  const kU = life(t, T.usik, T.sama - 0.15, 0.3, 0.2);
+  if (kU > 0) chip(c, 'ENJIN TAK DIUSIK', 540, 330, { sc: kU, size: 54, bg: WHITE, fg: INK, rot: -0.02 });
+  const kS = life(t, T.sama, T.boxer - 0.2, 0.35, 0.2);
+  if (kS > 0) {
+    c.save(); c.translate(540, 330); c.scale(kS, kS);
+    txt(c, 'RC', -230, 0, { size: 150, col: RED }); txt(c, '=', 0, 0, { size: 130 }); txt(c, 'RZ', 230, 0, { size: 150 });
+    txt(c, 'ENJIN SAMA', 0, 120, { size: 44, font: 'F1', col: WHITE, track: 6 });
+    c.restore();
+  }
+  const kB = life(t, T.boxer, T.subaru - 0.2, 0.35, 0.2);
+  if (kB > 0) {
+    c.save(); c.translate(540, 330); c.scale(kB, kB);
+    txt(c, '2.4L', 0, -20, { size: 190, col: WHITE });
+    txt(c, 'BOXER', 0, 120, { size: 70, font: 'F1', col: RED, track: 14 });
+    c.restore();
+    boxerIcon(c, 540, 1150, kB * 0.9, t);
+  }
+  const kT = life(t, T.subaru - 0.25, T.s3b - 0.2, 0.35, 0.2), kT2 = life(t, T.subaru, T.s3b - 0.2, 0.35, 0.2);
+  if (kT > 0) {
+    chip(c, 'TOYOTA', 330, 330, { sc: kT, size: 64, bg: WHITE, fg: INK, rot: -0.03 });
+    txt(c, '×', 540, 335, { size: 90 * kT2 });
+    chip(c, 'SUBARU', 760, 330, { sc: kT2, size: 64, bg: '#1d4fa3', rot: 0.03 });
+  }
+  const kL = life(t, T.lsd, T.s3b - 0.2, 0.35, 0.2);
+  if (kL > 0) {
+    chip(c, 'LSD  \u2713', 540, 520, { sc: kL, size: 80, bg: RED });
+    txt(c, 'LIMITED SLIP DIFFERENTIAL', 540, 625, { size: 32 * kL, font: 'F1', track: 4 });
+  }
+}
+
+// ================================================================ BABAK 3b — manual sahaja (gate 6-speed)
+const GATE = { 1: [380, 760], 2: [380, 1040], 3: [540, 760], 4: [540, 1040], 5: [700, 760], 6: [700, 1040], R: [860, 760] };
+function scene3b(c, t) {
+  studio(c, t, { horizon: 2400 });
+  const t0 = T.s3b;
+  // gate
+  c.save(); c.globalAlpha = out3(P(t, t0, t0 + 0.4));
+  c.strokeStyle = '#2b2e35'; c.lineWidth = 46; c.lineCap = 'round';
+  c.beginPath(); c.moveTo(380, 900); c.lineTo(860, 900);
+  for (const x of [380, 540, 700]) { c.moveTo(x, 760); c.lineTo(x, 1040); }
+  c.moveTo(860, 760); c.lineTo(860, 900); c.stroke();
+  c.strokeStyle = '#3c4049'; c.lineWidth = 3; c.stroke();
+  for (const [g, [x, y]] of Object.entries(GATE)) txt(c, g, x, y + (y < 900 ? -80 : 80), { size: 54, font: 'F1', col: g === 'R' ? GREY : WHITE });
+  c.restore();
+  // tombol bergerak 1->6
+  const seq = ['N', 1, 2, 3, 4, 5, 6], dt = (T.so2 - 0.6 - (t0 + 0.5)) / 6;
+  const pos = g => g === 'N' ? [540, 900] : GATE[g];
+  let i = clamp(Math.floor((t - t0 - 0.5) / dt), 0, 5), k = inOut(P(t, t0 + 0.5 + i * dt, t0 + 0.5 + i * dt + Math.min(0.35, dt * 0.8)));
+  const a = pos(seq[i]), b = pos(seq[i + 1]);
+  // laluan: tengah dulu kemudian menegak
+  const midY = 900, ax = a[0], ay = a[1], bx = b[0], by = b[1];
+  let kx, ky;
+  if (k < 0.33) { kx = ax; ky = lerp(ay, midY, k / 0.33); } else if (k < 0.66) { kx = lerp(ax, bx, (k - 0.33) / 0.33); ky = midY; } else { kx = bx; ky = lerp(midY, by, (k - 0.66) / 0.34); }
+  const kg = c.createRadialGradient(kx - 20, ky - 24, 6, kx, ky, 74); kg.addColorStop(0, '#4b4e56'); kg.addColorStop(1, '#0d0e11');
+  c.save(); c.shadowColor = 'rgba(0,0,0,0.7)'; c.shadowBlur = 30; c.shadowOffsetY = 14;
+  c.fillStyle = kg; c.beginPath(); c.arc(kx, ky, 72, 0, 7); c.fill(); c.restore();
+  c.strokeStyle = RED; c.lineWidth = 5; c.beginPath(); c.arc(kx, ky, 60, 0, 7); c.stroke();
+  txt(c, String(seq[Math.min(6, i + (k > 0.5 ? 1 : 0))]).replace('N', 'N'), kx, ky + 3, { size: 50, font: 'F1', shadow: false });
+  // teks
+  const kM = back(P(t, t0 + 0.05, t0 + 0.45));
+  c.save(); c.translate(540, 360); c.scale(kM, kM); txt(c, 'MANUAL', 0, 0, { size: 130 }); c.restore();
+  const kA = life(t, T.auto, T.so2, 0.3, 0.2);
+  if (kA > 0) {
+    c.save(); c.translate(540, 1240); c.scale(kA, kA);
+    chip(c, 'AUTO', 0, 0, { size: 70, bg: '#2a2d33', fg: '#c8ccd2' });
+    c.strokeStyle = RED; c.lineWidth = 14; c.lineCap = 'round'; const q = P(t, T.auto + 0.1, T.auto + 0.35);
+    c.beginPath(); c.moveTo(-150, -50); c.lineTo(-150 + 300 * q, -50 + 100 * q); c.stroke();
+    c.restore();
+  }
+  stamp(c, 'MANUAL SAHAJA', 540, 560, P(t, T.manual2, T.manual2 + 0.25), { size: 64, rot: -0.06 });
+}
+
+// ================================================================ BABAK 3c — kereta kosong, "pandai-pandai korang"
+function dashed(c, f) { c.save(); c.setLineDash([16, 14]); c.lineDashOffset = -performance.now() * 0; c.strokeStyle = 'rgba(255,255,255,0.85)'; c.lineWidth = 5; f(c); c.stroke(); c.restore(); }
+function scene3c(c, t) {
+  studio(c, t, { horizon: 1250 });
+  const t0 = T.so2 - 0.15, kin = out3(P(t, t0, t0 + 0.7));
+  const push = inOut(P(t, T.andthen, T.jadi)) * 0.25;
+  c.save(); c.translate(540, 1000); c.scale(1 + push, 1 + push); c.translate(-540, -1000);
+  const x = lerp(1400, 540, kin), y = 1250, s = 1.0;
+  carWithReflection(c, x, y, s, { wheel: 'steel', spin: -(1 - kin) * 10, tag: 1, tagT: 3 });
+  // rangka putus-putus barang yang belum ada
+  const kg = P(t, T.lain, T.lain + 0.5);
+  if (kg > 0) {
+    c.save(); c.globalAlpha = kg; c.translate(x, y); c.scale(s, s);
+    dashed(c, cc => { cc.beginPath(); cc.moveTo(-470, -312); cc.quadraticCurveTo(-370, -336, -262, -318); cc.lineTo(-262, -300); cc.quadraticCurveTo(-370, -310, -472, -296); cc.closePath(); cc.moveTo(-380, -205); cc.lineTo(-365, -300); cc.moveTo(-300, -225); cc.lineTo(-315, -300); });
+    for (const wx of [-WB, WB]) dashed(c, cc => { cc.beginPath(); cc.arc(wx, -WR, 56, 0, 7); });
+    c.restore();
+    for (const [qx, qy, d] of [[x - 365 * s, y - 380, 0], [x - WB * s, y - 230, 0.15], [x + WB * s, y - 230, 0.3]]) {
+      const kq = back(P(t, T.lain + d, T.lain + d + 0.35));
+      txt(c, '?', qx, qy + Math.sin(t * 4 + d * 9) * 8, { size: 90 * kq, col: RED });
+    }
+  }
+  c.restore();
+  const kK = life(t, T.kosong2, T.andthen, 0.35, 0.2);
+  if (kK > 0) { c.save(); c.translate(540, 420); c.scale(kK, kK); txt(c, 'KERETA', 0, -60, { size: 96 }); txt(c, 'KOSONG', 0, 60, { size: 120, col: RED }); c.restore(); }
+  const kP = life(t, T.pandai, T.andthen, 0.35, 0.2);
+  if (kP > 0) chip(c, 'PANDAI-PANDAI KORANG', 540, 640, { sc: kP, size: 50, bg: WHITE, fg: INK, rot: 0.02 });
+}
+
+// ================================================================ BABAK 4 — tangan (IMG_3734) buka kereta sebenar
+async function scene4(c, t) {
+  const tl = t - (T.jadi - 0.15);
+  const im = await footFrame(3734, tl, 1);
+  drawCover(c, im, { s: 1.06 - 0.04 * P(t, T.jadi, T.s5) });
+  grade(c, 0.12);
+  const rev = out3(P(t, T.jadi - 0.05, T.jadi + 0.45));
+  if (rev < 1) {   // kereta vektor masih kelihatan di luar bulatan yang membesar dari hujung jari
+    c.save(); c.beginPath(); c.rect(0, 0, W, H); c.arc(0.44 * W, 0.64 * H, rev * 2300, 0, 7, true); c.clip('evenodd');
+    scene3c(c, t);
+    c.restore();
+    c.save(); c.strokeStyle = `rgba(255,255,255,${1 - rev})`; c.lineWidth = 18; c.beginPath(); c.arc(0.44 * W, 0.64 * H, rev * 2300, 0, 7); c.stroke(); c.restore();
+  }
+  flash(c, t, T.jadi + 0.02, 0.35);
+}
+
 // ================================================================ jadual babak
 const SCENES = [];
 function scheduleScenes() {
@@ -471,16 +639,26 @@ function scheduleScenes() {
   T.s1end = LS(1) - 0.15; T.s2 = T.s1end;
   T.rz = Wd(1, 'rz'); T.sz = Wd(1, 'sz'); T.rc = Wd(1, 'rc'); T.kertas = Wd(1, 'atas'); T.memang = Wd(1, 'memang'); T.skip = Wd(1, 'skip');
   T.s3 = LS(2) - 0.15;
-  SCENES.push([0, T.s2, scene1], [T.s2, T.s3, scene2]);
+  T.usik = Wd(2, 'usik'); T.sama = Wd(2, 'sama'); T.boxer = Wd(2, '2'); T.subaru = Wd(2, 'buat'); T.lsd = Wd(2, 'lsd');
+  T.s3b = Wd(2, 'manual') - 0.15; T.auto = Wd(2, 'auto'); T.manual2 = Wd(2, 'manual', 1); T.so2 = Wd(2, 'basically') - 0.1;
+  T.kosong2 = Wd(2, 'kosong'); T.lain = Wd(2, 'yang', 2); T.pandai = Wd(2, 'pandai');
+  T.andthen = Wd(3, 'and'); T.jadi = Wd(3, 'jadilah'); T.s5 = Wd(3, 'rim') - 0.15;
+  SCENES.push([0, T.s2, scene1], [T.s2, T.s3, scene2], [T.s3, T.s3b, scene3], [T.s3b, T.so2 - 0.15, scene3b], [T.so2 - 0.15, T.jadi - 0.15, scene3c], [T.jadi - 0.15, T.s5, scene4]);
   // SFX: [masa, nama, gain]
   const flipT = [T.kertas + 0.35, T.kertas + 0.95, T.memang, T.memang + 0.55];
   window.SFX = [
     [0.0, 'flashwhoosh', 0.9], [0.95, 'swoosh', 0.5], [T.kosong, 'pop', 0.9], [T.rim - 0.15, 'whoosh2', 0.7], [T.besi, 'click', 0.8],
     [T.spk, 'pop', 0.8], [T.dua, 'pop', 0.8], [T.radio, 'pop', 0.8], [T.takada, 'hit', 0.8], [T.bajet, 'swish', 0.7], [T.tunggu, 'tap', 0.8],
     [T.s2 - 0.05, 'glitch', 0.7], [T.s2, 'flash', 0.6], [T.rz, 'swoosh', 0.6], [T.sz, 'swoosh', 0.6], [T.rc, 'swoosh', 0.6],
-    [T.kertas - 0.2, 'whoosh2', 0.6], ...flipT.map(x => [x, 'click', 0.8]), [T.skip, 'hit', 1.0], [T.s3 - 0.05, 'glitch', 0.7],
+    [T.kertas - 0.2, 'whoosh2', 0.6], ...flipT.map(x => [x, 'click', 0.8]), [T.skip, 'hit', 1.0], [T.s3 - 0.05, 'glitch', 0.7], [T.s3, 'shutter', 0.6],
+    [T.usik, 'pop', 0.8], [T.sama, 'swoosh', 0.6], [T.boxer - 0.1, 'whoosh2', 0.7], [T.boxer, 'hit', 0.8], [T.subaru - 0.25, 'pop', 0.8], [T.subaru, 'pop', 0.8],
+    [T.lsd, 'click', 0.9], [T.s3b - 0.05, 'glitch', 0.6], [T.s3b, 'flash', 0.5], [T.auto, 'hit', 0.8], [T.manual2, 'hit', 1.0],
+    [T.so2 - 0.15, 'swoosh', 0.7], [T.kosong2, 'pop', 0.8], [T.lain, 'pop', 0.6], [T.lain + 0.15, 'pop', 0.6], [T.lain + 0.3, 'pop', 0.6], [T.pandai, 'tap', 0.8],
+    [T.jadi - 1.25, 'riser', 0.9], [T.jadi, 'thunder', 0.8], [T.jadi, 'flash', 0.7],
   ];
-  SCENES.push([T.s3, DURATION, (c, t) => { studio(c, t); txt(c, 'BAHAGIAN SETERUSNYA', 540, 900, { size: 50, col: GREY }); }]);
+  const gdt = (T.so2 - 0.6 - (T.s3b + 0.5)) / 6;
+  for (let i = 0; i < 6; i++) window.SFX.push([T.s3b + 0.5 + i * gdt + 0.25, 'tap', 0.7]);
+  SCENES.push([T.s5, DURATION, (c, t) => { studio(c, t); txt(c, 'BAHAGIAN SETERUSNYA', 540, 900, { size: 50, col: GREY }); }]);
 }
 function transition(c, t) {   // kilat + glitch antara babak
   for (const [a] of SCENES.slice(1)) {
@@ -497,7 +675,7 @@ window.renderFrame = async t => {
   const dt = t - sc[0], whip = sc[0] > 0 && dt < 0.22 ? (1 - dt / 0.22) : 0;
   ctx.save();
   if (whip > 0) { ctx.translate(540, 960); ctx.scale(1 + whip * 0.12, 1 + whip * 0.12); ctx.translate(-540 + whip * 60, -960); }
-  sc[2](ctx, t);
+  await sc[2](ctx, t);
   ctx.restore();
   transition(ctx, t);
   vignette(ctx);
