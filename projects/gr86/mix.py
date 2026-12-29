@@ -25,7 +25,7 @@ def main():
     vid = sys.argv[4] if len(sys.argv) > 4 else os.path.join(HERE, "build", "part_video.mp4")
     n = int((t1 - t0) * SR)
     sfx = np.zeros((n, 2), np.float32)
-    for t, k, g in json.load(open(os.path.join(HERE, "build", "sfx.json"))):
+    for t, k, g in json.load(open(os.environ.get("SFXJSON") or os.path.join(HERE, "build", "sfx.json"))):
         if k not in SFX or t < t0 - 2 or t > t1: continue
         a = dec(os.path.join(SFXDIR, SFX[k])) * g
         i = int((t - t0) * SR); j0 = max(0, -i); i = max(0, i)
@@ -35,7 +35,7 @@ def main():
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "f32le", "-ar", str(SR), "-ac", "2", "-i", "-", sfx_p], input=sfx.tobytes(), check=True)
     fade = f"afade=t=out:st={max(0, t1 - t0 - 1.5)}:d=1.5" if out.endswith("final.mp4") or t1 > 125 else "anull"
     mute = "1"
-    mp = os.path.join(HERE, "build", "music_mute.json")
+    mp = os.environ.get("MUTEJSON") or os.path.join(HERE, "build", "music_mute.json")
     for a, b in (json.load(open(mp)) if os.path.exists(mp) else []):
         a, b = a - t0, b - t0
         mute += f"*(1-min(1,max(0,(t-({a:.3f}))/0.12))*min(1,max(0,(({b:.3f})-t)/0.12)))"
