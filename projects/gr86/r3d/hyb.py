@@ -1,0 +1,272 @@
+"""Komposit HIBRID: footage sebenar GR86 (build/foot1080) + syot 3D + overlay 3D lutsinar yang dijejak (tracked) atas footage.
+Gaya Ricks: potong 1–2 s, tolak-masuk perlahan, whip blur, gegar, kapsyen satu perkataan.
+  python3 hyb.py <2|3> <out_video.mp4>"""
+import sys, os, json, subprocess
+import numpy as np, cv2
+from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
+
+HERE = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(HERE, '..', 'build')
+FPS, W, H = 24, 720, 1280
+FONT = ImageFont.truetype(os.path.join(B, 'fonts', 'montserrat-latin-800-normal.ttf'), 54)
+CAP_Y = round(1420 / 1920 * H)
+FOOTFPS = {3734: 60, 3698: 30, 3680: 60, 3681: 60, 3682: 60, 3670: 60, 3671: 60, 3689: 60, 3687: 30, 3691: 30, 3692: 60,
+           3693: 30, 3695: 60, 3699: 30, 3696: 60, 3668: 60, 3673: 60, 3690: 30, 3685: 60}
+
+
+def R3(d, sid, skip=0): return dict(kind='3d', dir=os.path.join(B, 'r3d', d, sid), skip=skip)
+def FT(clip, st=0.0, sp=0.8, z=None, **kw): return dict(kind='foot', clip=clip, st=st, sp=sp, z=z, **kw)
+
+
+# ------------------------------------------------------------------ garis masa (s global)
+PARTS = {
+    2: [
+        (24.35, 25.85, R3('fr2', 'B2S01')),
+        (25.85, 28.05, FT('3697hi', z=[(25.85, 1.05, 0.5, 0.6), (28.05, 1.3, 0.5, 0.52)], whip=True)),
+        (28.05, 29.85, R3('fr2', 'B2S03')),
+        (29.85, 31.30, R3('fr2', 'B2S04')),
+        (31.30, 33.10, R3('fr2', 'B2S05', ), ),
+        (33.10, 34.35, R3('fr2', 'B2S06')),
+        (34.35, 35.95, FT(3691, 0.0, 0.9, z=[(34.35, 1.45, 0.3, 0.76), (35.95, 1.65, 0.3, 0.78)], whip=True)),
+        (35.95, 37.85, R3('fr2', 'B2S08')),
+        (37.85, 39.20, FT(3692, 0.3, 0.8, z=[(37.85, 1.7, 0.2, 0.8), (39.20, 1.95, 0.22, 0.82)])),
+        (39.20, 41.65, R3('fr2', 'B2S10')),
+        (41.65, 43.95, R3('fr2', 'B2S11')),
+        (43.95, 45.20, R3('fr2', 'B2S12')),
+        (45.20, 46.53, FT(3668, 0.6, 0.7, z=[(45.20, 1.35, 0.5, 0.55), (45.7, 1.08, 0.5, 0.55), (46.53, 1.02, 0.5, 0.55)], flash=True, shake=True)),
+    ],
+    3: [
+        (46.53, 47.95, R3('fr3', 'B3S01')),
+        (47.95, 49.30, FT(3680, 0.2, 0.7, z=[(47.95, 1.05, 0.45, 0.62), (49.30, 1.18, 0.42, 0.66)], whip=True)),
+        (49.30, 50.40, FT(3681, 0.0, 0.6, z=[(49.30, 1.0, 0.5, 0.5), (50.40, 1.1, 0.5, 0.5)])),
+        (50.40, 51.85, FT(3681, 0.7, 0.45, z=[(50.40, 1.12, 0.5, 0.48), (50.60, 1.12, 0.5, 0.48), (50.78, 1.95, 0.47, 0.47, 'snap'), (51.85, 2.1, 0.47, 0.47)])),
+        (51.85, 52.95, R3('fr3', 'B3S04')),
+        (52.95, 54.20, FT(3734, 1.6, 0.8, z=[(52.95, 1.05, 0.5, 0.45), (54.20, 1.15, 0.5, 0.4)], whip=True)),
+        (54.20, 55.10, FT(3671, 0.0, 0.8, z=[(54.20, 1.3, 0.5, 0.35), (54.45, 1.05, 0.5, 0.4), (55.10, 1.1, 0.5, 0.38)], shake=True)),
+        (55.10, 57.30, FT(3682, 0.0, 0.7, z=[(55.10, 1.05, 0.5, 0.4), (57.30, 1.25, 0.45, 0.3)])),
+        (57.30, 58.85, FT(3671, 1.1, 0.5, z=[(57.30, 1.0, 0.5, 0.5), (58.85, 1.06, 0.5, 0.5)],
+                          ov=dict(kind='abang', at=(0.80, 0.93), h=360, t0=57.30))),
+        (58.85, 61.20, FT(3670, 0.0, 0.55, z=[(58.85, 1.0, 0.5, 0.45), (61.20, 1.08, 0.5, 0.42)],
+                          ov=dict(kind='shirts', pts=[(0.20, 0.478), (0.45, 0.426), (0.70, 0.376)], sc=[1.3, 1.2, 1.1], t0=59.3))),
+        (61.20, 63.05, FT(3687, 0.0, 0.9, z=[(61.20, 1.0, 0.5, 0.5), (63.05, 1.18, 0.55, 0.45)], whip=True)),
+        (63.05, 64.80, FT(3689, 0.0, 0.8, z=[(63.05, 1.0, 0.5, 0.5), (64.07, 1.02, 0.5, 0.5), (64.23, 1.35, 0.3, 0.22, 'snap'), (64.80, 1.4, 0.3, 0.22)])),
+        (64.80, 66.10, FT(3689, 1.0, 0.5, z=[(64.80, 1.05, 0.5, 0.55), (66.10, 1.12, 0.45, 0.55)], ov=dict(kind='tick', at=(0.5, 0.36), t0=65.37))),
+        (66.10, 68.30, R3('fr3', 'B3S12')),
+        (68.30, 69.30, FT(3687, 1.0, 0.6, z=[(68.30, 1.55, 0.57, 0.3), (69.30, 1.8, 0.57, 0.3)], whip=True)),
+        (69.30, 71.25, R3('fr3', 'B3S14')),
+        (71.25, 74.10, FT(3692, 0.0, 0.6, z=[(71.25, 1.25, 0.42, 0.44), (74.10, 1.5, 0.42, 0.44)], flash=True,
+                          ov=dict(kind='ripple', at=(0.42, 0.42), t0=72.73))),
+    ],
+}
+
+# ------------------------------------------------------------------ kapsyen
+L = json.load(open(os.path.join(HERE, '..', 'vo_timing.json')))['lines']
+words = []
+for ln in L:
+    for w in ln['words']:
+        if words and w['w'][:1] in '.-' and len(w['w']) > 1: words[-1] = (words[-1][0], words[-1][1] + w['w'])
+        else: words.append((max(0.0, w['t']), w['w']))
+GAPS = [(L[i]['end'] + 0.15, L[i + 1]['words'][0]['t'] - 0.02) for i in range(len(L) - 1)]
+
+
+def word_at(t):
+    cur = None
+    for t0, w in words:
+        if t >= t0: cur = w
+    if any(a < t < b for a, b in GAPS): return None
+    return cur
+
+
+def caption(img, txt):
+    sh = Image.new('L', img.size, 0); ds = ImageDraw.Draw(sh)
+    ds.text((W / 2 + 2, CAP_Y + 4), txt, font=FONT, fill=200, anchor='mm', stroke_width=6, stroke_fill=200)
+    sh = sh.filter(ImageFilter.GaussianBlur(6))
+    img.paste(Image.new('RGB', img.size, (0, 0, 0)), (0, 0), sh.point(lambda v: int(v * 0.75)))
+    ImageDraw.Draw(img).text((W / 2, CAP_Y), txt, font=FONT, fill=(255, 255, 255), anchor='mm', stroke_width=2, stroke_fill=(20, 20, 20))
+    return img
+
+
+def hblur(a, r):
+    k = int(r)
+    if k < 2: return a
+    c = np.cumsum(np.pad(a.astype(np.float32), ((0, 0), (k, k), (0, 0)), mode='edge'), axis=1)
+    return ((c[:, 2 * k:] - c[:, :-2 * k]) / (2 * k)).astype(np.uint8)[:, :a.shape[1]]
+
+
+yy, xx = np.mgrid[0:H, 0:W]
+VIG = (1 - 0.28 * (((xx - W / 2) / (W / 2)) ** 2 + ((yy - H / 2) / (H / 2)) ** 2) ** 1.4).clip(0.55, 1)[..., None].astype(np.float32)
+
+
+def ease(x): x = min(1, max(0, x)); return x * x * (3 - 2 * x)
+
+
+def zoom_at(z, t):
+    if t <= z[0][0]: return z[0][1:4]
+    for k0, k1 in zip(z, z[1:]):
+        if k0[0] <= t <= k1[0]:
+            if len(k1) > 4 and k1[4] == 'snap' and t < k1[0] - 0.16: return k0[1:4]
+            a = (t - k0[0]) / (k1[0] - k0[0]) if len(k1) <= 4 else min(1, (t - (k1[0] - 0.16)) / 0.16)
+            a = ease(a); return tuple(k0[i] + (k1[i] - k0[i]) * a for i in (1, 2, 3))
+    return z[-1][1:4]
+
+
+# ------------------------------------------------------------------ footage
+_cache = {}
+
+
+def src_frame(seg, tl):
+    c = seg['clip']
+    if c == '3697hi':
+        if c not in _cache: _cache[c] = Image.open(os.path.join(B, 'foot', '3697hi.jpg')).convert('RGB')
+        return _cache[c], 0
+    d = os.path.join(B, 'foot1080', str(c)); n = len(os.listdir(d))
+    i = int(np.clip(int((seg['st'] + tl * seg['sp']) * FOOTFPS[c]) + 1, 1, n))
+    return Image.open(os.path.join(d, f'{i:04d}.jpg')).convert('RGB'), i
+
+
+def window(im, s, cx, cy):
+    iw, ih = im.size; ww, wh = iw / s, ih / s
+    x0 = min(max(cx * iw - ww / 2, 0), iw - ww); y0 = min(max(cy * ih - wh / 2, 0), ih - wh)
+    return x0, y0, ww, wh
+
+
+def track(seg, a, b):
+    """Anjakan kumulatif (px sumber) setiap frame output, dari phase-correlation frame footage."""
+    shifts, prev, acc = [], None, np.zeros(2)
+    n = round(b * FPS) - round(a * FPS)
+    for k in range(n):
+        im, _ = src_frame(seg, k / FPS)
+        g = np.asarray(im.convert('L').resize((im.width // 4, im.height // 4)), np.float32)
+        if prev is not None:
+            (dx, dy), _ = cv2.phaseCorrelate(prev, g); acc = acc + np.array([dx, dy]) * 4
+        prev = g; shifts.append(acc.copy())
+    return shifts
+
+
+def grade_foot(im):
+    im = ImageEnhance.Contrast(im).enhance(1.08); im = ImageEnhance.Color(im).enhance(1.12)
+    return im
+
+
+# ------------------------------------------------------------------ overlay
+def sprite_abang(k):
+    d = os.path.join(B, 'r3d', 'ov', 'B3O_ABANG'); fs = sorted(os.listdir(d))
+    im = Image.open(os.path.join(d, fs[min(k, len(fs) - 1)])).convert('RGBA')
+    return im, (175 / 360 * im.width, 518 / 640 * im.height), 350 / 640 * im.height   # titik kaki, tinggi watak (px png)
+
+
+PEG_Y = 536
+
+
+def sprite_shirt(k, i):
+    d = os.path.join(B, 'r3d', 'ov', 'B3O_SHIRTS'); fs = sorted(os.listdir(d))
+    im = Image.open(os.path.join(d, fs[min(k, len(fs) - 1)])).convert('RGBA')
+    cx = 360 + (i - 1) * 238
+    return im.crop((cx - 115, 530, cx + 115, 780)), (115, PEG_Y - 530)
+
+
+def draw_tick(img, x, y, k):
+    if k <= 0: return
+    s = 1.25 * k if k < 0.6 else 1.25 - 0.25 * min(1, (k - 0.6) / 0.4)
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    pts = [(x - 70 * s, y), (x - 20 * s, y + 50 * s), (x + 80 * s, y - 60 * s)]
+    d.line(pts, fill=(0, 0, 0, 120), width=int(44 * s), joint='curve')
+    lay = lay.filter(ImageFilter.GaussianBlur(8)); d = ImageDraw.Draw(lay)
+    d.line(pts, fill=(255, 255, 255, 255), width=int(40 * s), joint='curve')
+    d.line(pts, fill=(40, 200, 90, 255), width=int(26 * s), joint='curve')
+    img.paste(lay, (0, 0), lay)
+
+
+def draw_ripple(img, x, y, dt):
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    for j in range(3):
+        u = dt - j * 0.12
+        if 0 <= u < 0.6:
+            r = 20 + 260 * u; a = int(255 * (1 - u / 0.6))
+            d.ellipse((x - r, y - r, x + r, y + r), outline=(220, 240, 255, a), width=6)
+    if 0 <= dt < 0.25:
+        d.ellipse((x - 26, y - 26, x + 26, y + 26), fill=(255, 255, 255, int(220 * (1 - dt / 0.25))))
+    lay = lay.filter(ImageFilter.GaussianBlur(1.2)); img.paste(lay, (0, 0), lay)
+
+
+def overlay(img, seg, ov, t, k, win, shift, im_src):
+    x0, y0, ww, wh = win; sc = W / ww
+    def to_out(nx, ny):
+        return ((nx * im_src.width + shift[0] - x0) * sc, (ny * im_src.height + shift[1] - y0) * sc)
+    if ov['kind'] == 'abang':
+        f = max(0, int((t - ov['t0']) * FPS)); sp, foot, hpx = sprite_abang(f)
+        s = ov['h'] / hpx * (sc / (W / im_src.width))
+        sp = sp.resize((int(sp.width * s), int(sp.height * s)), Image.LANCZOS)
+        fx, fy = to_out(*ov['at'])
+        img.paste(sp, (int(fx - foot[0] * s), int(fy - foot[1] * s)), sp)
+    elif ov['kind'] == 'shirts':
+        if t > ov['t0'] - 0.1:
+            pts = [to_out(*p) for p in ov['pts']]
+            a, b = pts[0], pts[-1]; ext = 0.35
+            p0 = (a[0] - (b[0] - a[0]) * ext, a[1] - (b[1] - a[1]) * ext); p1 = (b[0] + (b[0] - a[0]) * ext, b[1] + (b[1] - a[1]) * ext)
+            ImageDraw.Draw(img).line([p0] + pts + [p1], fill=(235, 235, 230), width=3)
+        for i, (p, s0) in enumerate(zip(ov['pts'], ov['sc'])):
+            td = t - (ov['t0'] + i * 0.18)
+            if td < 0: continue
+            drop = (1 - ease(min(1, td / 0.22))) * -420 + (14 * np.sin(td * 25) * np.exp(-td * 6) if td > 0.22 else 0)
+            f = int((t - ov['t0']) * FPS); sp, (ax, ay) = sprite_shirt(f, i)
+            s = s0 * 0.9 * (sc / (W / im_src.width))
+            sp = sp.resize((int(sp.width * s), int(sp.height * s)), Image.LANCZOS)
+            px, py = to_out(*p)
+            img.paste(sp, (int(px - ax * s), int(py - ay * s + drop)), sp)
+    elif ov['kind'] == 'tick':
+        x, y = to_out(*ov['at']); draw_tick(img, x, y, min(1, max(0, (t - ov['t0']) / 0.25)))
+    elif ov['kind'] == 'ripple':
+        x, y = to_out(*ov['at']); draw_ripple(img, x, y, t - ov['t0'])
+        if t > ov['t0'] - 0.35:   # hujung jari 3D (kartun) masuk dari kanan bawah
+            u = ease(min(1, (t - (ov['t0'] - 0.35)) / 0.35)) - 0.6 * ease(max(0, (t - ov['t0'] - 0.25) / 0.4))
+            fx, fy = x + (1 - u) * 420, y + (1 - u) * 520
+            d = ImageDraw.Draw(img)
+            d.line((fx + 10, fy + 10, fx + 260, fy + 420), fill=(12, 12, 14), width=34)
+            d.ellipse((fx - 30, fy - 30, fx + 30, fy + 30), fill=(12, 12, 14))
+            d.ellipse((fx - 16, fy - 22, fx - 4, fy - 10), fill=(90, 90, 96))
+
+
+# ------------------------------------------------------------------ utama
+def main():
+    part, out = int(sys.argv[1]), sys.argv[2]
+    segs = PARTS[part]; T0, T1 = segs[0][0], segs[-1][1]
+    ff = subprocess.Popen(['ffmpeg', '-v', 'error', '-y', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-s', f'{W}x{H}', '-r', str(FPS), '-i', '-',
+                           '-c:v', 'libx264', '-crf', '19', '-preset', 'medium', '-pix_fmt', 'yuv420p', out], stdin=subprocess.PIPE)
+    g = round(T0 * FPS)
+    for si, (a, b, seg) in enumerate(segs):
+        n = round(b * FPS) - round(a * FPS)
+        nxt = segs[si + 1][2] if si + 1 < len(segs) else {}
+        shifts = track(seg, a, b) if seg['kind'] == 'foot' and seg.get('ov') else None
+        for k in range(n):
+            t = (g + k) / FPS
+            if seg['kind'] == '3d':
+                fs = sorted(os.listdir(seg['dir']))
+                im = Image.open(os.path.join(seg['dir'], fs[min(len(fs) - 1, k + seg['skip'])])).convert('RGB').resize((W, H), Image.LANCZOS)
+                im = im.filter(ImageFilter.UnsharpMask(1.2, 60, 2))
+            else:
+                src, _ = src_frame(seg, k / FPS)
+                s, cx, cy = zoom_at(seg['z'], t) if seg['z'] else (1.0 + 0.1 * k / n, 0.5, 0.5)
+                sh = shifts[k] if shifts else (0, 0)
+                win = window(src, s, cx, cy)
+                x0, y0, ww, wh = win
+                im = grade_foot(src.crop((int(x0), int(y0), int(x0 + ww), int(y0 + wh))).resize((W, H), Image.BICUBIC))
+                if seg.get('ov'): overlay(im, seg, seg['ov'], t, k, win, sh, src)
+            arr = np.asarray(im)
+            r = 0
+            if seg.get('whip') and k < 3: r = [70, 40, 15][k]
+            if nxt.get('whip') and k >= n - 2: r = [30, 70][k - (n - 2)]
+            if r: arr = np.roll(hblur(arr, r), int(r * 0.6) * (1 if k < 3 else -1), axis=1)
+            if seg.get('shake') and k < 9:
+                arr = np.roll(arr, int(16 * (1 - k / 9) * np.sin(k * 3.1)), axis=0)
+            arr = (arr.astype(np.float32) * VIG)
+            if seg.get('flash') and k < 6: arr = arr + (255 - arr) * (1 - k / 6) * 0.85
+            im = Image.fromarray(arr.clip(0, 255).astype(np.uint8))
+            w = word_at(t)
+            if w: im = caption(im, w)
+            ff.stdin.write(im.tobytes())
+        g += n
+    ff.stdin.close(); ff.wait(); print('OK', out, g - round(T0 * FPS), 'frames')
+
+
+if __name__ == '__main__':
+    main()

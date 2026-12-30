@@ -242,7 +242,7 @@ def _smooth(e0, e1, x):
     t = max(0.0, min(1.0, (x - e0) / (e1 - e0))); return t * t * (3 - 2 * t)
 
 
-def gr86(P, loc=(0, 0, 0), rotz=0.0, paint="red", wheel="steel", name="gr86"):
+def gr86(P, loc=(0, 0, 0), rotz=0.0, paint="red", wheel="steel", name="gr86", wing=False, low=0.0):
     """GR86 menghadap +X, dibina secara 'loft' keratan rentas dari profil sisi ZN8.
     Kaca (cermin depan/sisi/belakang) ialah muka berbahan kaca pada mesh yang sama."""
     R = T.empty(name, loc, rot=(0, 0, rotz))
@@ -327,6 +327,8 @@ def gr86(P, loc=(0, 0, 0), rotz=0.0, paint="red", wheel="steel", name="gr86"):
                 for k in range(5):
                     a = k * 2 * math.pi / 5
                     T.cyl("nut", (math.cos(a) * 0.045, fy * 1.08, math.sin(a) * 0.045), 0.012, 0.02, P["chrome"], W, rot=(math.pi / 2, 0, 0), verts=6)
+            elif wheel == "work":
+                work_rim(P, W, fy)
             else:
                 mm = P["alloy"] if wheel == "alloy" else P["alloyblk"]
                 T.cyl("rim", (0, fy * 0.88, 0), 0.25, 0.02, P["tyre"], W, rot=(math.pi / 2, 0, 0), verts=40)
@@ -335,7 +337,52 @@ def gr86(P, loc=(0, 0, 0), rotz=0.0, paint="red", wheel="steel", name="gr86"):
                     a = k * math.pi / 5
                     T.tube("spoke", (math.cos(a) * 0.05, fy, math.sin(a) * 0.05), (math.cos(a) * 0.24, fy * 0.96, math.sin(a) * 0.24), 0.017, mm, W, verts=6)
                 T.cyl("hub", (0, fy, 0), 0.06, 0.03, mm, W, rot=(math.pi / 2, 0, 0))
-    return dict(root=R, wheels=wheels, body=o, ztop=zt)
+    if low:
+        for W in wheels: W.location.z += low
+        R.location.z -= low
+    wg = gt_wing(P, R, zt) if wing else None
+    return dict(root=R, wheels=wheels, body=o, ztop=zt, wing=wg)
+
+
+def carbon():
+    """Bahan karbon: tenunan kotak-kotak halus, berkilat (coat)."""
+    if "carbon" in bpy.data.materials: return bpy.data.materials["carbon"]
+    m = T.mat("carbon", (0.03, 0.03, 0.035), 0.3, coat=1.0); nt = m.node_tree; b = nt.nodes["Principled BSDF"]
+    ch = nt.nodes.new("ShaderNodeTexChecker"); ch.inputs["Scale"].default_value = 90
+    ch.inputs["Color1"].default_value = (0.012, 0.012, 0.014, 1); ch.inputs["Color2"].default_value = (0.07, 0.07, 0.08, 1)
+    tc = nt.nodes.new("ShaderNodeTexCoord"); nt.links.new(tc.outputs["Object"], ch.inputs["Vector"])
+    nt.links.new(ch.outputs["Color"], b.inputs["Base Color"])
+    return m
+
+
+def gt_wing(P, R, zt, scale=1.0):
+    """GT wing karbon: 2 tiang + bilah aerofoil + plat hujung. Pulang empty (boleh dianimasi turun)."""
+    x = -1.78; z0 = zt(x)
+    E = T.empty("wing", (x, 0, z0), R)
+    cm = carbon(); al = P["alloyblk"]
+    for sy in (-0.42, 0.42):
+        T.rbox("upright", (0.02, sy, 0.2), (0.16, 0.025, 0.42), al, E, bev=0.01, rot=(0, math.radians(-8), 0))
+    bl = T.rbox("blade", (-0.05, 0, 0.42 * scale), (0.36, 1.78 * scale, 0.035), cm, E, bev=0.015, rot=(0, math.radians(8), 0))
+    T.rbox("gurney", (-0.23, 0, 0.45 * scale), (0.012, 1.78 * scale, 0.05), cm, E, bev=0.004)
+    for sy in (-1, 1):
+        T.rbox("endplate", (-0.06, sy * 0.9 * scale, 0.38 * scale), (0.46, 0.012, 0.22), cm, E, bev=0.01)
+    return E
+
+
+def work_rim(P, W, fy):
+    """Rim sport gaya 'deep dish': bibir krom lebar, 6 jejari gangsa, nat merah."""
+    if "bronze" not in P:
+        P["bronze"] = M("bronze", (0.45, 0.3, 0.14), 0.3, metal=1.0); P["rednut"] = M("rednut", (0.85, 0.03, 0.03), 0.25, metal=0.6)
+    T.cyl("rimback", (0, fy * 0.8, 0), 0.26, 0.02, P["tyre"], W, rot=(math.pi / 2, 0, 0), verts=48)
+    T.cyl("lipface", (0, fy * 0.97, 0), 0.268, 0.012, P["chrome"], W, rot=(math.pi / 2, 0, 0), verts=48)
+    T.cyl("dish", (0, fy * 0.98, 0), 0.215, 0.014, P["tyre"], W, rot=(math.pi / 2, 0, 0), verts=48)
+    for k in range(6):
+        a = k * math.pi / 3
+        T.tube("spoke", (math.cos(a) * 0.06, fy * 0.92, math.sin(a) * 0.06), (math.cos(a) * 0.215, fy * 0.99, math.sin(a) * 0.215), 0.03, P["bronze"], W, verts=8)
+    T.cyl("hub", (0, fy * 0.93, 0), 0.075, 0.04, P["bronze"], W, rot=(math.pi / 2, 0, 0), verts=24)
+    for k in range(5):
+        a = k * 2 * math.pi / 5 + 0.3
+        T.cyl("nut", (math.cos(a) * 0.048, fy * 1.08, math.sin(a) * 0.048), 0.014, 0.03, P["rednut"], W, rot=(math.pi / 2, 0, 0), verts=6)
 
 
 # ------------------------------------------------------------------ set

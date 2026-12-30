@@ -4,14 +4,16 @@ import sys, os, glob
 from PIL import Image, ImageDraw, ImageFont
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import types; sys.modules.setdefault('bpy', types.ModuleType('bpy')); sys.modules.setdefault('g3d', types.SimpleNamespace(FPS=24)); sys.modules.setdefault('toy3d', types.ModuleType('toy3d'))
-from shots import SHOTS
+import importlib
+PM = importlib.import_module(os.environ.get('PART', 'shots'))
+SHOTS = PM.SHOTS
 
 FR, OUT = sys.argv[1], sys.argv[2]
 F = '/home/user/Video-Claude/projects/gr86/build/fonts/'
 fT = ImageFont.truetype(F + 'montserrat-latin-900-normal.ttf', 44)
 fH = ImageFont.truetype(F + 'montserrat-latin-900-normal.ttf', 26)
 fB = ImageFont.truetype(F + 'montserrat-latin-800-normal.ttf', 19)
-NOTES = {
+NOTES = getattr(PM, 'NOTES', None) or {
     'S01': ('"Ada orang beli GR86"', 'Hook saat pertama: sepanduk "KENAPA BELI YANG KOSONG?". Kamera tilt turun dari sepanduk ke GR86 atas meja putar. Abang masuk bawa kunci.'),
     'S02': ('"tapi dia pilih"', 'CU Abang senyum sinis, tangan naik. Lensa 55mm f/1.4, latar kereta kabur.'),
     'S03': ('"yang paling kosong sekali"', 'Whip masuk. Kamera tarik naik ke atas (top-down). Dewan gelap, tinggal satu lampu sorot.'),
@@ -40,9 +42,9 @@ def wrap(d, txt, font, width):
 
 COLS, PW, PH = 4, 300, 533
 CW, CH = PW + 30, PH + 250
-img = Image.new('RGB', (COLS * CW + 30, 130 + 4 * CH), (18, 19, 22)); d = ImageDraw.Draw(img)
-d.text((30, 40), 'GR86 · BAHAGIAN 1 · PAPAN CERITA 3D', font=fT, fill=(255, 255, 255))
-d.text((30, 92), '14 syot · 0.00–24.35 s · potong setiap 1–3 s · kapsyen satu perkataan', font=fB, fill=(170, 172, 178))
+img = Image.new('RGB', (COLS * CW + 30, 130 + ((len(SHOTS) + COLS - 1) // COLS) * CH), (18, 19, 22)); d = ImageDraw.Draw(img)
+d.text((30, 40), getattr(PM, 'TITLE', 'GR86 · BAHAGIAN 1 · PAPAN CERITA 3D'), font=fT, fill=(255, 255, 255))
+d.text((30, 92), f'{len(SHOTS)} syot · {SHOTS[0][1]:.2f}–{SHOTS[-1][2]:.2f} s · potong setiap 1–3 s · kapsyen satu perkataan', font=fB, fill=(170, 172, 178))
 for i, (sid, a, b) in enumerate(SHOTS):
     fs = sorted(glob.glob(f'{FR}/{sid}/*.jpg'))
     pick = fs[int(len(fs) * 0.6)] if fs else None
