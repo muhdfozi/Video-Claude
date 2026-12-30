@@ -1,6 +1,6 @@
 """Barisan 50 watak asli gaya 'Abang' (kepala bulat putih, garis luar hitam) — untuk animation GR86 & siri akan datang.
 Semua watak dibina dari G.abang() + aksesori. Render satu still lutsinar (grid 10x5), label ditambah oleh castsheet.py.
-  bl/bin/python cast.py <out.png> <w> <h> <spp>"""
+  bl/bin/python cast.py <out_dir> <w> <h> <spp> <indeks 0-49>   -> <out_dir>/NN.png"""
 import sys, os, math
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import bpy
@@ -94,7 +94,7 @@ def moustache(a, col=BLK):
 
 
 def beard(a, col=WHT):
-    G.outline(T.sphere("beard", (0, -0.11, 0.04), (0.23, 0.2, 0.13), C(col, 0.9), a['head'], seg=24))
+    G.outline(T.sphere("beard", (0, -0.17, 0.0), (0.19, 0.12, 0.1), C(col, 0.9), a['head'], seg=24))
 
 
 def cheeks(a):
@@ -283,8 +283,10 @@ def longhair(a, col=BLK, braid=False):
     """Rambut panjang hingga bahu (atau tocang panjang)."""
     hair(a, col)
     h = a['head']; m = C(col, 0.7)
+    for sx in (-1, 1):       # rambut sisi turun ke bahu supaya nampak panjang dari depan
+        G.outline(T.sphere("lock", (sx * 0.28, 0.06, 0.12), (0.085, 0.13, 0.26), m, h, seg=16))
     if braid:
-        for i in range(5): T.sphere("braid", (0, 0.3, 0.2 - i * 0.11), (0.06, 0.06, 0.07), m, h, seg=12)
+        for i in range(5): T.sphere("braid", (0.27, -0.04, -0.12 - i * 0.1), (0.055, 0.05, 0.065), m, h, seg=12)
     else:
         G.outline(T.sphere("hairbk", (0, 0.12, 0.18), (0.335, 0.22, 0.33), m, h, seg=32))
 
@@ -490,19 +492,21 @@ def SPECS():
 COLS, ROWS, CW, CH = 10, 5, 1.25, 2.45
 
 if __name__ == '__main__':
+    # satu watak setiap render (bina 50 watak dalam satu babak jadi kuadratik dalam bpy.ops)
     out, w, h, spp = sys.argv[1], int(sys.argv[2]), int(sys.argv[3]), int(sys.argv[4])
+    i = int(sys.argv[5]); os.makedirs(out, exist_ok=True)
     T.reset(); G.OUTLINED.clear(); P = G.palette()
     specs = SPECS(); assert len(specs) == 50, len(specs)
-    for i, s in enumerate(specs):
-        c, r = i % COLS, i // COLS
-        mk(P, (c - (COLS - 1) / 2) * CW, ((ROWS - 1) / 2 - r) * CH - 0.95, s)
+    mk(P, 0, 0, specs[i])
     wd = bpy.data.worlds.new("w"); bpy.context.scene.world = wd; wd.use_nodes = True
-    wd.node_tree.nodes["Background"].inputs[0].default_value = (0.85, 0.88, 0.92, 1); wd.node_tree.nodes["Background"].inputs[1].default_value = 0.9
-    G.sun(3.2, (40, 0, -30))
-    cam = G.camera((0, -40, 0), (0, 0, 0), 50, 11); cam.data.type = 'ORTHO'; cam.data.ortho_scale = COLS * CW; cam.data.dof.use_dof = False
-    G.render_setup(w, h, spp, out, 1, 1, mb=False)
+    wd.node_tree.nodes["Background"].inputs[0].default_value = (0.85, 0.88, 0.92, 1); wd.node_tree.nodes["Background"].inputs[1].default_value = 1.5
+    k = bpy.data.lights.new("soft", 'AREA'); k.energy = 1100; k.size = 6; ko = bpy.data.objects.new("soft", k)
+    bpy.context.scene.collection.objects.link(ko); ko.location = (-3, -4, 6); T.look_at(ko, (0, 0, 0.8))
+    zc = -0.25 + CH / 2
+    cam = G.camera((0, -40, zc), (0, 0, zc), 50, 11); cam.data.type = 'ORTHO'; cam.data.ortho_scale = CH; cam.data.dof.use_dof = False
+    G.render_setup(w, h, spp, os.path.join(out, "%02d.png" % (i + 1)), 1, 1, mb=False)
     sc = bpy.context.scene; sc.render.film_transparent = True
     sc.render.image_settings.file_format = 'PNG'; sc.render.image_settings.color_mode = 'RGBA'
-    px = max(1.0, w / 900); sc.render.line_thickness = px
+    px = max(1.0, w / 230); sc.render.line_thickness = px
     for ls in sc.view_layers[0].freestyle_settings.linesets: ls.linestyle.thickness = px
     sc.frame_set(1); bpy.ops.render.render(write_still=True)

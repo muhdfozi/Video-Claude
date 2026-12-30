@@ -1,5 +1,5 @@
 """Susun render cast.py jadi helaian watak berlabel.
-  python3 castsheet.py <render.png> <out_dir>
+  python3 castsheet.py <dir_render_NN.png> <out_dir>
 Hasil: watak_semua.jpg (50 watak) + watak_1..5.jpg (1080x1920, satu kumpulan setiap helaian)."""
 import sys, os
 from PIL import Image, ImageDraw, ImageFont
@@ -18,15 +18,8 @@ BG, INK, ACC = (246, 241, 230), (20, 20, 24), (200, 20, 20)
 def f(sz): return ImageFont.truetype(FONT, sz)
 
 
-def cells(img):
-    W, H = img.size; ppm = W / (COLS * CW); out = []
-    for i in range(50):
-        c, r = i % COLS, i // COLS
-        x = W / 2 + (c - (COLS - 1) / 2) * CW * ppm
-        z0 = ((ROWS - 1) / 2 - r) * CH - 0.95
-        top, bot = H / 2 - (z0 + 2.2) * ppm, H / 2 - (z0 - 0.25) * ppm
-        out.append(img.crop((int(x - CW / 2 * ppm), int(max(0, top)), int(x + CW / 2 * ppm), int(min(H, bot)))))
-    return out
+def cells(d):
+    return [Image.open(os.path.join(d, "%02d.png" % (i + 1))).convert('RGBA') for i in range(50)]
 
 
 def shadow(d, cx, y, w):
@@ -51,8 +44,8 @@ def paste_char(base, d, cell, cx, ybot, h, idx, name, lsz, lw, wrap=False):
 
 
 def main():
-    img = Image.open(sys.argv[1]).convert('RGBA'); od = sys.argv[2]; os.makedirs(od, exist_ok=True)
-    cs = cells(img)
+    od = sys.argv[2]; os.makedirs(od, exist_ok=True)
+    cs = cells(sys.argv[1])
     # helaian penuh
     cw, chh, head, gh = 300, 560, 170, 70
     W = cw * COLS + 80; H = head + ROWS * (chh + gh + 50) + 60
