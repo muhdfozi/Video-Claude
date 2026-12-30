@@ -56,6 +56,22 @@ PARTS = {
         (71.25, 74.10, FT(3692, 0.0, 0.6, z=[(71.25, 1.25, 0.42, 0.44), (74.10, 1.5, 0.42, 0.44)], flash=True,
                           ov=dict(kind='ripple', at=(0.42, 0.42), t0=72.73))),
     ],
+    4: [
+        (74.10, 75.45, FT(3693, 0.0, 0.9, z=[(74.10, 1.05, 0.6, 0.4), (75.45, 1.3, 0.68, 0.36)], whip=True)),
+        (75.45, 76.15, R3('fr4', 'B4S02')),
+        (76.15, 77.20, FT(3695, 0.2, 0.9, z=[(76.15, 1.25, 0.5, 0.42), (76.40, 1.05, 0.5, 0.45), (77.20, 1.12, 0.5, 0.42)], shake=True)),
+        (77.20, 78.35, R3('fr4', 'B4S04')),
+        (78.35, 80.60, R3('fr4', 'B4S05')),
+        (80.60, 82.70, FT(3693, 0.4, 0.4, z=[(80.60, 1.35, 0.7, 0.36), (82.70, 1.6, 0.7, 0.35)],
+                          ov=dict(kind='sprite', dir='B4O_Q', at=(0.55, 0.225), anchor=(0.5, 0.55), h=820, t0=80.68))),
+        (82.70, 84.55, FT('3697hi', z=[(82.70, 1.05, 0.5, 0.62), (84.55, 1.35, 0.5, 0.56)], whip=True)),
+        (84.55, 86.35, FT(3698, 0.0, 1.0, z=[(84.55, 1.0, 0.5, 0.55), (86.35, 1.1, 0.45, 0.58)],
+                          ov=dict(kind='abang', dir='B4O_POINT', at=(0.24, 0.72), h=330, t0=84.62))),
+        (86.35, 87.50, FT(3699, 0.0, 0.8, z=[(86.35, 1.0, 0.5, 0.55), (86.40, 1.0, 0.5, 0.55), (86.56, 1.65, 0.55, 0.67, 'snap'), (87.50, 1.75, 0.55, 0.67)])),
+        (87.50, 90.80, R3('fr4', 'B4S10')),
+        (90.80, 92.87, FT(3698, 1.0, 0.5, z=[(90.80, 1.15, 0.42, 0.64), (92.87, 1.35, 0.42, 0.66)], flash=True,
+                          ov=dict(kind='tick', at=(0.42, 0.62), t0=91.23))),
+    ],
 }
 
 # ------------------------------------------------------------------ kapsyen
@@ -148,8 +164,8 @@ def grade_foot(im):
 
 
 # ------------------------------------------------------------------ overlay
-def sprite_abang(k):
-    d = os.path.join(B, 'r3d', 'ov', 'B3O_ABANG'); fs = sorted(os.listdir(d))
+def sprite_abang(k, name='B3O_ABANG'):
+    d = os.path.join(B, 'r3d', 'ov', name); fs = sorted(os.listdir(d))
     im = Image.open(os.path.join(d, fs[min(k, len(fs) - 1)])).convert('RGBA')
     return im, (175 / 360 * im.width, 518 / 640 * im.height), 350 / 640 * im.height   # titik kaki, tinggi watak (px png)
 
@@ -193,11 +209,19 @@ def overlay(img, seg, ov, t, k, win, shift, im_src):
     def to_out(nx, ny):
         return ((nx * im_src.width + shift[0] - x0) * sc, (ny * im_src.height + shift[1] - y0) * sc)
     if ov['kind'] == 'abang':
-        f = max(0, int((t - ov['t0']) * FPS)); sp, foot, hpx = sprite_abang(f)
+        f = max(0, int((t - ov['t0']) * FPS)); sp, foot, hpx = sprite_abang(f, ov.get('dir', 'B3O_ABANG'))
         s = ov['h'] / hpx * (sc / (W / im_src.width))
         sp = sp.resize((int(sp.width * s), int(sp.height * s)), Image.LANCZOS)
         fx, fy = to_out(*ov['at'])
         img.paste(sp, (int(fx - foot[0] * s), int(fy - foot[1] * s)), sp)
+    elif ov['kind'] == 'sprite':     # PNG lutsinar umum, berlabuh pada titik 'anchor' (pecahan png)
+        if t >= ov['t0']:
+            d = os.path.join(B, 'r3d', 'ov', ov['dir']); fs = sorted(os.listdir(d))
+            sp = Image.open(os.path.join(d, fs[min(int((t - ov['t0']) * FPS), len(fs) - 1)])).convert('RGBA')
+            s = ov['h'] / sp.height * (sc / (W / im_src.width))
+            sp = sp.resize((int(sp.width * s), int(sp.height * s)), Image.LANCZOS)
+            fx, fy = to_out(*ov['at'])
+            img.paste(sp, (int(fx - ov['anchor'][0] * sp.width), int(fy - ov['anchor'][1] * sp.height)), sp)
     elif ov['kind'] == 'shirts':
         if t > ov['t0'] - 0.1:
             pts = [to_out(*p) for p in ov['pts']]
