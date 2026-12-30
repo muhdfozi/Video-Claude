@@ -69,8 +69,35 @@ PARTS = {
                           ov=dict(kind='abang', dir='B4O_POINT', at=(0.24, 0.72), h=330, t0=84.62))),
         (86.35, 87.50, FT(3699, 0.0, 0.8, z=[(86.35, 1.0, 0.5, 0.55), (86.40, 1.0, 0.5, 0.55), (86.56, 1.65, 0.55, 0.67, 'snap'), (87.50, 1.75, 0.55, 0.67)])),
         (87.50, 90.80, R3('fr4', 'B4S10')),
-        (90.80, 92.87, FT(3698, 1.0, 0.5, z=[(90.80, 1.15, 0.42, 0.64), (92.87, 1.35, 0.42, 0.66)], flash=True,
-                          ov=dict(kind='tick', at=(0.42, 0.62), t0=91.23))),
+        (90.80, 92.87, R3('fr4', 'B4S11')),
+    ],
+    5: [
+        (92.87, 94.30, R3('fr5', 'B5S01')),
+        (94.30, 96.25, R3('fr5', 'B5S02')),
+        (96.25, 97.40, FT(3734, 2.4, 0.8, z=[(96.25, 1.05, 0.5, 0.55), (97.40, 1.2, 0.5, 0.62)], whip=True)),
+        (97.40, 98.30, FT(3696, 0.0, 0.8, z=[(97.40, 1.0, 0.5, 0.5), (98.30, 1.15, 0.5, 0.52)])),
+        (98.30, 99.30, FT(3696, 0.6, 0.6, z=[(98.30, 1.15, 0.5, 0.52), (98.33, 1.15, 0.5, 0.52), (98.49, 2.2, 0.5, 0.545, 'snap'), (99.30, 2.35, 0.5, 0.545)],
+                          ov=dict(kind='sprite', dir='B5O_HEART', at=(0.53, 0.475), anchor=(0.5, 0.62), h=480, t0=98.55))),
+        (99.30, 100.80, FT(3668, 0.0, 0.8, z=[(99.30, 1.05, 0.5, 0.5), (100.80, 1.2, 0.5, 0.5)], storm=[99.40, 100.43])),
+        (100.80, 102.85, FT(3685, 0.5, 0.7, z=[(100.80, 1.05, 0.5, 0.4), (102.85, 1.22, 0.5, 0.32)], whip=True)),
+        (102.85, 104.10, FT(3696, 0.2, 0.3, z=[(102.85, 1.3, 0.5, 0.53), (104.10, 1.6, 0.5, 0.54)])),
+        (104.10, 105.95, FT(3696, 0.6, 0.3, z=[(104.10, 2.4, 0.5, 0.545), (105.95, 2.7, 0.5, 0.545)],
+                          ov=dict(kind='sprite', dir='B5O_CATFACE', at=(0.5, 0.508), anchor=(0.5, 0.5), h=310, t0=104.2))),
+    ],
+    6: [
+        (105.95, 108.05, FT(3668, 0.5, 0.7, z=[(105.95, 1.3, 0.5, 0.5), (106.6, 1.05, 0.5, 0.5), (108.05, 1.0, 0.5, 0.5)], flash=True)),
+        (108.05, 109.45, FT(3673, 0.0, 0.8, z=[(108.05, 1.0, 0.5, 0.55), (109.45, 1.12, 0.5, 0.55)], whip=True)),
+        (109.45, 111.15, FT(3734, 0.0, 0.6, z=[(109.45, 1.1, 0.5, 0.45), (111.15, 1.25, 0.55, 0.42)])),
+        (111.15, 113.65, FT(3690, 0.3, 0.6, z=[(111.15, 1.0, 0.5, 0.55), (111.75, 1.05, 0.45, 0.6), (111.91, 2.4, 0.42, 0.67, 'snap'), (113.65, 2.5, 0.42, 0.67)], whip=True)),
+        (113.65, 117.95, FT(3673, 1.0, 0.5, z=[(113.65, 1.05, 0.5, 0.6), (117.95, 1.15, 0.5, 0.62)],
+                            ov=dict(kind='screen', dir='B6O_TAG', xy=(360, -300), w=900, t0=113.65))),
+        (117.95, 120.00, R3('fr5', 'B6S07')),
+        (120.00, 122.50, R3('fr5', 'B6S08')),
+        (122.50, 124.55, R3('fr5', 'B6S09')),
+        (124.55, 125.85, FT(3668, 2.0, 0.7, z=[(124.55, 1.05, 0.55, 0.52), (125.85, 1.12, 0.55, 0.52)], whip=True,
+                            ov=dict(kind='abang', dir='B4O_POINT', at=(0.2, 0.74), h=300, t0=124.6))),
+        (125.85, 129.90, FT(3668, 1.2, 0.6, z=[(125.85, 1.12, 0.5, 0.5), (129.90, 1.3, 0.5, 0.48)],
+                            ov=dict(kind='screen', dir='B6O_BTN', xy=(360, 300), w=560, t0=125.88))),
     ],
 }
 
@@ -79,7 +106,7 @@ L = json.load(open(os.path.join(HERE, '..', 'vo_timing.json')))['lines']
 words = []
 for ln in L:
     for w in ln['words']:
-        if words and w['w'][:1] in '.-' and len(w['w']) > 1: words[-1] = (words[-1][0], words[-1][1] + w['w'])
+        if words and w['w'][:1] in '.-,' and len(w['w']) > 1: words[-1] = (words[-1][0], words[-1][1] + w['w'])
         else: words.append((max(0.0, w['t']), w['w']))
 GAPS = [(L[i]['end'] + 0.15, L[i + 1]['words'][0]['t'] - 0.02) for i in range(len(L) - 1)]
 
@@ -237,6 +264,12 @@ def overlay(img, seg, ov, t, k, win, shift, im_src):
             sp = sp.resize((int(sp.width * s), int(sp.height * s)), Image.LANCZOS)
             px, py = to_out(*p)
             img.paste(sp, (int(px - ax * s), int(py - ay * s + drop)), sp)
+    elif ov['kind'] == 'screen':     # PNG tetap pada skrin (tidak dijejak); xy = titik atas-tengah
+        if t >= ov['t0']:
+            d = os.path.join(B, 'r3d', 'ov', ov['dir']); fs = sorted(os.listdir(d))
+            sp = Image.open(os.path.join(d, fs[min(int((t - ov['t0']) * FPS), len(fs) - 1)])).convert('RGBA')
+            sp = sp.resize((ov['w'], int(sp.height * ov['w'] / sp.width)), Image.LANCZOS)
+            img.paste(sp, (int(ov['xy'][0] - sp.width / 2), int(ov['xy'][1])), sp)
     elif ov['kind'] == 'tick':
         x, y = to_out(*ov['at']); draw_tick(img, x, y, min(1, max(0, (t - ov['t0']) / 0.25)))
     elif ov['kind'] == 'ripple':
@@ -283,6 +316,17 @@ def main():
             if seg.get('shake') and k < 9:
                 arr = np.roll(arr, int(16 * (1 - k / 9) * np.sin(k * 3.1)), axis=0)
             arr = (arr.astype(np.float32) * VIG)
+            for ts in seg.get('storm', []):     # gelap + kilat petir
+                arr = arr * 0.55
+                u = t - ts
+                if 0 <= u < 0.25: arr = arr + (255 - arr) * (0.9 if u < 0.05 or 0.1 < u < 0.14 else 0.3)
+                if 0 <= u < 0.35: arr = np.roll(arr, int(14 * np.sin(u * 90)), axis=0)
+                break
+            if seg.get('storm'):
+                for ts in seg['storm'][1:]:
+                    u = t - ts
+                    if 0 <= u < 0.25: arr = arr + (255 - arr) * (0.9 if u < 0.05 or 0.1 < u < 0.14 else 0.3)
+                    if 0 <= u < 0.35: arr = np.roll(arr, int(14 * np.sin(u * 90)), axis=0)
             if seg.get('flash') and k < 6: arr = arr + (255 - arr) * (1 - k / 6) * 0.85
             im = Image.fromarray(arr.clip(0, 255).astype(np.uint8))
             w = word_at(t)

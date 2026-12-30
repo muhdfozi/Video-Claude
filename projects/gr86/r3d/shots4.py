@@ -8,11 +8,12 @@ import bpy
 import g3d as G, toy3d as T
 from shots import showroom, key_lights, spot, face_to, FONT_E, FONT_M
 import shots2 as B2
+from shots2 import xray_env, xray_car, xray_mat, sign_text, spin
 from shots3 import interior, sparkle, pop, _overlay_env
 
 FPS = G.FPS
 TITLE = 'GR86 · BAHAGIAN 4 · SISIPAN 3D'
-SHOTS = [('B4S02', 75.45, 76.15), ('B4S04', 77.20, 78.35), ('B4S05', 78.35, 80.60), ('B4S10', 87.50, 90.80)]
+SHOTS = [('B4S02', 75.45, 76.15), ('B4S04', 77.20, 78.35), ('B4S05', 78.35, 80.60), ('B4S10', 87.50, 90.80), ('B4S11', 90.80, 92.87)]
 OVERLAYS = {'B4O_Q': 48, 'B4O_POINT': 44}
 NOTES = {}
 
@@ -152,30 +153,82 @@ def strut_prop(P, loc):
 
 
 def B4S10(P, N):
+    """Pentas AUTO SHOW: strut bar atas pentas berpusing, orang ramai angkat telefon, kilat bertalu — kemudian pangkah merah."""
     showroom(P, banner=False)
-    T.cyl("pedestal", (0.75, -0.3, 0.4), 0.6, 0.8, G.M("ped", (0.92, 0.92, 0.94), 0.3), verts=48)
-    sp_ = strut_prop(P, (0.75, -0.3, 0.8)); sp_.scale = (1.2,) * 3; sp_.rotation_euler = (0, 0, math.radians(-12))
-    a = G.abang(P, (-0.55, -0.2, 0), face_to((-0.55, -0.2), (-0.2, -4))); G.set_face(a, 1, 'smug')
-    G.pose(a, 1, shL=(0, 14, 0), shR=(0, -14, 0))
-    G.pose(a, 5, shL=(0, -75, 0), shR=(0, 150, 0))       # tunjuk strut bar + peace
+    bn = T.empty("asbanner", (0, 4.0, 3.3))
+    T.rbox("asboard", (0, 0, 0), (5.2, 0.12, 1.2), G.M("asboardm", (0.06, 0.06, 0.08), 0.5), bn, bev=0.04)
+    G.text3d("AUTO SHOW", (0, -0.08, -0.25), 0.62, G.M("asink", (1.0, 0.82, 0.15), 0.4, emit=2.0), bn, font=FONT_E, extrude=0.03)
+    ped = T.empty("pedrot", (0, 1.2, 0))
+    T.cyl("pedestal", (0, 0, 0.35), 1.0, 0.7, G.M("ped", (0.92, 0.92, 0.94), 0.3), ped, verts=48)
+    T.torus("pedglow", (0, 0, 0.7), 1.0, 0.02, G.M("pedglowm", (1, 0.2, 0.15), 0.3, emit=5.0), ped)
+    sp_ = strut_prop(P, (0, 0, 0.7)); sp_.parent = ped; sp_.location = (0, 0, 0.7); sp_.scale = (1.5,) * 3
+    spin(ped, 1, N, axis=2, turns=0.25)
+    rope = G.M("rope", (0.7, 0.03, 0.05), 0.6)
+    posts = [(-1.6, 0.0), (-0.55, -0.25), (0.55, -0.25), (1.6, 0.0)]
+    for x, y in posts:
+        T.cyl("post", (x, y, 0.45), 0.035, 0.9, P["chrome"], verts=12); T.sphere("pball", (x, y, 0.92), (0.06, 0.06, 0.06), P["chrome"], seg=12)
+    for (x0, y0), (x1, y1) in zip(posts, posts[1:]): T.tube("ropeseg", (x0, y0, 0.82), (x1, y1, 0.82), 0.025, rope)
+    # orang ramai (membelakangi kamera) angkat telefon
+    scr = G.M("phonescr", (0.8, 0.9, 1.0), 0.3, emit=2.0)
+    flashes = []
+    for i, (x, y) in enumerate(((-1.05, -1.2), (1.1, -1.35), (-1.9, -0.5))):
+        c = G.abang(P, (x, y, 0), face_to((x, y), (0, 1.2)), name=f"crowd{i}", shirt=G.M(f"cshirt{i}", [(0.1, 0.3, 0.7), (0.15, 0.15, 0.17), (0.7, 0.55, 0.1)][i], 0.8))
+        G.pose(c, 1, shR=(-30, 130, 0), shL=(0, 14, 0))
+        ph = T.rbox("phone", (0, -0.02, -0.5), (0.09, 0.015, 0.17), P["black"], c['J']['shR'], bev=0.01)
+        T.rbox("scr", (0, -0.01, -0.5), (0.075, 0.01, 0.15), scr, c['J']['shR'], bev=0.005)
+        fl = bpy.data.lights.new(f"fl{i}", 'POINT'); fl.shadow_soft_size = 0.1; flo = bpy.data.objects.new(f"fl{i}", fl)
+        bpy.context.scene.collection.objects.link(flo); flo.location = (x, y + 0.25, 1.85); flashes.append(fl)
     fx = F('B4S10', 90.3)
-    G.pose(a, fx - 2, shL=(0, -75, 0), shR=(0, 150, 0)); G.set_face(a, fx, 'flat')
-    G.pose(a, fx + 4, shL=(0, 14, 0), shR=(0, -14, 0))
-    # kilat kamera telefon
-    fl = bpy.data.lights.new("flash", 'POINT'); fl.shadow_soft_size = 0.2; flo = bpy.data.objects.new("flash", fl)
-    bpy.context.scene.collection.objects.link(flo); flo.location = (0, -3.2, 1.4)
-    fl.energy = 0; fl.keyframe_insert("energy", frame=1)
-    for t in (88.95, 90.11):
-        f = F('B4S10', t)
-        fl.energy = 0; fl.keyframe_insert("energy", frame=f - 1); fl.energy = 4500; fl.keyframe_insert("energy", frame=f); fl.energy = 0; fl.keyframe_insert("energy", frame=f + 2)
-    # pangkah merah
-    X = T.empty("bigx", (0, -1.6, 1.15))
-    red = G.M("xred", (0.9, 0.04, 0.04), 0.4, emit=1.5)
-    for r in (45, -45): T.rbox("xbar", (0, 0, 0), (1.9, 0.06, 0.24), red, X, bev=0.03, rot=(0, math.radians(r), 0))
+    times = [88.2, 88.6, 88.95, 89.3, 89.7, 90.11]
+    for fl in flashes: fl.energy = 0; fl.keyframe_insert("energy", frame=1)
+    for j, t in enumerate(times):
+        fl = flashes[j % 3]; f = F('B4S10', t)
+        fl.energy = 0; fl.keyframe_insert("energy", frame=f - 1); fl.energy = 900; fl.keyframe_insert("energy", frame=f); fl.energy = 0; fl.keyframe_insert("energy", frame=f + 2)
+    X = T.empty("bigx", (0, -1.9, 1.3))
+    red = G.M("xred2", (0.85, 0.02, 0.02), 0.5, emit=0.25)
+    for r in (45, -45): T.rbox("xbar", (0, 0, 0), (1.6, 0.06, 0.22), red, X, bev=0.03, rot=(0, math.radians(r), 0))
     pop(X, fx, 1.0)
-    key_lights(700, 1600, (0, 0, 1.0)); spot((0.5, -4, 3.5), (0, 0, 1.0), 800, 35)
-    cam = G.camera((0.15, -3.6, 1.25), (0.15, 0, 1.0), 30, 3)
-    G.cam_keys(cam, [(1, (0.3, -3.9, 1.25), (0.15, 0, 1.0), 29), (fx, (0.15, -3.4, 1.22), (0.15, 0, 1.0), 31), (N, (0.15, -3.3, 1.2), (0.15, 0, 1.0), 32)])
+    key_lights(600, 1600, (0, 1.2, 1.0)); spot((0, -1, 4.5), (0, 1.2, 0.9), 1300, 30); spot((2.5, 0, 3), (0, 1.2, 1.0), 600, 30, (1, 0.6, 0.4))
+    cam = G.camera((0, -3.4, 2.3), (0, 1.2, 1.0), 30, 3)
+    G.cam_keys(cam, [(1, (0.2, -3.9, 2.35), (0, 1.2, 0.95), 27), (fx, (0, -3.3, 2.25), (0, 1.2, 1.0), 31), (N, (0, -3.2, 2.25), (0, 1.2, 1.0), 32)])
+
+
+def B4S11(P, N):
+    """X-ray: GR86 membelok — strut bar ikat dua menara, badan tak melentur. Pada "fungsi" bar menyala hijau."""
+    xray_env()
+    car = G.gr86(P, (0, 0, 0), 0.0, 'red', 'work', wing=True, low=0.06)
+    xray_car(car, xray_mat())
+    fx = 272 * G.S; R = car['root']
+    blue = G.M("towerglow", (0.2, 0.45, 1.0), 0.3, emit=4.0)
+    for sy in (-1, 1):
+        T.cyl("tower", (fx, sy * 0.52, 0.72), 0.11, 0.22, blue, R, verts=20)
+        T.tube("strutleg", (fx, sy * 0.6, 0.62), (fx, sy * 0.72, 0.32), 0.035, blue, R)
+    barm = xray_mat("barglow", (0.9, 0.9, 0.95), 4.0, 0.1)
+    bar = T.tube("bar", (fx, -0.5, 0.82), (fx, 0.5, 0.82), 0.04, G.M("barm", (0.85, 0.85, 0.9), 0.3, emit=1.0), R)
+    fg = F('B4S11', 91.23)
+    em = bar.data.materials[0].node_tree.nodes.get("Emission") if bar.data.materials[0].use_nodes else None
+    m = bar.data.materials[0]
+    bsdf = m.node_tree.nodes.get("Principled BSDF")
+    if bsdf:
+        ec = bsdf.inputs["Emission Color"]; es = bsdf.inputs["Emission Strength"]
+        ec.default_value = (0.9, 0.9, 0.95, 1); ec.keyframe_insert("default_value", frame=fg - 1); es.default_value = 1.0; es.keyframe_insert("default_value", frame=fg - 1)
+        ec.default_value = (0.1, 1.0, 0.3, 1); ec.keyframe_insert("default_value", frame=fg + 2); es.default_value = 12.0; es.keyframe_insert("default_value", frame=fg + 2)
+    # badan condong sedikit (membelok) — menara kekal sebaris
+    for f in range(1, N + 1, 2):
+        R.rotation_euler = (math.radians(5 * math.sin(f / 6)), 0, 0); R.keyframe_insert("rotation_euler", frame=f)
+    # anak panah daya
+    redm = G.M("forcearrow", (1.0, 0.15, 0.1), 0.3, emit=5.0)
+    for sy in (-1, 1):
+        A = T.empty("arrow", (fx, sy * 1.0, 0.75), rot=(math.radians(-90 * sy), 0, 0))
+        T.cyl("shaft", (0, 0, 0.18), 0.03, 0.36, redm, A, verts=12)
+        bpy.ops.mesh.primitive_cone_add(radius1=0.08, depth=0.16, location=(0, 0, 0.0)); cn = bpy.context.object; cn.data.materials.append(redm); cn.parent = A
+        cn.rotation_euler = (math.pi, 0, 0)
+        for f in range(1, N + 1, 3):
+            A.location = (fx, sy * (1.0 + 0.06 * math.sin(f / 2.5)), 0.75); A.keyframe_insert("location", frame=f)
+    lab = sign_text("LEBIH STABIL", (fx + 0.3, 0, 1.4), 0.11, (0.3, 1.0, 0.45), 3.0, rot=(math.pi / 2, 0, math.pi / 2))
+    pop(lab, fg + 4)
+    cam = G.camera((fx + 3.6, 0, 1.6), (fx, 0, 0.75), 35, 4)
+    G.cam_keys(cam, [(1, (fx + 3.8, -0.6, 1.8), (fx, 0, 0.75), 33), (N, (fx + 2.9, 0.3, 1.45), (fx, 0, 0.8), 37)])
 
 
 # ------------------------------------------------------------------ overlay lutsinar
