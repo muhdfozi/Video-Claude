@@ -14,7 +14,10 @@ FOOTFPS = {3734: 60, 3698: 30, 3680: 60, 3681: 60, 3682: 60, 3670: 60, 3671: 60,
            3693: 30, 3695: 60, 3699: 30, 3696: 60, 3668: 60, 3673: 60, 3690: 30, 3685: 60}
 
 
-def R3(d, sid, skip=0): return dict(kind='3d', dir=os.path.join(B, 'r3d', d, sid), skip=skip)
+HD = os.environ.get('HD') == '1'
+
+
+def R3(d, sid, skip=0): return dict(kind='3d', dir=os.path.join(B, 'r3d', d + ('_hd' if HD else ''), sid), skip=skip)
 def FT(clip, st=0.0, sp=0.8, z=None, **kw): return dict(kind='foot', clip=clip, st=st, sp=sp, z=z, **kw)
 
 
@@ -200,7 +203,7 @@ def grade_foot(im):
 
 # ------------------------------------------------------------------ overlay
 def sprite_abang(k, name='B3O_ABANG'):
-    d = os.path.join(B, 'r3d', 'ov', name); fs = sorted(os.listdir(d))
+    d = os.path.join(B, 'r3d', 'ov_hd' if HD else 'ov', name); fs = sorted(os.listdir(d))
     im = Image.open(os.path.join(d, fs[min(k, len(fs) - 1)])).convert('RGBA')
     return im, (175 / 360 * im.width, 518 / 640 * im.height), 350 / 640 * im.height   # titik kaki, tinggi watak (px png)
 
