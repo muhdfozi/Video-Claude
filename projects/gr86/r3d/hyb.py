@@ -6,8 +6,9 @@ import numpy as np, cv2
 from PIL import Image, ImageDraw, ImageFont, ImageFilter, ImageEnhance
 
 HERE = os.path.dirname(os.path.abspath(__file__)); B = os.path.join(HERE, '..', 'build')
-FPS, W, H = 24, 720, 1280
-FONT = ImageFont.truetype(os.path.join(B, 'fonts', 'montserrat-latin-800-normal.ttf'), 54)
+FPS = 24
+W = int(os.environ.get('OUTW', 720)); H = W * 16 // 9; S = W / 720
+FONT = ImageFont.truetype(os.path.join(B, 'fonts', 'montserrat-latin-800-normal.ttf'), round(54 * S))
 CAP_Y = round(1420 / 1920 * H)
 FOOTFPS = {3734: 60, 3698: 30, 3680: 60, 3681: 60, 3682: 60, 3670: 60, 3671: 60, 3689: 60, 3687: 30, 3691: 30, 3692: 60,
            3693: 30, 3695: 60, 3699: 30, 3696: 60, 3668: 60, 3673: 60, 3690: 30, 3685: 60}
@@ -18,7 +19,14 @@ def FT(clip, st=0.0, sp=0.8, z=None, **kw): return dict(kind='foot', clip=clip, 
 
 
 # ------------------------------------------------------------------ garis masa (s global)
+def R3x(d, sid, **kw): r = R3(d, sid); r.update(kw); return r
+
+
 PARTS = {
+    1: [(a, b, R3x('fr', sid, whip=sid in {'S03', 'S05', 'S09', 'S13'}, shakes={'S09': [13.4, 13.95, 14.4]}.get(sid, []), dark={'S14': 23.0}.get(sid)))
+        for sid, a, b in [('S01', 0.00, 2.10), ('S02', 2.10, 3.30), ('S03', 3.30, 4.62), ('S04', 4.62, 5.75), ('S05', 5.75, 7.45),
+                          ('S06', 7.45, 8.80), ('S07', 8.80, 11.00), ('S08', 11.00, 12.20), ('S09', 12.20, 15.30), ('S10', 15.30, 16.80),
+                          ('S11', 16.80, 18.30), ('S12', 18.30, 19.80), ('S13', 19.80, 21.45), ('S14', 21.45, 24.35)]],
     2: [
         (24.35, 25.85, R3('fr2', 'B2S01')),
         (25.85, 28.05, FT('3697hi', z=[(25.85, 1.05, 0.5, 0.6), (28.05, 1.3, 0.5, 0.52)], whip=True)),
@@ -121,10 +129,10 @@ def word_at(t):
 
 def caption(img, txt):
     sh = Image.new('L', img.size, 0); ds = ImageDraw.Draw(sh)
-    ds.text((W / 2 + 2, CAP_Y + 4), txt, font=FONT, fill=200, anchor='mm', stroke_width=6, stroke_fill=200)
-    sh = sh.filter(ImageFilter.GaussianBlur(6))
+    ds.text((W / 2 + 2 * S, CAP_Y + 4 * S), txt, font=FONT, fill=200, anchor='mm', stroke_width=round(6 * S), stroke_fill=200)
+    sh = sh.filter(ImageFilter.GaussianBlur(6 * S))
     img.paste(Image.new('RGB', img.size, (0, 0, 0)), (0, 0), sh.point(lambda v: int(v * 0.75)))
-    ImageDraw.Draw(img).text((W / 2, CAP_Y), txt, font=FONT, fill=(255, 255, 255), anchor='mm', stroke_width=2, stroke_fill=(20, 20, 20))
+    ImageDraw.Draw(img).text((W / 2, CAP_Y), txt, font=FONT, fill=(255, 255, 255), anchor='mm', stroke_width=round(2 * S), stroke_fill=(20, 20, 20))
     return img
 
 
@@ -209,7 +217,7 @@ def sprite_shirt(k, i):
 
 def draw_tick(img, x, y, k):
     if k <= 0: return
-    s = 1.25 * k if k < 0.6 else 1.25 - 0.25 * min(1, (k - 0.6) / 0.4)
+    s = (1.25 * k if k < 0.6 else 1.25 - 0.25 * min(1, (k - 0.6) / 0.4)) * S
     lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
     pts = [(x - 70 * s, y), (x - 20 * s, y + 50 * s), (x + 80 * s, y - 60 * s)]
     d.line(pts, fill=(0, 0, 0, 120), width=int(44 * s), joint='curve')
@@ -224,10 +232,10 @@ def draw_ripple(img, x, y, dt):
     for j in range(3):
         u = dt - j * 0.12
         if 0 <= u < 0.6:
-            r = 20 + 260 * u; a = int(255 * (1 - u / 0.6))
-            d.ellipse((x - r, y - r, x + r, y + r), outline=(220, 240, 255, a), width=6)
+            r = (20 + 260 * u) * S; a = int(255 * (1 - u / 0.6))
+            d.ellipse((x - r, y - r, x + r, y + r), outline=(220, 240, 255, a), width=round(6 * S))
     if 0 <= dt < 0.25:
-        d.ellipse((x - 26, y - 26, x + 26, y + 26), fill=(255, 255, 255, int(220 * (1 - dt / 0.25))))
+        d.ellipse((x - 26 * S, y - 26 * S, x + 26 * S, y + 26 * S), fill=(255, 255, 255, int(220 * (1 - dt / 0.25))))
     lay = lay.filter(ImageFilter.GaussianBlur(1.2)); img.paste(lay, (0, 0), lay)
 
 
@@ -237,7 +245,7 @@ def overlay(img, seg, ov, t, k, win, shift, im_src):
         return ((nx * im_src.width + shift[0] - x0) * sc, (ny * im_src.height + shift[1] - y0) * sc)
     if ov['kind'] == 'abang':
         f = max(0, int((t - ov['t0']) * FPS)); sp, foot, hpx = sprite_abang(f, ov.get('dir', 'B3O_ABANG'))
-        s = ov['h'] / hpx * (sc / (W / im_src.width))
+        s = ov['h'] * S / hpx * (sc / (W / im_src.width))
         sp = sp.resize((int(sp.width * s), int(sp.height * s)), Image.LANCZOS)
         fx, fy = to_out(*ov['at'])
         img.paste(sp, (int(fx - foot[0] * s), int(fy - foot[1] * s)), sp)
@@ -245,7 +253,7 @@ def overlay(img, seg, ov, t, k, win, shift, im_src):
         if t >= ov['t0']:
             d = os.path.join(B, 'r3d', 'ov', ov['dir']); fs = sorted(os.listdir(d))
             sp = Image.open(os.path.join(d, fs[min(int((t - ov['t0']) * FPS), len(fs) - 1)])).convert('RGBA')
-            s = ov['h'] / sp.height * (sc / (W / im_src.width))
+            s = ov['h'] * S / sp.height * (sc / (W / im_src.width))
             sp = sp.resize((int(sp.width * s), int(sp.height * s)), Image.LANCZOS)
             fx, fy = to_out(*ov['at'])
             img.paste(sp, (int(fx - ov['anchor'][0] * sp.width), int(fy - ov['anchor'][1] * sp.height)), sp)
@@ -254,13 +262,13 @@ def overlay(img, seg, ov, t, k, win, shift, im_src):
             pts = [to_out(*p) for p in ov['pts']]
             a, b = pts[0], pts[-1]; ext = 0.35
             p0 = (a[0] - (b[0] - a[0]) * ext, a[1] - (b[1] - a[1]) * ext); p1 = (b[0] + (b[0] - a[0]) * ext, b[1] + (b[1] - a[1]) * ext)
-            ImageDraw.Draw(img).line([p0] + pts + [p1], fill=(235, 235, 230), width=3)
+            ImageDraw.Draw(img).line([p0] + pts + [p1], fill=(235, 235, 230), width=round(3 * S))
         for i, (p, s0) in enumerate(zip(ov['pts'], ov['sc'])):
             td = t - (ov['t0'] + i * 0.18)
             if td < 0: continue
-            drop = (1 - ease(min(1, td / 0.22))) * -420 + (14 * np.sin(td * 25) * np.exp(-td * 6) if td > 0.22 else 0)
+            drop = ((1 - ease(min(1, td / 0.22))) * -420 + (14 * np.sin(td * 25) * np.exp(-td * 6) if td > 0.22 else 0)) * S
             f = int((t - ov['t0']) * FPS); sp, (ax, ay) = sprite_shirt(f, i)
-            s = s0 * 0.9 * (sc / (W / im_src.width))
+            s = s0 * 0.9 * S * (sc / (W / im_src.width))
             sp = sp.resize((int(sp.width * s), int(sp.height * s)), Image.LANCZOS)
             px, py = to_out(*p)
             img.paste(sp, (int(px - ax * s), int(py - ay * s + drop)), sp)
@@ -268,19 +276,19 @@ def overlay(img, seg, ov, t, k, win, shift, im_src):
         if t >= ov['t0']:
             d = os.path.join(B, 'r3d', 'ov', ov['dir']); fs = sorted(os.listdir(d))
             sp = Image.open(os.path.join(d, fs[min(int((t - ov['t0']) * FPS), len(fs) - 1)])).convert('RGBA')
-            sp = sp.resize((ov['w'], int(sp.height * ov['w'] / sp.width)), Image.LANCZOS)
-            img.paste(sp, (int(ov['xy'][0] - sp.width / 2), int(ov['xy'][1])), sp)
+            ww_ = round(ov['w'] * S); sp = sp.resize((ww_, int(sp.height * ww_ / sp.width)), Image.LANCZOS)
+            img.paste(sp, (int(ov['xy'][0] * S - sp.width / 2), int(ov['xy'][1] * S)), sp)
     elif ov['kind'] == 'tick':
         x, y = to_out(*ov['at']); draw_tick(img, x, y, min(1, max(0, (t - ov['t0']) / 0.25)))
     elif ov['kind'] == 'ripple':
         x, y = to_out(*ov['at']); draw_ripple(img, x, y, t - ov['t0'])
         if t > ov['t0'] - 0.35:   # hujung jari 3D (kartun) masuk dari kanan bawah
             u = ease(min(1, (t - (ov['t0'] - 0.35)) / 0.35)) - 0.6 * ease(max(0, (t - ov['t0'] - 0.25) / 0.4))
-            fx, fy = x + (1 - u) * 420, y + (1 - u) * 520
+            fx, fy = x + (1 - u) * 420 * S, y + (1 - u) * 520 * S
             d = ImageDraw.Draw(img)
-            d.line((fx + 10, fy + 10, fx + 260, fy + 420), fill=(12, 12, 14), width=34)
-            d.ellipse((fx - 30, fy - 30, fx + 30, fy + 30), fill=(12, 12, 14))
-            d.ellipse((fx - 16, fy - 22, fx - 4, fy - 10), fill=(90, 90, 96))
+            d.line((fx + 10 * S, fy + 10 * S, fx + 260 * S, fy + 420 * S), fill=(12, 12, 14), width=round(34 * S))
+            d.ellipse((fx - 30 * S, fy - 30 * S, fx + 30 * S, fy + 30 * S), fill=(12, 12, 14))
+            d.ellipse((fx - 16 * S, fy - 22 * S, fx - 4 * S, fy - 10 * S), fill=(90, 90, 96))
 
 
 # ------------------------------------------------------------------ utama
@@ -299,7 +307,7 @@ def main():
             if seg['kind'] == '3d':
                 fs = sorted(os.listdir(seg['dir']))
                 im = Image.open(os.path.join(seg['dir'], fs[min(len(fs) - 1, k + seg['skip'])])).convert('RGB').resize((W, H), Image.LANCZOS)
-                im = im.filter(ImageFilter.UnsharpMask(1.2, 60, 2))
+                im = im.filter(ImageFilter.UnsharpMask(1.2 * S, 70, 2))
             else:
                 src, _ = src_frame(seg, k / FPS)
                 s, cx, cy = zoom_at(seg['z'], t) if seg['z'] else (1.0 + 0.1 * k / n, 0.5, 0.5)
@@ -312,21 +320,27 @@ def main():
             r = 0
             if seg.get('whip') and k < 3: r = [70, 40, 15][k]
             if nxt.get('whip') and k >= n - 2: r = [30, 70][k - (n - 2)]
+            r = r * S
             if r: arr = np.roll(hblur(arr, r), int(r * 0.6) * (1 if k < 3 else -1), axis=1)
             if seg.get('shake') and k < 9:
-                arr = np.roll(arr, int(16 * (1 - k / 9) * np.sin(k * 3.1)), axis=0)
+                arr = np.roll(arr, int(16 * S * (1 - k / 9) * np.sin(k * 3.1)), axis=0)
+            for ts in seg.get('shakes', []):
+                dt = t - (ts + 6 / FPS)
+                if 0 <= dt < 0.35: arr = np.roll(arr, int(14 * S * (1 - dt / 0.35) * np.sin(dt * 90)), axis=0)
             arr = (arr.astype(np.float32) * VIG)
             for ts in seg.get('storm', []):     # gelap + kilat petir
                 arr = arr * 0.55
                 u = t - ts
                 if 0 <= u < 0.25: arr = arr + (255 - arr) * (0.9 if u < 0.05 or 0.1 < u < 0.14 else 0.3)
-                if 0 <= u < 0.35: arr = np.roll(arr, int(14 * np.sin(u * 90)), axis=0)
+                if 0 <= u < 0.35: arr = np.roll(arr, int(14 * S * np.sin(u * 90)), axis=0)
                 break
             if seg.get('storm'):
                 for ts in seg['storm'][1:]:
                     u = t - ts
                     if 0 <= u < 0.25: arr = arr + (255 - arr) * (0.9 if u < 0.05 or 0.1 < u < 0.14 else 0.3)
-                    if 0 <= u < 0.35: arr = np.roll(arr, int(14 * np.sin(u * 90)), axis=0)
+                    if 0 <= u < 0.35: arr = np.roll(arr, int(14 * S * np.sin(u * 90)), axis=0)
+            if seg.get('dark') is not None and t >= seg['dark']:
+                dt = t - seg['dark']; arr = arr * (0.35 if dt > 0.25 else (0.5 if int(dt * 24) % 2 == 0 else 0.9))
             if seg.get('flash') and k < 6: arr = arr + (255 - arr) * (1 - k / 6) * 0.85
             im = Image.fromarray(arr.clip(0, 255).astype(np.uint8))
             w = word_at(t)
