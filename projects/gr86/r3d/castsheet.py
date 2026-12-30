@@ -39,7 +39,7 @@ def paste_char(base, d, cell, cx, ybot, h, idx, name, lsz, lw, wrap=False):
     k = h / cell.height; c = cell.resize((int(cell.width * k), int(h)), Image.LANCZOS)
     shadow(d, cx, ybot - 0.25 / 2.45 * h * 0.98, c.width * 0.55)
     base.alpha_composite(c, (int(cx - c.width / 2), int(ybot - h)))
-    d.text((cx - c.width / 2 + 6, ybot - h + 4), f"{idx:02d}", font=f(int(lsz * 0.9)), fill=ACC)
+    d.text((cx - lw / 2 + 2, ybot - h + 4), f"{idx:02d}", font=f(int(lsz * 0.9)), fill=ACC)
     label(d, cx, ybot + 6, name, lsz, lw, wrap)
 
 
