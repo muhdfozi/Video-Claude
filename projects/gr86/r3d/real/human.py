@@ -47,20 +47,27 @@ def abang(loc=(0, 0, 0), rotz=0.0, R=None):
 
 
 def tint_shirt_black(suit_obj):
-    """male_casualsuit06 = t-shirt putih + jeans. Gelapkan kawasan baju (tekstur terang) tanpa ubah jeans (biru)."""
+    """male_casualsuit06 = t-shirt putih berlogo + jeans biru. Tukar tekstur: semua yang bukan biru (baju + logo) jadi kain hitam; jeans kekal."""
+    import numpy as np
     for m in suit_obj.data.materials:
-        if not m or not m.use_nodes: continue
         nt = m.node_tree
+        for n in nt.nodes:
+            if n.type == 'TEX_IMAGE' and n.name == 'diffuseTexture' and n.image:
+                im = n.image; w, h = im.size
+                px = np.array(im.pixels[:], np.float32).reshape(h, w, -1)
+                rgb = px[..., :3]; blue = np.zeros((h, w), bool); blue[:int(h * 0.56)] = True   # separuh bawah tekstur = jeans
+                lum = rgb.mean(-1, keepdims=True)
+                dark = 0.02 + 0.03 * (lum / max(1e-3, float(lum.max())))
+                out = px.copy(); out[..., :3] = np.where(blue[..., None], rgb, dark)
+                p = '/tmp/claude-0/s/511474633434/scratchpad/assets/shirt_black.png'
+                ni = bpy.data.images.new('shirt_black', w, h, alpha=px.shape[2] == 4)
+                ni.pixels[:] = out.ravel(); ni.filepath_raw = p; ni.file_format = 'PNG'; ni.save()
+                n.image = bpy.data.images.load(p)
+                bsdf = next((q for q in nt.nodes if q.type == 'BSDF_PRINCIPLED'), None)
+                if bsdf: nt.links.new(n.outputs['Color'], bsdf.inputs['Base Color'])   # pintas peta AO (ada logo)
+            if n.type == 'NORMAL_MAP': n.inputs['Strength'].default_value = 0.2
         b = next((n for n in nt.nodes if n.type == 'BSDF_PRINCIPLED'), None)
-        if not b or not b.inputs['Base Color'].links: continue
-        src = b.inputs['Base Color'].links[0].from_socket
-        sep = nt.nodes.new('ShaderNodeSeparateColor'); sep.mode = 'HSV'; nt.links.new(src, sep.inputs[0])
-        # topeng: ketepuan rendah & terang = baju putih
-        inv = nt.nodes.new('ShaderNodeMapRange'); inv.inputs['From Min'].default_value = 0.12; inv.inputs['From Max'].default_value = 0.2
-        inv.inputs['To Min'].default_value = 1.0; inv.inputs['To Max'].default_value = 0.0; nt.links.new(sep.outputs[1], inv.inputs['Value'])
-        mx = nt.nodes.new('ShaderNodeMix'); mx.data_type = 'RGBA'; mx.blend_type = 'MULTIPLY'
-        nt.links.new(inv.outputs[0], mx.inputs['Factor']); nt.links.new(src, mx.inputs[6]); mx.inputs[7].default_value = (0.03, 0.03, 0.033, 1)
-        nt.links.new(mx.outputs[2], b.inputs['Base Color'])
+        if b: b.inputs['Roughness'].default_value = 0.85; b.inputs['Sheen Weight'].default_value = 0.15
 
 
 def tint_hair_black(rig):

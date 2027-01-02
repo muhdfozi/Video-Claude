@@ -11,7 +11,7 @@ W = int(os.environ.get('OUTW', 720)); H = W * 16 // 9; S = W / 720
 FONT = ImageFont.truetype(os.path.join(B, 'fonts', 'montserrat-latin-800-normal.ttf'), round(54 * S))
 CAP_Y = round(1420 / 1920 * H)
 FOOTFPS = {3734: 60, 3698: 30, 3680: 60, 3681: 60, 3682: 60, 3670: 60, 3671: 60, 3689: 60, 3687: 30, 3691: 30, 3692: 60,
-           3693: 30, 3695: 60, 3699: 30, 3696: 60, 3668: 60, 3673: 60, 3690: 30, 3685: 60}
+           3693: 30, 3695: 60, '3692blank': 60, 3699: 30, 3696: 60, 3668: 60, 3673: 60, 3690: 30, 3685: 60}
 
 
 HD = os.environ.get('HD') == '1'
@@ -30,6 +30,15 @@ PARTS = {
         for sid, a, b in [('S01', 0.00, 2.10), ('S02', 2.10, 3.30), ('S03', 3.30, 4.62), ('S04', 4.62, 5.75), ('S05', 5.75, 7.45),
                           ('S06', 7.45, 8.80), ('S07', 8.80, 11.00), ('S08', 11.00, 12.20), ('S09', 12.20, 15.30), ('S10', 15.30, 16.80),
                           ('S11', 16.80, 18.30), ('S12', 18.30, 19.80), ('S13', 19.80, 21.45), ('S14', 21.45, 24.35)]],
+    # Bahagian 1 versi REALISTIK: footage sebenar + syot CG fotoreal (real/real1.py, Cycles) + pasca-filem
+    11: [(0.00, 2.10, FT(3668, 0.0, 0.55, z=[(0.0, 1.0, 0.5, 0.52), (2.10, 1.12, 0.5, 0.5)], title=True, grain=True)),
+         (2.10, 3.30, FT(3734, 0.2, 0.7, z=[(2.10, 1.05, 0.5, 0.55), (3.30, 1.15, 0.5, 0.6)], grain=True))] +
+        [(a, b, dict(kind='3d', dir=os.path.join(B, 'real_anim', sid), skip=0, real=True, grain=True, whip=sid in {'R03', 'R05', 'R09', 'R13'}))
+         for sid, a, b in [('R03', 3.30, 4.62), ('R04', 4.62, 5.75), ('R05', 5.75, 7.45)]] +
+        [(7.45, 8.80, FT('3692blank', 0.0, 0.8, z=[(7.45, 1.2, 0.48, 0.44), (8.80, 1.38, 0.48, 0.44)], grain=True))] +
+        [(a, b, dict(kind='3d', dir=os.path.join(B, 'real_anim', sid), skip=0, real=True, grain=True, whip=sid in {'R03', 'R05', 'R09', 'R13'}))
+         for sid, a, b in [('R07', 8.80, 11.00), ('R08', 11.00, 12.20), ('R09', 12.20, 15.30), ('R10', 15.30, 16.80),
+                           ('R11', 16.80, 18.30), ('R12', 18.30, 19.80), ('R13', 19.80, 21.45), ('R14', 21.45, 24.35)]],
     2: [
         (24.35, 25.85, R3('fr2', 'B2S01')),
         (25.85, 28.05, FT('3697hi', z=[(25.85, 1.05, 0.5, 0.6), (28.05, 1.3, 0.5, 0.52)], whip=True)),
@@ -294,6 +303,46 @@ def overlay(img, seg, ov, t, k, win, shift, im_src):
             d.ellipse((fx - 16 * S, fy - 22 * S, fx - 4 * S, fy - 10 * S), fill=(90, 90, 96))
 
 
+# ------------------------------------------------------------------ pasca-filem (versi realistik)
+_rng = np.random.default_rng(7)
+
+
+def film_post(arr, real):
+    a = arr.astype(np.float32)
+    if real:
+        # bloom: kawasan terang dikaburkan & ditambah lembut
+        hi = np.clip(a - 185, 0, None)
+        bl = cv2.GaussianBlur(hi, (0, 0), 9 * S) * 0.55 + cv2.GaussianBlur(hi, (0, 0), 28 * S) * 0.45
+        a = a + bl * 0.9
+        # aberasi kromatik kecil di tepi (R besar sedikit, B kecil sedikit)
+        h, w = a.shape[:2]; c = 1.0015
+        for ch, sc in ((0, c), (2, 1 / c)):
+            M = np.float32([[sc, 0, w / 2 * (1 - sc)], [0, sc, h / 2 * (1 - sc)]])
+            a[..., ch] = cv2.warpAffine(a[..., ch], M, (w, h), borderMode=cv2.BORDER_REFLECT)
+        # halasi hangat nipis
+        a[..., 0] += bl[..., 0] * 0.15
+    # butiran filem (luma), berubah tiap bingkai
+    g = _rng.normal(0, 1, a.shape[:2]).astype(np.float32)
+    g = cv2.GaussianBlur(g, (0, 0), 0.6 * S) * (5.0 if real else 3.0)
+    return np.clip(a + g[..., None], 0, 255)
+
+
+TFONT = ImageFont.truetype(os.path.join(B, 'fonts', 'montserrat-latin-900-normal.ttf'), round(78 * S))
+
+
+def title(img, t):
+    """'KENAPA BELI YANG KOSONG?' dalam saat pertama: muncul pantas (skala), bayang lembut."""
+    k = ease(min(1, t / 0.18)); sc = 1.1 - 0.1 * k
+    lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay)
+    f = ImageFont.truetype(TFONT.path, round(68 * S * sc))
+    for i, (txt, col) in enumerate((('KENAPA BELI', (255, 255, 255)), ('YANG KOSONG?', (235, 30, 30)))):
+        y = H * 0.2 + i * 82 * S * sc
+        d.text((W / 2, y), txt, font=f, fill=col + (int(255 * k),), anchor='mm', stroke_width=round(3 * S), stroke_fill=(15, 15, 15, int(255 * k)))
+    sh = lay.split()[3].filter(ImageFilter.GaussianBlur(10 * S)).point(lambda v: int(v * 0.6))
+    img.paste((0, 0, 0), (0, 0), sh); img.paste(lay, (0, 0), lay)
+    return img
+
+
 # ------------------------------------------------------------------ utama
 def main():
     part, out = int(sys.argv[1]), sys.argv[2]
@@ -310,7 +359,7 @@ def main():
             if seg['kind'] == '3d':
                 fs = sorted(os.listdir(seg['dir']))
                 im = Image.open(os.path.join(seg['dir'], fs[min(len(fs) - 1, k + seg['skip'])])).convert('RGB').resize((W, H), Image.LANCZOS)
-                im = im.filter(ImageFilter.UnsharpMask(1.2 * S, 70, 2))
+                im = im.filter(ImageFilter.UnsharpMask(1.2 * S, 40 if seg.get('real') else 70, 2))
             else:
                 src, _ = src_frame(seg, k / FPS)
                 s, cx, cy = zoom_at(seg['z'], t) if seg['z'] else (1.0 + 0.1 * k / n, 0.5, 0.5)
@@ -345,7 +394,9 @@ def main():
             if seg.get('dark') is not None and t >= seg['dark']:
                 dt = t - seg['dark']; arr = arr * (0.35 if dt > 0.25 else (0.5 if int(dt * 24) % 2 == 0 else 0.9))
             if seg.get('flash') and k < 6: arr = arr + (255 - arr) * (1 - k / 6) * 0.85
+            if seg.get('grain'): arr = film_post(arr, seg.get('real', False))
             im = Image.fromarray(arr.clip(0, 255).astype(np.uint8))
+            if seg.get('title'): im = title(im, t)
             w = word_at(t)
             if w: im = caption(im, w)
             ff.stdin.write(im.tobytes())

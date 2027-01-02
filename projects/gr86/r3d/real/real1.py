@@ -480,6 +480,41 @@ def R13(N):
                focus=lambda u, loc: (Vector(R._lerp((-0.03, 0.06, 0.013), (0.05, 0.0, 0.013), R._smooth(u))) - loc).length)
 
 
+# ------------------------------------------------------------------ Abang (manusia realistik)
+def R08(N):
+    """'Kau tunggu dulu.' — Abang (MPFB) di bilik pameran, angkat jari telunjuk ke kamera; latar kabur (DOF)."""
+    import human
+    showroom()
+    rig, bm = human.abang(loc=(4.3, -5.6, 0.0))
+    rig.rotation_euler = (0, 0, math.radians(17))
+    suit = [o for o in bpy.data.objects if 'casualsuit06' in o.name][0]; human.tint_shirt_black(suit); human.tint_hair_black(rig)
+    bpy.context.view_layer.update()
+    def rest():
+        for sd, x in (('R', -0.2), ('L', 0.2)):
+            for bn in ('upperarm01', 'upperarm02'): human.aim(rig, f'{bn}.{sd}', rig.matrix_world.to_3x3() @ Vector((x, 0.06, -0.98)))
+            for bn in ('lowerarm01', 'lowerarm02'): human.aim(rig, f'{bn}.{sd}', rig.matrix_world.to_3x3() @ Vector((x * 0.6, -0.12, -0.99)))
+    def raised(k):
+        M = rig.matrix_world.to_3x3()
+        for bn in ('upperarm01.R', 'upperarm02.R'): human.aim(rig, bn, M @ Vector((-0.25, -0.35 * k, -0.9)))
+        for bn in ('lowerarm01.R', 'lowerarm02.R'): human.aim(rig, bn, M @ Vector((0.05, -0.5, 0.86)))
+        human.aim(rig, 'wrist.R', M @ Vector((0.0, -0.25, 0.97)))
+        for f in ('3', '4', '5'): human.curl(rig, ['finger%s-1.R' % f, 'finger%s-2.R' % f, 'finger%s-3.R' % f], 80)
+        human.curl(rig, ['finger1-2.R', 'finger1-3.R'], 40)
+    rest(); human.key_pose(rig, 1)
+    rest(); raised(1.0); human.key_pose(rig, 7)
+    for bn, f, a in (('head', 10, 4), ('head', N, -2), ('spine03', 7, 3), ('spine03', N, 1)):
+        pb = rig.pose.bones[bn]; pb.rotation_mode = 'XYZ'; pb.rotation_euler = (math.radians(a), 0, math.radians(a * 0.5)); pb.keyframe_insert('rotation_euler', frame=f)
+        if f == 10: pb.rotation_euler = (0, 0, 0); pb.keyframe_insert('rotation_euler', frame=1)
+    human.red_cap(rig, R)
+    hd = rig.matrix_world @ rig.pose.bones['head'].head
+    cam = R.camera(50, 2.0)
+    fwd = rig.matrix_world.to_3x3() @ Vector((0, -1, 0))
+    c0 = hd + fwd * 1.55 + Vector((0.12, 0, -0.18)); c1 = hd + fwd * 1.3 + Vector((0.1, 0, -0.16))
+    R.cam_path(cam, [(0, tuple(c0), tuple(hd + Vector((0, 0, -0.2))), 45), (1, tuple(c1), tuple(hd + Vector((0, 0, -0.18))), 50)], N, shake=0.004, shake_rot=0.35,
+               focus=lambda u, loc: (hd - loc).length)
+    R.light('AREA', tuple(hd + fwd * 1.2 + Vector((-1.0, 0, 0.6))), 120, (1.0, 0.94, 0.86), size=1.2, target=tuple(hd), name='key')
+
+
 def build(sid):
     R.reset(); N = nframes(sid); globals()[sid](N); return N
 
