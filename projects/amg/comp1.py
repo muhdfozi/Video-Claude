@@ -187,15 +187,11 @@ def mix(vid, out):
     n = int((T1 - T0) * SR)
     vo = dec(next(os.path.join(HERE, 'raw', 'Voiceover', f) for f in os.listdir(os.path.join(HERE, 'raw', 'Voiceover'))), T0, T1 - T0)[:n]
     vo = np.pad(vo, ((0, n - len(vo)), (0, 0)))
-    mus = dec(os.path.join(HERE, 'raw', 'Music', os.listdir(os.path.join(HERE, 'raw', 'Music'))[0]), 1.0, T1 - T0)[:n]
-    mus = np.pad(mus, ((0, n - len(mus)), (0, 0)))
-    env = np.abs(vo).mean(1); k = int(0.25 * SR); env = np.convolve(env, np.ones(k) / k, mode='same')
-    duck = 0.32 - 0.2 * np.clip(env / (env.max() * 0.25 + 1e-9), 0, 1)
     sfx = np.zeros((n, 2), np.float32)
     for t, key, gain in CUES:
         a = dec(os.path.join(SFXD, SFX[key])) * gain; i = int((t - T0) * SR); m = min(len(a), n - i)
         if m > 0: sfx[i:i + m] += a[:m]
-    y = vo * 1.0 + mus * duck[:, None] + sfx
+    y = vo * 1.0 + sfx                       # tiada muzik (arahan pengguna)
     fo = int(0.6 * SR); y[-fo:] *= np.linspace(1, 0, fo)[:, None] ** 0.5
     y = y / max(1.0, np.abs(y).max() / 0.95)
     wav = out.replace('.mp4', '.wav')
