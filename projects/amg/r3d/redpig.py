@@ -174,8 +174,17 @@ def tyre_mat():
     return m
 
 
-def redpig(name='redpig', wet=0.0, lights_on=False, livery=True):
-    paint = S.paint_mat(wet, col=(0.5, 0.008, 0.045))
+def roundel_tex(num, bg=(244, 240, 228)):
+    from PIL import ImageFont
+    def f(d, im):
+        d.ellipse((8, 8, 504, 504), fill=bg + (255,), outline=(20, 20, 20, 255), width=10)
+        d.text((256, 270), str(num), font=ImageFont.truetype(FONT, 250 if len(str(num)) < 3 else 180), fill=(15, 15, 15, 255), anchor='mm')
+    return decal_tex('lv_roundel_%s' % num, 512, 512, f)
+
+
+def redpig(name='redpig', wet=0.0, lights_on=False, livery=True, col=(0.5, 0.008, 0.045), aux=True, number=None):
+    """livery=False + number=N: varian ilustrasi lain (cth. kereta lumba 1965: warna lain, tanpa lampu bantu)"""
+    paint = S.paint_mat(wet, col=col)
     # garis celah pintu/bonet/but untuk badan ini
     chrome = R.mat('chrome', (0.93, 0.93, 0.93), 0.04, metal=1.0)
     rimm = R.mat('rimsilver', (0.72, 0.72, 0.7), 0.18, metal=1.0, noise_bump=0.15)
@@ -279,7 +288,7 @@ def redpig(name='redpig', wet=0.0, lights_on=False, livery=True):
     # apron depan merah (pengganti bumper) + salur udara hitam
     ap = R.box(name + 'apron', (gx - 0.04, 0, 0.33), (0.16, 1.62, 0.16), paint, bevel=0.04, seg=4); ap.parent = root
     R.box(name + 'intake', (gx + 0.035, 0, 0.35), (0.02, 0.7, 0.09), black, bevel=0.01).parent = root
-    for sy, r, z in ((-0.3, 0.1, 0.36), (0.3, 0.1, 0.36), (-0.74, 0.085, 0.31), (0.74, 0.085, 0.31)):
+    for sy, r, z in (((-0.3, 0.1, 0.36), (0.3, 0.1, 0.36), (-0.74, 0.085, 0.31), (0.74, 0.085, 0.31)) if aux else ()):
         bosch_lamp(name + 'aux', (gx + 0.1, sy, z), r, root, chrome, lit=lights_on)
     # ---- belakang: lampu mendatar, jalur krom but, bumper krom nipis
     tail = R.mat('tail', (0.55, 0.03, 0.02), 0.12, emit=(5.0 if lights_on else 0.4), emit_col=(1.0, 0.06, 0.02), trans=0.3)
@@ -313,6 +322,9 @@ def redpig(name='redpig', wet=0.0, lights_on=False, livery=True):
         bn = decal(name + 'banner', (0, 0, 0), (1.25, 0.15), T['banner'], 'glass', root)
         M3 = Matrix((Vector((0, 1, 0)), d, nrm)).transposed()
         bn.matrix_world = Matrix.Translation(Vector((GXF0, 0, BELT)) + d * (0.84 * (Vector((GXF1 - GXF0, 0, ROOF - BELT)).length)) + nrm * 0.012) @ M3.to_4x4() @ Matrix.Diagonal((1.25, 0.15, 1, 1))
+    elif number is not None:
+        rp = roundel_tex(number)
+        for sy in (-1, 1): decal(name + 'rn', (0.05, sy * 0.897, 0.58), (0.36, 0.36), rp, sy, root)
     # ---- roda
     mats = (tyre_mat(), rimm, dark); wheels = []
     for sx in (RA, FA):
