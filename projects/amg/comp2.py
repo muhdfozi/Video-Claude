@@ -8,8 +8,10 @@ import comp1 as C
 HERE = C.HERE; B = C.B; W, H, S = C.W, C.H, C.S
 FPS = int(os.environ.get('FPS', 30)); SR = 48000
 ANIM = os.path.join(B, 'v2')
-T1 = 20.80
-SEGS = [('S01', 0.00, 4.48), ('S02A', 4.48, 4.94), ('S02B', 4.94, 6.06), ('S03', 6.06, 9.26), ('S04', 9.26, 14.64), ('S05', 14.64, 17.86), ('S06', 17.86, 20.80)]
+PART = int(os.environ.get('PART', 1))
+PARTS = {1: [('S01', 0.00, 4.48), ('S02A', 4.48, 4.94), ('S02B', 4.94, 6.06), ('S03', 6.06, 9.26), ('S04', 9.26, 14.64), ('S05', 14.64, 17.86), ('S06', 17.86, 20.80)],
+         2: [('S07A', 20.80, 24.56), ('S07B', 24.56, 27.50), ('S08A', 27.50, 29.90), ('S08B', 29.90, 31.78), ('S09', 31.78, 35.28), ('S10', 35.28, 38.30), ('S11', 38.30, 40.88)]}
+SEGS = PARTS[PART]; T0, T1 = SEGS[0][1], SEGS[-1][2]
 F8 = lambda px: ImageFont.truetype(os.path.join(C.GFONT, 'montserrat-latin-800-normal.ttf'), round(px * S))
 F9 = lambda px: ImageFont.truetype(os.path.join(C.GFONT, 'montserrat-latin-900-normal.ttf'), round(px * S))
 BLUE = os.path.join('/tmp/claude-0/s/511474633434/scratchpad/assets', 'blueprint.png')
@@ -77,6 +79,7 @@ def frames():
             if sid == 'S04' and k < int(0.45 * FPS):                     # pelan biru -> bengkel
                 u = 1 - ease(k / (0.45 * FPS)); arr = arr * (1 - u) + bp * u
             if sid == 'S02B' and k < 4: arr = arr + (255 - arr) * (1 - k / 4) * 0.5   # kilat potong pada 'hilang'
+            if sid == 'S11' and k < 5: arr = arr * (k / 5)                 # keluar dari hitam pintu
             if sid in ('S05', 'S06') and k < 3:                           # whip ringkas
                 r = [40, 22, 8][k] * S; arr = np.roll(C.hblur(arr, r), int(r * 0.6), axis=1)
             yield arr, t, sid, k, n
@@ -89,9 +92,10 @@ def main():
     g = 0
     for arr, t, sid, k, n in frames():
         arr = C.film_post(arr, True)
-        if t < 0.35: arr = arr * ease(t / 0.35)                           # masuk dari hitam
+        if t - T0 < 0.35: arr = arr * ease((t - T0) / 0.35)               # masuk dari hitam
         im = Image.fromarray(arr.astype(np.uint8))
-        if t >= 0.6: im = tag(im, 'REKONSTRUKSI 3D', min(1, (t - 0.6) / 0.3), y=70, col=(255, 205, 90))
+        if t >= 0.6: im = tag(im, 'REKONSTRUKSI 3D', min(1, (t - max(0.6, T0)) / 0.3), y=70, col=(255, 205, 90))
+        if sid == 'S11' and t >= 38.56: im = tag(im, 'BASEMENT RUMAH AUFRECHT', min(1, (t - 38.56) / 0.3), y=122)
         if sid == 'S02B': im = big_title(im, k / FPS)
         if sid == 'S04' and 11.14 <= t: im = tag(im, 'JERMAN · 1960-AN', min(1, (t - 11.14) / 0.3), y=122)
         if sid == 'S05' and t >= 15.0: im = name_label(im, ('HANS WERNER', 'AUFRECHT'), t - 15.0) if t < 16.42 else name_label(im, ('ERHARD', 'MELCHER'), t - 16.42, right=True)
@@ -99,7 +103,7 @@ def main():
         if w: im = C.caption(im, w)
         ff.stdin.write(im.tobytes()); g += 1
     ff.stdin.close(); ff.wait()
-    mix(vid, out, g / FPS)
+    (mix if PART == 1 else mix2)(vid, out, g / FPS)
     print('OK', out, g, 'frames', g / FPS, 's')
 
 
@@ -192,6 +196,53 @@ def mix(vid, out, total):
     y = y / max(1.0, np.abs(y).max() / 0.95)
     wav = out.replace('.mp4', '.wav')
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', wav], input=y.tobytes(), check=True)
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
+                    '-shortest', out], check=True)
+
+
+def ratchet(d, phase=0.2):
+    y = np.zeros(N(d)); cyc = 0.62; t = -phase
+    while t < d:
+        for c in np.arange(0.58 * cyc, cyc, 0.028):
+            if t + c >= 0: add(y, t + c, bp(rng.normal(0, 1, 400), 2500, 9000) * np.exp(-np.arange(400) / 35.0) * 0.12)
+        if t + 0.58 * cyc >= 0: add(y, t + 0.58 * cyc, np.sin(2 * np.pi * 1900 * np.arange(2400) / SR) * np.exp(-np.arange(2400) / 300) * 0.03)
+        t += cyc
+    return y
+
+
+def slide(d, g=0.1):
+    t = tt(d); return bp(rng.normal(0, 1, N(d)), 300, 3000) * (0.5 + 0.5 * np.sin(t * 90) ** 2) * np.sin(np.pi * t / d) * g
+
+
+def rumble(d, g=0.12):
+    t = tt(d); return (bp(rng.normal(0, 1, N(d)), 40, 400) * 1.0 + bp(rng.normal(0, 1, N(d)), 800, 2500) * 0.25 * (np.sin(t * 37) > 0.6)) * np.sin(np.pi * t / d) ** 0.5 * g
+
+
+def bell(d=1.6, g=0.05):
+    t = tt(d); y = sum(np.sin(2 * np.pi * f * t) * np.exp(-t * k) for f, k in ((660, 1.5), (1584, 2.5), (2340, 4))); trem = 0.6 + 0.4 * np.sign(np.sin(2 * np.pi * 22 * t))
+    return y * trem * np.clip(1.1 - t / d, 0, 1) * g
+
+
+def mix2(vid, out, total):
+    y = np.zeros(N(total)); A = lambda t, a: add(y, t, a, T0)
+    A(20.80, workshop(3.8) * 0.6 + room(3.8, 40, 300, 0.006))
+    A(21.95, clank((700, 1250, 2050), 0.7, 0.07))                                   # sepana diletak
+    A(24.56, room(3.0, 40, 300, 0.008)); A(24.82, slide(0.45, 0.12)); A(25.28, clank((320, 610, 1180), 0.9, 0.12)); A(25.28, sub_hit(0.8, 70, 0.18))
+    A(25.62, click(0.35)); A(25.63, clank((5200,), 0.15, 0.02))                      # suis lampu
+    A(27.50, room(2.4, 40, 250, 0.006))
+    A(28.0, click(0.16)); A(29.0, click(0.2)); A(29.0, clank((1100, 2600), 0.25, 0.03)); A(29.02, bell(1.6, 0.03))   # detik + jarum minit + loceng syif
+    A(30.02, clank((4100, 6800, 9100), 0.4, 0.03)); A(30.2, clank((3900, 7200), 0.35, 0.02)); A(29.95, paper(0.35, 0.08))   # syiling
+    A(31.78, room(3.5, 30, 220, 0.01))
+    A(34.53, clank((480, 930, 1700), 0.6, 0.06)); A(34.4, slide(0.3, 0.05))          # peti alat diangkat
+    A(35.28, whoosh(1.9, 0.07) + room(1.9, 100, 2000, 0.01)); A(37.25, rumble(0.8, 0.2)); A(38.03, sub_hit(1.2, 55, 0.45)); A(38.03, clank((180, 410, 760), 1.0, 0.1))
+    A(38.30, room(2.6, 30, 200, 0.012) + np.sin(2 * np.pi * 100 * tt(2.6)) * 0.004 + ratchet(2.6))
+    yy = np.stack([y, y], 1).astype(np.float32)
+    vo_path = next(os.path.join(HERE, 'raw', 'Voiceover', f) for f in os.listdir(os.path.join(HERE, 'raw', 'Voiceover')))
+    vo = C.dec(vo_path, T0, total)[:len(yy)]; yy[:len(vo)] += vo
+    fo = N(0.25); yy[-fo:] *= np.linspace(1, 0, fo)[:, None]; fi = N(0.08); yy[:fi] *= np.linspace(0, 1, fi)[:, None]
+    yy = yy / max(1.0, np.abs(yy).max() / 0.95)
+    wav = out.replace('.mp4', '.wav')
+    subprocess.run(['ffmpeg', '-v', 'error', '-y', '-f', 'f32le', '-ar', str(SR), '-ac', '2', '-i', '-', wav], input=yy.tobytes(), check=True)
     subprocess.run(['ffmpeg', '-v', 'error', '-y', '-i', vid, '-i', wav, '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-af', 'loudnorm=I=-14:TP=-1.5:LRA=11',
                     '-shortest', out], check=True)
 
