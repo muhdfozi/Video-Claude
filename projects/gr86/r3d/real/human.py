@@ -46,6 +46,31 @@ def abang(loc=(0, 0, 0), rotz=0.0, R=None):
     return rig, bm
 
 
+def person(macro, skin, assets, loc=(0, 0, 0), rotz=0.0, rig_type='default'):
+    """Manusia umum MPFB. assets = [(jenis, 'folder/fail.mhclo'), ...]. Pulang (rig, basemesh, [objek aset])."""
+    HS = _mpfb()
+    full = {"gender": 1.0, "age": 0.5, "muscle": 0.5, "weight": 0.5, "proportions": 0.5, "height": 0.5, "cupsize": 0.5, "firmness": 0.5,
+            "race": {"asian": 0.33, "caucasian": 0.33, "african": 0.33}}
+    full.update(macro)
+    before = set(bpy.data.objects)
+    bm = HS.create_human(macro_detail_dict=full, scale=0.1)
+    HS.add_builtin_rig(bm, rig_type)
+    rig = bm.parent
+    HS.set_character_skin(f'{DATA}/skins/{skin}/{skin}.mhmat', bm, skin_type='ENHANCED_SSS')
+    for kind, rel in assets:
+        try: HS.add_mhclo_asset(f'{DATA}/{rel}', bm, asset_type=kind, subdiv_levels=1, material_type='MAKESKIN')
+        except Exception as e: print('ASSET FAIL', rel, e)
+    rig.location = loc; rig.rotation_euler = (0, 0, rotz)
+    return rig, bm, [o for o in bpy.data.objects if o not in before]
+
+
+def arms_down(rig, spread=0.18, fwd=0.06):
+    M = rig.matrix_world.to_3x3()
+    for sd, x in (('R', -spread), ('L', spread)):
+        for bn in ('upperarm01', 'upperarm02'): aim(rig, f'{bn}.{sd}', M @ Vector((x, fwd, -0.98)))
+        for bn in ('lowerarm01', 'lowerarm02'): aim(rig, f'{bn}.{sd}', M @ Vector((x * 0.5, -0.15, -0.98)))
+
+
 def tint_shirt_black(suit_obj):
     """male_casualsuit06 = t-shirt putih berlogo + jeans biru. Tukar tekstur: semua yang bukan biru (baju + logo) jadi kain hitam; jeans kekal."""
     import numpy as np
