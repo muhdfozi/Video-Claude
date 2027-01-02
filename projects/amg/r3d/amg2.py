@@ -536,6 +536,7 @@ def S08A(N):
     R.assign(face, fm)
     bpy.ops.mesh.primitive_cylinder_add(vertices=64, radius=0.175, depth=0.004, location=(0, -0.068, 0), rotation=(math.pi / 2, 0, 0)); gl = bpy.context.object
     R.assign(gl, R.mat('clkglass', (1, 1, 1), 0.02, trans=1.0, ior=1.45)); gl.parent = clk
+    gl.visible_shadow = False; gl.visible_diffuse = False; gl.visible_transmission = False   # kaca hanya pantulan, tak gelapkan muka jam
     blk = R.mat('hands', (0.02, 0.02, 0.02), 0.4); redm = R.mat('sechand', (0.6, 0.02, 0.02), 0.4)
     def hand(name, length, width, m, dy):
         piv = bpy.data.objects.new(name, None); bpy.context.scene.collection.objects.link(piv); piv.parent = clk; piv.location = (0, dy, 0)
@@ -740,9 +741,9 @@ def S11(N):
     R.light('AREA', (-1.2, -0.8, 1.2), 14, (1.0, 0.8, 0.6), size=1.2, target=(0, 0.2, 1.2), name='bounce')
     # tangga kayu di kiri, kamera turun
     stp = R.pbr('steps', 'wood_planks_dirt', scale=1.5, tint=(0.4, 0.33, 0.27), box=True)
-    for i in range(9):
-        R.box('step', (-2.0, 1.75 - i * 0.24, 2.2 - i * 0.235), (0.8, 0.26, 0.04), stp)
-    R.box('stringer', (-1.58, 0.8, 1.2), (0.05, 2.5, 0.2), stp).rotation_euler = (math.radians(-44), 0, 0)
+    for i in range(10):                            # kamera sentiasa di atas anak tangga
+        R.box('step', (-2.0, 2.75 - i * 0.24, 2.2 - i * 0.235), (0.8, 0.26, 0.04), stp)
+    R.box('stringer', (-2.42, 1.67, 1.12), (0.05, 3.1, 0.2), stp).rotation_euler = (math.radians(44.4), 0, 0)   # di belakang kamera, bukan di depan
     cam = R.camera(28, 2.8)
     R.cam_path(cam, [(0, (-1.95, 1.75, 2.05), (0.3, 0.2, 0.9), 26), (0.55, (-1.85, 0.6, 1.62), (0.4, 0.3, 0.95), 27), (1, (-1.75, 0.0, 1.42), (0.45, 0.35, 0.95), 28)], N,
                shake=0.006, shake_rot=0.35, focus=lambda u, loc: (Vector((0.3, 0.4, 1.0)) - loc).length)
