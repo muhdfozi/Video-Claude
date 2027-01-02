@@ -514,5 +514,6 @@ if __name__ == '__main__':
                 f = max(1, min(N, round(f_ * (N - 1)) + 1)); sc.frame_set(f)
                 sc.render.filepath = os.path.join(d, 'still_%04d' % f); bpy.ops.render.render(write_still=True)
         else:
+            sc.frame_start = int(os.environ.get('FSTART', sc.frame_start))
             bpy.ops.render.render(animation=True)
         print('DONE', sid, N, flush=True)
