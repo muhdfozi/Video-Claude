@@ -44,6 +44,16 @@ def big_title(img, dt):
     return shadowed(img, lay, 12, 0.7)
 
 
+def name_label(img, lines, dt, right=False):
+    """label nama dokumentari; right=True untuk orang di sebelah kanan bingkai"""
+    k = ease(dt / 0.35); lay = Image.new('RGBA', img.size, (0, 0, 0, 0)); d = ImageDraw.Draw(lay); a = int(255 * k)
+    f1, f2 = F8(26), F9(50); wmax = max(d.textlength(lines[0], font=f1), d.textlength(lines[1], font=f2)) + 22 * S
+    x0 = (48 * S - (1 - k) * 300 * S) if not right else (W - 48 * S - wmax + (1 - k) * 300 * S); y0 = H * 0.6
+    d.rectangle((x0, y0, x0 + 8 * S, y0 + 92 * S), fill=(225, 30, 30, a))
+    d.text((x0 + 22 * S, y0 + 4 * S), lines[0], font=f1, fill=(235, 235, 235, a)); d.text((x0 + 22 * S, y0 + 34 * S), lines[1], font=f2, fill=(255, 255, 255, a))
+    return shadowed(img, lay, 8, 0.55)
+
+
 def cg(sid, k):
     d = os.path.join(ANIM, sid); fs = sorted(f for f in os.listdir(d) if f[0].isdigit())
     a = cv2.imread(os.path.join(d, fs[min(len(fs) - 1, k)]))[..., ::-1]
@@ -84,7 +94,7 @@ def main():
         if t >= 0.6: im = tag(im, 'REKONSTRUKSI 3D', min(1, (t - 0.6) / 0.3), y=70, col=(255, 205, 90))
         if sid == 'S02B': im = big_title(im, k / FPS)
         if sid == 'S04' and 11.14 <= t: im = tag(im, 'JERMAN · 1960-AN', min(1, (t - 11.14) / 0.3), y=122)
-        if sid == 'S05' and t >= 15.0: im = C.label(im, ('HANS WERNER', 'AUFRECHT'), t - 15.0) if t < 16.42 else C.label(im, ('ERHARD', 'MELCHER'), t - 16.42)
+        if sid == 'S05' and t >= 15.0: im = name_label(im, ('HANS WERNER', 'AUFRECHT'), t - 15.0) if t < 16.42 else name_label(im, ('ERHARD', 'MELCHER'), t - 16.42, right=True)
         w = C.word_at(t)
         if w: im = C.caption(im, w)
         ff.stdin.write(im.tobytes()); g += 1
